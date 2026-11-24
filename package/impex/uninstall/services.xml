@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<services xmlns="http://www.demandware.com/xml/impex/services/2014-09-26">
+    <!-- Native CAP cleanup runs only for the last installed site; see setup documentation. -->
+    <service-credential service-credential-id="contentful.SITEID.delivery" mode="delete" />
+    <service-credential service-credential-id="contentful.SITEID.preview" mode="delete" />
+    <service-profile service-profile-id="contentful.cda.api.profile" mode="delete" />
+    <service service-id="contentful.cda.api" mode="delete">
+        <service-type>GENERIC</service-type>
+    </service>
+    <service service-id="contentful.management.api" mode="delete"><service-type>GENERIC</service-type></service>
+</services>

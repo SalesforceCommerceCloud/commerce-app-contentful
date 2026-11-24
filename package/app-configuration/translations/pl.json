@@ -1,0 +1,20 @@
+{
+  "tasks": {
+    "connect_contentful": {
+      "name": "Połącz witrynę z Contentful",
+      "description": "Połącz tę witrynę ze środowiskiem Contentful, postępując zgodnie z procedurą i instrukcjami Guided Setup."
+    },
+    "update_storefront": {
+      "name": "Zintegruj Contentful z witryną sklepową",
+      "description": "Zainstaluj dostarczoną warstwę integracyjną witryny sklepowej SFNext, zarejestruj wymaganą wtyczkę procesu budowania i wymagane moduły typu provider, skonfiguruj mapowania modeli i opublikuj witrynę sklepową."
+    },
+    "configure_live_preview": {
+      "name": "Skonfiguruj Contentful Live Preview (opcjonalnie)",
+      "description": "Postępuj zgodnie z przewodnikiem Live Preview, aby skonfigurować Contentful do korzystania z nowo dodanej trasy podglądu."
+    },
+    "verify_page_designer": {
+      "name": "Sprawdź Contentful w Page Designer (opcjonalnie)",
+      "description": "Przetestuj integrację z Contentful, dodając obraz z Contentful do strony w Page Designer za pomocą nowego komponentu 'Contentful Image'."
+    }
+  }
+}

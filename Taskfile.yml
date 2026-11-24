@@ -1,0 +1,231 @@
+# Local tools are resolved through npm aliases or npm exec -- task.
+version: "3"
+
+vars:
+  # Internal build calls clear ARGS so test/coverage flags never reach validators.
+  ARGS: "{{.CLI_ARGS}}"
+
+tasks:
+  # Build and distribution
+
+  build:
+    desc: Check source, compile, assemble and validate the CAP
+    aliases: [default]
+    run: once
+    deps:
+      - task: lint
+        vars: { ARGS: "" }
+    cmds:
+      - rimraf dist/package
+      - task: sync:types
+        vars: { ARGS: "" }
+      - task: assemble
+      - task: validate:artifacts
+
+  sync:types:
+    desc: Refresh public Script API and project types
+    cmds:
+      - sfcc-ts-sync-types {{.ARGS}}
+
+  assemble:
+    internal: true
+    deps: [compile:cartridges, compile:browser, copy:assets]
+
+  compile:cartridges:
+    internal: true
+    cmds:
+      - tsc --project tsconfig.json
+
+  compile:browser:
+    internal: true
+    cmds:
+      - tsc --project tools/typescript/tsconfig.browser.json
+      - vite build --mode runtime
+      - vite build --mode entryPicker
+      - vite build --mode assetPicker
+      - vite build --mode configuration
+      - copyfiles --up 1 "node_modules/{lit,lit-element,lit-html,@lit/reactive-element}/LICENSE" dist/package/cartridges/bm_cartridges/bm_contentful/cartridge/static/default/experience/editors/contentful/vendor/licenses
+
+  copy:assets:
+    internal: true
+    cmds:
+      - copyfiles --all --error --up 1 --exclude "**/*.ts" "src/package/**/*" dist
+      - copyfiles --all --error --up 1 "package/**/*" dist/package
+
+  package:
+    desc: Build and package the CAP ZIP
+    deps: [build]
+    cmds:
+      - b2c cap package ./dist/package --output ./dist {{.ARGS}}
+
+  # Installation and demos
+
+  install:storefront:
+    desc: Copy the complete overlay into an existing storefront
+    cmds:
+      - node scripts/copy-to-storefront.cjs {{.ARGS}}
+
+  install:demo:about-us:
+    desc: Prepare or explicitly apply the About Us demo
+    cmds:
+      - node scripts/seed-contentful-about-us.cjs {{.ARGS}}
+
+  install:demo:home:
+    desc: Prepare or explicitly apply the homepage demo
+    cmds:
+      - node scripts/seed-contentful-home.cjs {{.ARGS}}
+
+  # Source checks and fixes
+
+  check:types:
+    desc: Check cartridge TypeScript without emitting files
+    cmds:
+      - task: sync:types
+        vars: { ARGS: "" }
+      - tsc --project tsconfig.json --noEmit {{.ARGS}}
+
+  format:
+    desc: Apply Prettier and ISML formatting fixes
+    cmds:
+      - prettier --write . {{.ARGS}}
+      - task: format:isml
+        vars: { ARGS: "" }
+
+  format:check:
+    desc: Check Prettier and ISML formatting without changing files
+    deps:
+      - task: format:prettier:check
+        vars: { ARGS: "{{.ARGS}}" }
+      - task: validate:isml
+        vars: { ARGS: "" }
+
+  format:prettier:check:
+    internal: true
+    cmds:
+      - prettier --check . {{.ARGS}}
+
+  format:isml:
+    desc: Apply and validate ISML formatting fixes
+    cmds:
+      - isml-linter --autofix {{.ARGS}}
+      - task: validate:isml
+        vars: { ARGS: "{{.ARGS}}" }
+
+  lint:
+    desc: Check ESLint, Prettier and ISML without changing files
+    deps:
+      - task: lint:eslint:check
+        vars: { ARGS: "{{.ARGS}}" }
+      - task: format:check
+        vars: { ARGS: "" }
+
+  lint:eslint:check:
+    internal: true
+    cmds:
+      - eslint . --max-warnings 0 {{.ARGS}}
+
+  lint:fix:
+    desc: Apply ESLint fixes only
+    cmds:
+      - eslint . --fix --max-warnings 0 {{.ARGS}}
+
+  # Validation
+
+  validate:artifacts:
+    internal: true
+    deps:
+      - task: validate:modules
+        vars: { ARGS: "" }
+      - task: validate:xml
+        vars: { ARGS: "" }
+      - task: validate:package
+        vars: { ARGS: "" }
+      - task: validate:content
+        vars: { ARGS: "" }
+
+  validate:content:
+    desc: Validate existing Page Designer definitions
+    cmds:
+      - b2c content validate dist/package/cartridges/site_cartridges/int_contentful/cartridge/experience dist/package/cartridges/bm_cartridges/bm_contentful/cartridge/experience {{.ARGS}}
+
+  validate:isml:
+    desc: Check source ISML syntax and formatting
+    cmds:
+      - node tools/validation/validate-isml.cjs {{.ARGS}}
+      - isml-linter --build {{.ARGS}}
+
+  validate:modules:
+    desc: Check module references in the existing assembled cartridges
+    cmds:
+      - eslint --config tools/eslint/artifacts.config.mjs dist/package/cartridges --max-warnings 0 {{.ARGS}}
+
+  validate:package:
+    desc: Validate the existing assembled CAP
+    cmds:
+      - b2c cap validate ./dist/package {{.ARGS}}
+
+  validate:xml:
+    desc: Validate existing XML schemas and cartridge references
+    cmds:
+      - b2c validate dist/package {{.ARGS}}
+      - node tools/validation/validate-cartridges.cjs dist
+
+  # Tests and coverage
+
+  test:prepare:
+    internal: true
+    run: once
+    deps: [build]
+    cmds:
+      - rimraf dist/types dist/tests
+      - tsc --project tools/typescript/tsconfig.declarations.json
+      - copyfiles --up 1 "src/package/cartridges/**/cartridge/static/**/*.d.ts" dist/types
+      - tsc --project tools/typescript/tsconfig.tests.json
+
+  test:
+    desc: Build and run the complete test suite
+    deps: [test:prepare]
+    cmds:
+      - node --test {{.ARGS}} 'tests/**/*.test.cjs' 'dist/tests/**/*.test.cjs'
+
+  test:coverage:
+    desc: Build and enforce full non-storefront coverage
+    deps: [test:prepare]
+    cmds:
+      # Native V8 also counts anonymous callbacks omitted from Istanbul's function metric.
+      - c8 --config tools/coverage.config.json node --require ./tests/helpers/cartridge-coverage.cjs --experimental-test-coverage --test-coverage-include='dist/package/cartridges/**' --test-coverage-exclude='**/experience/editors/contentful/vendor/**' --test-coverage-include='scripts/**' --test-coverage-include='tools/**' --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 --test-reporter=spec --test {{.ARGS}} 'tests/**/*.test.cjs' 'dist/tests/**/*.test.cjs'
+
+  test:coverage:management:
+    desc: Build and enforce the management coverage gate
+    deps: [test:prepare]
+    cmds:
+      - node --require ./tests/helpers/cartridge-coverage.cjs --experimental-test-coverage --test-coverage-include='dist/package/cartridges/**/scripts/{configuration,preferences,site,status}.js' --test-coverage-include='dist/package/cartridges/**/scripts/contentful/{Configuration*,StatusStart,PickerStart}.js' --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 --test-reporter=spec --test {{.ARGS}} 'dist/tests/cartridges/bm_contentful/bm-*.test.cjs'
+
+  # Sandbox development and logs
+
+  dev:watch:
+    desc: Build and start the remote cartridge upload watcher
+    deps: [build]
+    cmds:
+      - b2c code watch dist/package/cartridges --cartridge bm_contentful --cartridge int_contentful {{.ARGS}}
+
+  debug:cartridges:
+    desc: Build and connect the remote Commerce debugger
+    deps: [build]
+    cmds:
+      - b2c debug cli --cartridge-path dist/package/cartridges {{.ARGS}}
+
+  logs:ecom:
+    desc: Read Commerce Contentful logs
+    cmds:
+      - b2c logs get --filter custom-contentful --search contentful. --cartridge-path dist/package/cartridges {{.ARGS}}
+
+  logs:ecom:tail:
+    desc: Follow Commerce Contentful logs
+    cmds:
+      - b2c logs tail --filter custom-contentful --search contentful. --cartridge-path dist/package/cartridges {{.ARGS}}
+
+  logs:mrt:
+    desc: Follow Managed Runtime Contentful logs
+    cmds:
+      - b2c mrt tail-logs --search 'contentful\.' {{.ARGS}}

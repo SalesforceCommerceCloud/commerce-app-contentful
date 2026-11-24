@@ -1,0 +1,20 @@
+{
+  "tasks": {
+    "connect_contentful": {
+      "name": "Mit Contentful verbinden",
+      "description": "Verbinden Sie diese Site mit einer Contentful-Umgebung, indem Sie dem Ablauf und den Anweisungen von Guided Setup folgen."
+    },
+    "update_storefront": {
+      "name": "Contentful in die Storefront integrieren",
+      "description": "Installieren Sie die mitgelieferte Integrationsschicht für die SFNext-Storefront, registrieren Sie das erforderliche Build-Plugin und die erforderlichen Provider, konfigurieren Sie die Modellzuordnungen und veröffentlichen Sie die Storefront."
+    },
+    "configure_live_preview": {
+      "name": "Contentful Live Preview konfigurieren (optional)",
+      "description": "Folgen Sie dem Leitfaden zu Live Preview, um Contentful für die Verwendung der neu hinzugefügten Vorschau-Route zu konfigurieren."
+    },
+    "verify_page_designer": {
+      "name": "Contentful in Page Designer überprüfen (optional)",
+      "description": "Testen Sie die Contentful-Integration, indem Sie mit der neuen Komponente 'Contentful Image' ein Contentful-Bild zu einer Seite in Page Designer hinzufügen."
+    }
+  }
+}

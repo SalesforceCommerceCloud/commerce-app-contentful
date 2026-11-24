@@ -1,0 +1,20 @@
+{
+  "tasks": {
+    "connect_contentful": {
+      "name": "Connect to Contentful",
+      "description": "Connect this site to a Contentful environment by following the Guided Setup process and instructions."
+    },
+    "update_storefront": {
+      "name": "Incorporate Contentful into the storefront",
+      "description": "Install the SFNext storefront overlay, register the required build plugin and providers, configure model mappings, and publish the storefront."
+    },
+    "configure_live_preview": {
+      "name": "Configure Contentful Live Preview (optional)",
+      "description": "Follow the Live Preview guide to configure Contentful to use the newly-added preview route."
+    },
+    "verify_page_designer": {
+      "name": "Verify Contentful in Page Designer (optional)",
+      "description": "Test the Contentful integration by adding a Contentful image to a Page Designer page using the new 'Contentful Image' component."
+    }
+  }
+}

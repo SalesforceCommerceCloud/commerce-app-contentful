@@ -1,0 +1,4 @@
+interface:
+  display_name: "Generate Contentful Mappings"
+  short_description: "Map live Contentful models to storefront components"
+  default_prompt: "Use $generate-contentful-mappings to inspect my storefront repository and live Contentful models, identify suitable unregistered components and expose them when requested, then validate and save compatible mappings to src/extensions/contentful/config/model-mappings.json and report compatibility and validation results."

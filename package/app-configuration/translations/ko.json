@@ -1,0 +1,20 @@
+{
+  "tasks": {
+    "connect_contentful": {
+      "name": "Contentful에 연결",
+      "description": "Guided Setup의 절차와 안내에 따라 이 사이트를 Contentful 환경에 연결합니다."
+    },
+    "update_storefront": {
+      "name": "스토어프런트에 Contentful 통합",
+      "description": "SFNext 스토어프런트 오버레이(통합 소스 계층)를 설치하고, 필요한 빌드 플러그인과 프로바이더를 등록하고, 모델 매핑을 구성한 다음 스토어프런트를 게시합니다."
+    },
+    "configure_live_preview": {
+      "name": "Contentful Live Preview 구성(선택 사항)",
+      "description": "Live Preview 가이드에 따라 새로 추가된 미리 보기 라우트를 사용하도록 Contentful을 구성합니다."
+    },
+    "verify_page_designer": {
+      "name": "Page Designer에서 Contentful 확인(선택 사항)",
+      "description": "새로운 'Contentful Image' 컴포넌트를 사용하여 Page Designer 페이지에 Contentful 이미지를 추가하고 Contentful 통합을 테스트합니다."
+    }
+  }
+}

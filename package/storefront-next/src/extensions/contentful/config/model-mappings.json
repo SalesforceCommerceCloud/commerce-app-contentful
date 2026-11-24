@@ -1,0 +1,124 @@
+{
+  "sfnextDemoAboutUs": {
+    "renderer": "Contentful.aboutUsPage",
+    "fields": {
+      "title": "title",
+      "homeLabel": "homeLabel",
+      "breadcrumbLabel": "breadcrumbLabel",
+      "metaDescription": "metaDescription",
+      "socialImageUrl": "socialImage.fields.file.url"
+    },
+    "regions": {
+      "headline": "headline",
+      "additionalinformation": "additionalinformation"
+    }
+  },
+  "sfnextDemoAboutUsCard": {
+    "renderer": "Contentful.aboutUsCard",
+    "fields": {
+      "title": "title",
+      "description": "description",
+      "imageUrl": "image.fields.file.url",
+      "imageAlt": "imageAlt",
+      "buttonText": "buttonText",
+      "buttonLink": "buttonLink",
+      "variant": "variant"
+    }
+  },
+  "sfnextDemoAboutUsGrid": {
+    "renderer": "Contentful.aboutUsGrid",
+    "fields": {
+      "internalName": "internalName"
+    },
+    "regions": {
+      "left": "left",
+      "right": "right"
+    }
+  },
+  "sfnextDemoHome": {
+    "renderer": "Contentful.homePage",
+    "fields": {
+      "title": "title",
+      "metaDescription": "metaDescription",
+      "socialImageUrl": "socialImage.fields.file.url"
+    },
+    "regions": {
+      "sections": "sections"
+    }
+  },
+  "sfnextDemoHomeHeroCarousel": {
+    "renderer": "Contentful.homeHeroCarousel",
+    "fields": {
+      "internalName": "internalName",
+      "autoPlay": "autoPlay",
+      "autoPlayInterval": "autoPlayInterval",
+      "showNavigation": "showNavigation",
+      "showDots": "showDots"
+    },
+    "regions": {
+      "slides": "slides"
+    }
+  },
+  "sfnextDemoHomeHeroSlide": {
+    "renderer": "Contentful.homeHeroSlide",
+    "fields": {
+      "title": "title",
+      "subtitle": "subtitle",
+      "imageAlt": "imageAlt",
+      "ctaText": "ctaText",
+      "ctaLink": "ctaLink",
+      "ctaAriaLabel": "ctaAriaLabel",
+      "overlayPosition": "overlayPosition",
+      "overlayAlignment": "overlayAlignment",
+      "imageUrl": "image.fields.file"
+    }
+  },
+  "sfnextDemoHomeProducts": {
+    "renderer": "Contentful.homeProducts",
+    "fields": {
+      "title": "title",
+      "categoryId": "categoryId",
+      "limit": "limit",
+      "shopAllUrl": "shopAllUrl",
+      "shopAllText": "shopAllText",
+      "failureMessage": "failureMessage"
+    }
+  },
+  "sfnextDemoHomeCategories": {
+    "renderer": "Contentful.homeCategories",
+    "fields": {
+      "title": "title",
+      "subtitle": "subtitle",
+      "parentId": "parentId",
+      "failureMessage": "failureMessage"
+    }
+  },
+  "sfnextDemoHomeCardGrid": {
+    "renderer": "Contentful.homeCardGrid",
+    "fields": {
+      "internalName": "internalName"
+    },
+    "regions": {
+      "cards": "cards"
+    }
+  },
+  "sfnextDemoHomeCard": {
+    "renderer": "Contentful.homeCard",
+    "fields": {
+      "title": "title",
+      "description": "description",
+      "imageAlt": "imageAlt",
+      "buttonText": "buttonText",
+      "buttonLink": "buttonLink",
+      "buttonAriaLabel": "buttonAriaLabel",
+      "imageUrl": "image.fields.file.url"
+    }
+  },
+  "sfnextDemoHomeText": {
+    "renderer": "Contentful.homeText",
+    "fields": {
+      "heading": "heading",
+      "body": "body"
+    }
+  }
+}

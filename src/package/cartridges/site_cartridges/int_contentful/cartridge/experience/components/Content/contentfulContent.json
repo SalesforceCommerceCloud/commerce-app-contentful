@@ -1,0 +1,26 @@
+{
+  "name": "Contentful Content",
+  "description": "Display a published Contentful entry.",
+  "group": "Content",
+  "arch_type": "headless",
+  "region_definitions": [],
+  "attribute_definition_groups": [
+    {
+      "id": "contentfulContent",
+      "name": "Contentful Content",
+      "description": "Display a published Contentful entry.",
+      "attribute_definitions": [
+        {
+          "id": "contentfulEntry",
+          "name": "Entry",
+          "type": "custom",
+          "required": true,
+          "description": "Choose a published entry from the connected Contentful space.",
+          "editor_definition": {
+            "type": "contentful.entryPicker"
+          }
+        }
+      ]
+    }
+  ]
+}

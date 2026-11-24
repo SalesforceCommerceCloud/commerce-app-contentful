@@ -1,0 +1,20 @@
+{
+  "tasks": {
+    "connect_contentful": {
+      "name": "Contentful に接続する",
+      "description": "Guided Setup の手順と説明に従って、このサイトを Contentful 環境に接続します。"
+    },
+    "update_storefront": {
+      "name": "ストアフロントに Contentful を組み込む",
+      "description": "SFNext ストアフロントのオーバーレイ（統合ソースレイヤー）をインストールし、必要なビルドプラグインとプロバイダーを登録して、モデルマッピングを設定し、ストアフロントを公開します。"
+    },
+    "configure_live_preview": {
+      "name": "Contentful Live Preview を設定する（任意）",
+      "description": "Live Preview ガイドに従って、新しく追加されたプレビュールートを使用するように Contentful を設定します。"
+    },
+    "verify_page_designer": {
+      "name": "Page Designer で Contentful を検証する（任意）",
+      "description": "新しい 'Contentful Image' コンポーネントを使用して Page Designer のページに Contentful の画像を追加し、Contentful の連携をテストします。"
+    }
+  }
+}

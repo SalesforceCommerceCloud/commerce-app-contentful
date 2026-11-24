@@ -1,0 +1,18 @@
+{
+  "id": "contentful",
+  "name": "Contentful Integration",
+  "description": "Select Contentful entries or published image and video assets in Page Designer and render them server-side with SFNext React components.",
+  "domain": "content-management",
+  "version": "1.0.0",
+  "publisher": {
+    "name": "Salesforce",
+    "url": "https://developer.salesforce.com/",
+    "support": "https://developer.salesforce.com/"
+  },
+  "storefrontSupport": {
+    "sfnext": {
+      "minVersion": "2026.7.0"
+    }
+  },
+  "dependencies": {}
+}

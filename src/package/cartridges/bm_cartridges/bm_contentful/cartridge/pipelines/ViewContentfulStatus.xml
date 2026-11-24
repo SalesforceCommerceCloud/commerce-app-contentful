@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?demandware-pipeline version="2.0"?>
+<pipeline group="Application" type="view">
+  <branch basename="Start"><segment>
+    <node><start-node name="Start" secure="true" /><node-display x="1" y="1" /></node>
+    <simple-transition />
+    <node><pipelet-node pipelet-name="Script" pipelet-set-identifier="bc_api">
+      <config-property key="Transactional" value="false" />
+      <config-property key="ScriptFile" value="contentful/StatusStart.js" />
+      <key-binding alias="ContentfulManagement" key="ContentfulManagement" />
+    </pipelet-node><node-display x="1" y="2" /></node>
+    <simple-transition />
+    <node><interaction-node transaction-required="false"><template
+            buffered="true"
+            dynamic="false"
+            name="contentful/Status"
+          /></interaction-node><node-display x="1" y="3" /></node>
+  </segment></branch>
+</pipeline>

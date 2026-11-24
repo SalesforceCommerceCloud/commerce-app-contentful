@@ -1,0 +1,13 @@
+{
+  "name": "Contentful entry picker",
+  "description": "Select a published Contentful entry. Storefront mappings determine whether it can render.",
+  "resources": {
+    "scripts": [
+      "/experience/editors/contentful/localization.js",
+      "/experience/editors/contentful/transport.js",
+      "/experience/editors/contentful/vendor/lit.js",
+      "/experience/editors/contentful/entryPicker.js"
+    ],
+    "styles": ["/experience/editors/contentful/entryPicker.css"]
+  }
+}

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<extensions xmlns="http://www.demandware.com/xml/bmmodules/2007-12-11">
+  <menuitem id="contentful-management" site="true" position="2200">
+    <name xml:lang="x-default">Contentful</name>
+    <short_description xml:lang="x-default">Manage the Contentful integration.</short_description>
+    <description
+      xml:lang="x-default"
+    >Configure Contentful, check API connectivity, and browse content for Page Designer.</description>
+    <icon>icons/contentful.png</icon>
+  </menuitem>
+  <!-- Roles & Permissions uses extended_description and icon; keep both populated for every action. -->
+  <menuaction id="contentful-status" menupath="contentful-management" site="true" position="100">
+    <name xml:lang="x-default">Status</name>
+    <short_description
+      xml:lang="x-default"
+    >View Contentful connection settings and check API connectivity.</short_description>
+    <description xml:lang="x-default">View Contentful connection settings and check API connectivity.</description>
+    <extended_description
+      xml:lang="x-default"
+    >View Contentful connection settings and check API connectivity.</extended_description>
+    <exec pipeline="ViewContentfulStatus" node="Start" />
+    <sub-pipelines><pipeline name="ViewContentfulStatus" /></sub-pipelines>
+    <icon>icons/contentful.png</icon>
+  </menuaction>
+  <menuaction id="contentful-configuration" menupath="contentful-management" site="true" position="200">
+    <name xml:lang="x-default">Configuration</name>
+    <short_description
+      xml:lang="x-default"
+    >Configure the Contentful connection through Guided Setup or manual settings.</short_description>
+    <description
+      xml:lang="x-default"
+    >Configure the Contentful connection through Guided Setup or manual settings.</description>
+    <extended_description
+      xml:lang="x-default"
+    >Configure the Contentful connection through Guided Setup or manual settings.</extended_description>
+    <exec pipeline="ViewContentfulConfiguration" node="Start" />
+    <sub-pipelines><pipeline name="ViewContentfulConfiguration" /></sub-pipelines>
+    <icon>icons/contentful.png</icon>
+  </menuaction>
+  <!-- Keep the ID stable: the management page and entry/image/video picker endpoints share existing grants. -->
+  <menuaction id="contentful-picker" menupath="contentful-management" site="true" position="400">
+    <name xml:lang="x-default">Content Picker</name>
+    <short_description
+      xml:lang="x-default"
+    >Browse Contentful content types and use the entry, image, and video pickers in Page Designer.</short_description>
+    <description
+      xml:lang="x-default"
+    >Browse Contentful content types and use the entry, image, and video pickers in Page Designer.</description>
+    <extended_description
+      xml:lang="x-default"
+    >Browse Contentful content types and use the entry, image, and video pickers in Page Designer.</extended_description>
+    <exec pipeline="ContentfulPicker" node="Start" />
+    <sub-pipelines><pipeline name="ContentfulPicker" /></sub-pipelines>
+    <icon>icons/contentful.png</icon>
+  </menuaction>
+</extensions>

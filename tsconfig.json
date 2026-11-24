@@ -1,0 +1,31 @@
+{
+  "extends": "./.b2c-script-types/jsconfig.generated.json",
+  "compilerOptions": {
+    "target": "ES5",
+    "module": "CommonJS",
+    "moduleResolution": "Node10",
+    "moduleDetection": "legacy",
+    "lib": ["ES2017"],
+    "types": [],
+    "allowJs": false,
+    "strict": false,
+    "noEmit": false,
+    "noEmitOnError": true,
+    "skipLibCheck": true,
+    "ignoreDeprecations": "6.0",
+    "rootDir": "src",
+    "outDir": "dist",
+    "baseUrl": ".",
+    "paths": {
+      "dw/*": [".b2c-script-types/types/dw/*"],
+      "*": ["src/package/cartridges/bm_cartridges/*", "src/package/cartridges/site_cartridges/*"]
+    },
+    "plugins": [
+      {
+        "name": "@commerce-klaus/typescript-sfcc"
+      }
+    ]
+  },
+  "include": ["src/package/cartridges/**/*.ts", ".b2c-script-types/types/**/*.d.ts"],
+  "exclude": ["src/package/cartridges/**/cartridge/static/**"]
+}

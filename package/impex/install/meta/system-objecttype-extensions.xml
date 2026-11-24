@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<metadata xmlns="http://www.demandware.com/xml/impex/metadata/2006-10-31">
+    <!-- Define defaults here, not as site preference-value assignments in install IMPEX.
+         Merge-importing explicit values overwrites merchant settings on CAP reinstall;
+         only explicit Business Manager saves should change the configured connection. -->
+    <type-extension type-id="SitePreferences">
+        <custom-attribute-definitions>
+            <attribute-definition attribute-id="contentfulSpaceId">
+                <display-name xml:lang="x-default">Contentful space ID</display-name>
+                <description
+          xml:lang="x-default"
+        >The Contentful space containing the entries available to the integration.</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="contentfulEnvironment">
+                <display-name xml:lang="x-default">Contentful environment</display-name>
+                <description
+          xml:lang="x-default"
+        >Contentful environment to use within the space. Defaults to master.</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+                <default-value>master</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="contentfulPreviewInspector">
+                <display-name xml:lang="x-default">Contentful preview inspector</display-name>
+                <description xml:lang="x-default">Enable field inspection on the preview route.</description>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="contentfulPreviewEditorOrigin">
+                <display-name xml:lang="x-default">Contentful editor origin</display-name>
+                <description
+          xml:lang="x-default"
+        >Leave blank to select the standard US or EU editor automatically. Otherwise enter an HTTPS origin, such as https://app.eu.contentful.com, without a path, query, fragment or credentials.</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="contentfulHost">
+                <display-name xml:lang="x-default">Contentful Delivery API host</display-name>
+                <description
+          xml:lang="x-default"
+        >Delivery API host shared by ECOM and MRT. Common hosts: cdn.contentful.com (US/default) and cdn.eu.contentful.com (EU). Defaults to cdn.contentful.com; custom endpoints are supported.</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+                <default-value>cdn.contentful.com</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="contentfulReferenceDepth">
+                <display-name xml:lang="x-default">Contentful reference depth</display-name>
+                <description
+          xml:lang="x-default"
+        >Number of linked entry and asset levels to retrieve. Set to 0 to omit linked resources. Defaults to 3.</description>
+                <type>int</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-value>0</min-value>
+                <max-value>10</max-value>
+                <default-value>3</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="contentfulPreviewHost">
+                <display-name xml:lang="x-default">Contentful Preview API host</display-name>
+                <description
+          xml:lang="x-default"
+        >Preview API hostname (used for live preview). Common hosts: preview.contentful.com (US/default) and preview.eu.contentful.com (EU). Leave blank to match the Delivery API region; custom endpoints are supported.</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="contentfulFetchRetries">
+                <display-name xml:lang="x-default">Contentful retries</display-name>
+                <description
+          xml:lang="x-default"
+        >Additional storefront attempts after a temporary request failure. Defaults to 2.</description>
+                <type>int</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-value>0</min-value>
+                <max-value>3</max-value>
+                <default-value>2</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="contentfulFetchTimeoutMs">
+                <display-name xml:lang="x-default">Contentful timeout</display-name>
+                <description
+          xml:lang="x-default"
+        >Maximum time allowed for each storefront content request to complete, in milliseconds. Defaults to 4000.</description>
+                <type>int</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-value>1</min-value>
+                <max-value>30000</max-value>
+                <default-value>4000</default-value>
+            </attribute-definition>
+        </custom-attribute-definitions>
+        <group-definitions>
+            <attribute-group group-id="Contentful">
+                <display-name xml:lang="x-default">Contentful Integration</display-name>
+                <attribute attribute-id="contentfulSpaceId" />
+                <attribute attribute-id="contentfulEnvironment" />
+                <attribute attribute-id="contentfulPreviewInspector" />
+                <attribute attribute-id="contentfulPreviewEditorOrigin" />
+                <attribute attribute-id="contentfulHost" />
+                <attribute attribute-id="contentfulReferenceDepth" />
+                <attribute attribute-id="contentfulPreviewHost" />
+                <attribute attribute-id="contentfulFetchRetries" />
+                <attribute attribute-id="contentfulFetchTimeoutMs" />
+            </attribute-group>
+        </group-definitions>
+    </type-extension>
+</metadata>

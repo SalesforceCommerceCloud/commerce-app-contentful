@@ -1,0 +1,104 @@
+/* Uses the same focused SLDS Cosmos input/form subset as entryPicker.css.
+ * Native Page Designer owns the modal shell, footer, focus trap and dismissal.
+ */
+.contentful-asset-picker {
+    margin: 0;
+    padding: 0.25rem;
+    color: var(--slds-g-color-on-surface-3, #181818);
+    font-family: var(--slds-g-font-family, "Salesforce Sans", Arial, sans-serif);
+    font-size: var(--slds-g-font-scale-1, 0.875rem);
+}
+.contentful-asset-picker [hidden] {
+    display: none !important;
+}
+.contentful-asset-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.contentful-asset-button,
+.contentful-asset-card {
+    border: 1px solid var(--slds-g-color-border-2, #5c5c5c);
+    border-radius: var(--slds-g-radius-border-2, 0.5rem);
+    color: var(--slds-g-color-accent-2, #0250d9);
+    background: var(--slds-g-color-surface-container-1, white);
+    font: inherit;
+    cursor: pointer;
+}
+.contentful-asset-button {
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+    min-height: 2rem;
+    padding: 0 1rem;
+}
+.contentful-asset-button:hover,
+.contentful-asset-card:hover {
+    background: var(--slds-g-color-surface-container-2, #f3f3f3);
+}
+.contentful-asset-button:focus-visible,
+.contentful-asset-card:focus-visible {
+    outline: 2px solid var(--slds-g-color-accent-2, #0250d9);
+    outline-offset: 2px;
+}
+.contentful-asset-button:disabled,
+.contentful-asset-card:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+.contentful-asset-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+    gap: 0.75rem;
+    margin-block: 1rem;
+}
+.contentful-asset-card {
+    padding: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: start;
+    overflow-wrap: anywhere;
+}
+.contentful-asset-card[aria-pressed="true"] {
+    outline: 2px solid var(--slds-g-color-accent-2, #0250d9);
+    outline-offset: -2px;
+}
+.contentful-asset-card img {
+    width: 100%;
+    height: 7rem;
+    object-fit: contain;
+}
+.contentful-asset-video-marker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 7rem;
+    border-radius: var(--slds-g-radius-border-1, 0.25rem);
+    background: var(--slds-g-color-surface-container-2, #f3f3f3);
+}
+#contentful-asset-preview video,
+#contentful-asset-dialog-preview video {
+    display: block;
+    width: 100%;
+    max-height: 14rem;
+    margin-block: 0.5rem;
+    background: var(--slds-g-color-surface-container-2, #f3f3f3);
+}
+#contentful-asset-preview img {
+    display: block;
+    max-width: 100%;
+    height: 7rem;
+    object-fit: contain;
+}
+.contentful-asset-caption {
+    margin-block: 0.5rem;
+    overflow-wrap: anywhere;
+}
+.contentful-asset-status_error {
+    color: var(--slds-g-color-error-1, #b60554);
+}
+
+contentful-asset-editor {
+    display: block;
+}

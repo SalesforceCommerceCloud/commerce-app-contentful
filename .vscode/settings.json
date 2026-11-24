@@ -1,0 +1,16 @@
+{
+  "prettier.requireConfig": true,
+  "xml.validation.enabled": true,
+  "[javascript][javascriptreact][typescript][typescriptreact][json][jsonc][css][markdown][yaml]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true
+  },
+  "[xml]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true
+  },
+  "[isml]": {
+    "editor.defaultFormatter": "Salesforce.b2c-vs-extension",
+    "editor.formatOnSave": true
+  }
+}

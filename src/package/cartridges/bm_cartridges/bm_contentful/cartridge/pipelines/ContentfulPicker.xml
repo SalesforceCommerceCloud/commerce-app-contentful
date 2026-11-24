@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?demandware-pipeline version="2.0"?>
+<pipeline group="Application" type="view">
+  <branch basename="Search"><segment>
+    <node><start-node name="Search" secure="true" /><node-display x="1" y="1" /></node>
+    <simple-transition />
+    <node><pipelet-node pipelet-name="Script" pipelet-set-identifier="bc_api">
+      <config-property key="Transactional" value="false" />
+      <config-property key="ScriptFile" value="contentful/PickerSearch.js" />
+    </pipelet-node><node-display x="1" y="2" /></node>
+    <simple-transition />
+    <!-- This endpoint writes its complete JSON response and must stop here.
+         Keep end-node for helper branches that return to a pipeline caller. -->
+    <node><stop-node /><node-display x="1" y="3" /></node>
+  </segment></branch>
+  <branch basename="Assets"><segment>
+    <node><start-node name="Assets" secure="true" /><node-display x="1" y="1" /></node>
+    <simple-transition />
+    <node><pipelet-node pipelet-name="Script" pipelet-set-identifier="bc_api">
+      <config-property key="Transactional" value="false" />
+      <config-property key="ScriptFile" value="contentful/PickerAssets.js" />
+    </pipelet-node><node-display x="1" y="2" /></node>
+    <simple-transition />
+    <!-- This endpoint writes its complete JSON response and must stop here.
+         Keep end-node for helper branches that return to a pipeline caller. -->
+    <node><stop-node /><node-display x="1" y="3" /></node>
+  </segment></branch>
+  <branch basename="Videos"><segment>
+    <node><start-node name="Videos" secure="true" /><node-display x="1" y="1" /></node>
+    <simple-transition />
+    <node><pipelet-node pipelet-name="Script" pipelet-set-identifier="bc_api">
+      <config-property key="Transactional" value="false" />
+      <config-property key="ScriptFile" value="contentful/PickerVideos.js" />
+    </pipelet-node><node-display x="1" y="2" /></node>
+    <simple-transition />
+    <!-- This endpoint writes its complete JSON response and must stop here.
+         Keep end-node for helper branches that return to a pipeline caller. -->
+    <node><stop-node /><node-display x="1" y="3" /></node>
+  </segment></branch>
+  <branch basename="Session"><segment>
+    <node><start-node name="Session" secure="true" /><node-display x="1" y="1" /></node>
+    <simple-transition />
+    <node><pipelet-node pipelet-name="Script" pipelet-set-identifier="bc_api">
+      <config-property key="Transactional" value="false" />
+      <config-property key="ScriptFile" value="contentful/PickerSession.js" />
+    </pipelet-node><node-display x="1" y="2" /></node>
+    <simple-transition />
+    <!-- This endpoint writes its complete JSON response and must stop here.
+         Keep end-node for helper branches that return to a pipeline caller. -->
+    <node><stop-node /><node-display x="1" y="3" /></node>
+  </segment></branch>
+  <branch basename="Start"><segment>
+    <node><start-node name="Start" secure="true" /><node-display x="1" y="1" /></node>
+    <simple-transition />
+    <node><pipelet-node pipelet-name="Script" pipelet-set-identifier="bc_api">
+      <config-property key="Transactional" value="false" />
+      <config-property key="ScriptFile" value="contentful/PickerStart.js" />
+      <key-binding alias="ContentfulManagement" key="ContentfulManagement" />
+    </pipelet-node><node-display x="1" y="2" /></node>
+    <simple-transition />
+    <node><interaction-node transaction-required="false"><template
+            buffered="true"
+            dynamic="false"
+            name="contentful/Picker"
+          /></interaction-node><node-display x="1" y="3" /></node>
+  </segment></branch>
+</pipeline>

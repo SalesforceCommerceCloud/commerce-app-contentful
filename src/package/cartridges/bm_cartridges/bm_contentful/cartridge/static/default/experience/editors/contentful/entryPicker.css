@@ -1,0 +1,372 @@
+/*
+ * Focused Cosmos subset from @salesforce-ux/design-system-2 2.266.0-beta.3.
+ * Source: dist/css/bundled/slds2.cosmos.css (form-element, input, select).
+ * Only the used selectors and their transitive token dependencies are retained.
+ * Local iframe reset/layout and status styles follow the extracted rules.
+ * Copyright 2026 Salesforce, Inc. All rights reserved.
+ *
+ * Terms of Use
+ *
+ * Copyright 2026 Salesforce, Inc. All rights reserved.
+ *
+ * These Terms of Use govern the download, installation, and/or use of this
+ * software provided by Salesforce, Inc. ("Salesforce") (the "Software"), were
+ * last updated on April 15, 2022, and constitute a legally binding
+ * agreement between you and Salesforce. If you do not agree to these Terms of
+ * Use, do not install or use the Software.
+ *
+ * Salesforce grants you a worldwide, non-exclusive, no-charge, royalty-free
+ * copyright license to reproduce, prepare derivative works of, publicly
+ * display, publicly perform, sublicense, and distribute the Software and
+ * derivative works subject to these Terms. These Terms shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * Subject to the limited rights expressly granted hereunder, Salesforce
+ * reserves all rights, title, and interest in and to all intellectual
+ * property subsisting in the Software. No rights are granted to you hereunder
+ * other than as expressly set forth herein. Users residing in countries on
+ * the United States Office of Foreign Assets Control sanction list, or which
+ * are otherwise subject to a US export embargo, may not use the Software.
+ *
+ * Implementation of the Software may require development work, for which you
+ * are responsible. The Software may contain bugs, errors and
+ * incompatibilities and is made available on an AS IS basis without support,
+ * updates, or service level commitments.
+ *
+ * Salesforce reserves the right at any time to modify, suspend, or
+ * discontinue, the Software (or any part thereof) with or without notice. You
+ * agree that Salesforce shall not be liable to you or to any third party for
+ * any modification, suspension, or discontinuance.
+ *
+ * You agree to defend Salesforce against any claim, demand, suit or
+ * proceeding made or brought against Salesforce by a third party arising out
+ * of or accruing from (a) your use of the Software, and (b) any application
+ * you develop with the Software that infringes any copyright, trademark,
+ * trade secret, trade dress, patent, or other intellectual property right of
+ * any person or defames any person or violates their rights of publicity or
+ * privacy (each a "Claim Against Salesforce"), and will indemnify Salesforce
+ * from any damages, attorney fees, and costs finally awarded against
+ * Salesforce as a result of, or for any amounts paid by Salesforce under a
+ * settlement approved by you in writing of, a Claim Against Salesforce,
+ * provided Salesforce (x) promptly gives you written notice of the Claim
+ * Against Salesforce, (y) gives you sole control of the defense and
+ * settlement of the Claim Against Salesforce (except that you may not settle
+ * any Claim Against Salesforce unless it unconditionally releases Salesforce
+ * of all liability), and (z) gives you all reasonable assistance, at your
+ * expense.
+ *
+ * WITHOUT LIMITING THE GENERALITY OF THE FOREGOING, THE SOFTWARE IS NOT
+ * SUPPORTED AND IS PROVIDED "AS IS," WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED. IN NO EVENT SHALL SALESFORCE HAVE ANY LIABILITY FOR ANY DAMAGES,
+ * INCLUDING, BUT NOT LIMITED TO, DIRECT, INDIRECT, SPECIAL, INCIDENTAL,
+ * PUNITIVE, OR CONSEQUENTIAL DAMAGES, OR DAMAGES BASED ON LOST PROFITS, DATA,
+ * OR USE, IN CONNECTION WITH THE SOFTWARE, HOWEVER CAUSED AND WHETHER IN
+ * CONTRACT, TORT, OR UNDER ANY OTHER THEORY OF LIABILITY, WHETHER OR NOT YOU
+ * HAVE BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+ *
+ * These Terms of Use shall be governed exclusively by the internal laws of
+ * the State of California, without regard to its conflicts of laws
+ * rules. Each party hereby consents to the exclusive jurisdiction of the
+ * state and federal courts located in San Francisco County, California to
+ * adjudicate any dispute arising out of or relating to these Terms of Use and
+ * the download, installation, and/or use of the Software. Except as expressly
+ * stated herein, these Terms of Use constitute the entire agreement between
+ * the parties, and supersede all prior and contemporaneous agreements,
+ * proposals, or representations, written or oral, concerning their subject
+ * matter. No modification, amendment, or waiver of any provision of these
+ * Terms of Use shall be effective unless it is by an update to these Terms of
+ * Use that Salesforce makes available, or is in writing and signed by the
+ * party against whom the modification, amendment, or waiver is to be
+ * asserted.
+ *
+ * Data Privacy: Salesforce may collect, process, and store device,
+ * system, and other information related to your use of the Software. This
+ * information includes, but is not limited to, IP address, user metrics, and
+ * other data ("Usage Data"). Salesforce may use Usage Data for analytics,
+ * product development, and marketing purposes. You acknowledge that files
+ * generated in conjunction with the Software may contain sensitive or
+ * confidential data, and you are solely responsible for anonymizing and
+ * protecting such data.
+ */
+
+:root {
+    color-scheme: light;
+    --slds-g-color-border-1: light-dark(#c9c9c9, #444);
+    --slds-g-color-border-2: light-dark(#5c5c5c, #757575);
+    --slds-g-color-border-disabled-1: var(--slds-g-color-neutral-base-50);
+    --slds-g-color-brand-base-15: light-dark(var(--slds-r-color-brand-15), var(--slds-r-color-brand-85));
+    --slds-g-color-disabled-container-1: light-dark(#e5e5e5, #2e2e2e);
+    --slds-g-color-error-1: light-dark(var(--slds-r-color-error-40), var(--slds-r-color-error-70));
+    --slds-g-color-neutral-base-50: #757575;
+    --slds-g-color-on-disabled-1: #757575;
+    --slds-g-color-on-disabled-2: light-dark(#757575, #939393);
+    --slds-g-color-on-surface-1: light-dark(#5c5c5c, #aeaeae);
+    --slds-g-color-on-surface-2: light-dark(#2e2e2e, #e5e5e5);
+    --slds-g-color-on-surface-3: light-dark(#03234d, #d8e6fe);
+    --slds-g-color-surface-1: light-dark(#fff, #242424);
+    --slds-g-color-surface-container-1: light-dark(#fff, #242424);
+    --slds-g-font-family: var(--slds-g-font-family-base);
+    --slds-g-font-family-base: system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+    --slds-g-font-line-height-3: 1.375;
+    --slds-g-font-lineheight-3: var(--slds-g-font-line-height-3);
+    --slds-g-font-scale-1: 0.875rem;
+    --slds-g-font-scale-2: 1rem;
+    --slds-g-font-scale-base: 0.8125rem;
+    --slds-g-font-scale-neg-1: 0.75rem;
+    --slds-g-font-scale-neg-2: 0.625rem;
+    --slds-g-font-size-base: var(--slds-g-font-scale-base);
+    --slds-g-font-weight-6: 600;
+    --slds-g-radius-border-2: 0.5rem;
+    --slds-g-shadow-outline-focus-1: 0px 0px 0px 2px var(--slds-g-color-brand-base-15);
+    --slds-g-sizing-8: 1.75rem;
+    --slds-g-sizing-border-1: 1px;
+    --slds-g-sizing-border-3: 3px;
+    --slds-g-spacing-1: 0.25rem;
+    --slds-g-spacing-2: 0.5rem;
+    --slds-g-spacing-3: 0.75rem;
+    --slds-g-spacing-5: 1.5rem;
+    --slds-r-color-brand-15: #001e5b;
+    --slds-r-color-brand-85: #c2daff;
+    --slds-r-color-error-40: #b60554;
+    --slds-r-color-error-70: #fe8aa7;
+    --slds-s-helptext-color: var(--slds-g-color-on-surface-1);
+    --slds-s-helptext-font-size: var(--slds-g-font-scale-neg-1);
+    --slds-s-input-color: var(--slds-g-color-on-surface-2);
+    --slds-s-input-color-background: var(--slds-g-color-surface-container-1);
+    --slds-s-input-color-background-disabled: var(--slds-g-color-disabled-container-1);
+    --slds-s-input-color-border: var(--slds-g-color-border-2);
+    --slds-s-input-color-border-disabled: var(--slds-g-color-border-disabled-1);
+    --slds-s-input-color-border-focus: var(--slds-g-color-border-2);
+    --slds-s-input-color-disabled: var(--slds-g-color-on-disabled-1);
+    --slds-s-input-radius-border: var(--slds-g-radius-border-2);
+    --slds-s-input-spacing: var(--slds-g-spacing-2);
+    --slds-s-label-color: var(--slds-g-color-on-surface-2);
+    --slds-s-label-font-size: var(--slds-g-font-size-base);
+    --slds-s-label-font-weight: var(--slds-g-font-weight-6);
+    --slds-s-label-spacing-gap: var(--slds-g-spacing-1)
+}
+
+
+.slds-form-element{
+  position:relative;
+  min-width:0;
+}
+
+.slds-form-element__label{
+  overflow-wrap:break-word;
+  word-wrap:break-word;
+  hyphens:auto;
+  display:inline-block;
+  color:var(--slds-s-label-color, var(--slds-g-color-on-surface-2));
+  font-size:var(--slds-s-label-font-size, var(--slds-g-font-scale-neg-2));
+  font-weight:var(--slds-s-label-font-weight);
+  padding-inline-end:var(--slds-g-spacing-2);
+  padding-block-start:var(--slds-g-spacing-1);
+  margin-block-end:var(--slds-s-label-spacing-gap, calc(var(--slds-g-spacing-1) / 2));
+}
+
+.slds-form-element__control{
+  clear:inline-start;
+  position:relative;
+}
+
+.slds-form-element__help{
+  font-size:var(--slds-s-helptext-font-size, var(--slds-g-font-scale-neg-2));
+  margin-block-start:calc(var(--slds-g-spacing-1) / 2);
+  display:block;
+  color:var(--slds-s-helptext-color);
+}
+.slds-input{
+  display:inline-block;
+  padding-block-start:0;
+  padding-inline-end:var(--slds-c-input-spacing-inline-end, var(--slds-s-input-spacing));
+  padding-block-end:0;
+  padding-inline-start:var(--slds-c-input-spacing-inline-start, var(--slds-s-input-spacing));
+  width:100%;
+  line-height:1.875rem;
+  border:1px solid var(--slds-c-input-color-border, var(--slds-s-input-color-border));
+  border-radius:var(--slds-c-input-radius-border, var(--slds-s-input-radius-border));
+  background-color:var(--slds-c-input-color-background, var(--slds-g-color-surface-container-1));
+  color:var(--slds-c-input-text-color, var(--slds-s-input-color, var(--slds-g-color-on-surface-3)));
+  box-shadow:var(--slds-c-input-shadow);
+}
+@media (pointer: coarse) and (hover: none){
+.slds-input{
+    font-size:var(--slds-g-font-scale-2)
+}
+  }
+.slds-input:focus{
+    --slds-c-input-color-border:var(
+      --slds-c-input-color-border-focus,
+      var(--slds-s-input-color-border-focus)
+    );
+    --slds-c-input-background-color:var(--slds-c-input-color-background-focus, revert);
+    --slds-c-input-text-color:var(--slds-c-input-text-color-focus, revert);
+
+    outline:0;
+  }
+.slds-input:focus-visible{
+    --slds-c-input-shadow:var(--slds-c-input-shadow-focus, var(--slds-g-shadow-outline-focus-1));
+
+    border-color:transparent;
+    outline:0;
+  }
+.slds-input[disabled]{
+    background-color:var(--slds-s-input-color-background-disabled, var(--slds-g-color-disabled-container-1));
+    border-color:var(--slds-s-input-color-border-disabled, var(--slds-g-color-border-disabled-1));
+    color:var(--slds-s-input-color-disabled, var(--slds-g-color-on-disabled-2));
+    cursor:not-allowed;
+    user-select:none;
+  }
+.slds-input[disabled]:focus,
+.slds-input[disabled]:active{
+      box-shadow:none;
+    }
+.slds-input[disabled]::placeholder{
+      color:var(--slds-s-input-color-disabled, var(--slds-g-color-on-surface-1));
+    }
+.slds-input[type='search']::-webkit-search-decoration,
+.slds-input[type='search']::-webkit-search-results-button,
+.slds-input[type='search']::-webkit-search-results-decoration{
+    display:none;
+  }
+
+.slds-select{
+  height:calc(1.875rem + (1px * 2));
+  width:100%;
+  border:var(--slds-s-input-sizing-border, var(--slds-g-sizing-border-1)) solid var(--slds-c-select-color-border, var(--slds-s-input-color-border, var(--slds-g-color-border-1)));
+  border-radius:var(
+    --slds-c-select-radius-border,
+    var(--slds-s-input-radius-border, var(--slds-g-radius-border-2))
+  );
+  background-color:var(
+    --slds-c-select-color-background,
+    var(--slds-s-input-color-background, var(--slds-g-color-surface-container-1))
+  );
+  color:var(--slds-c-select-text-color, var(--slds-s-input-color));
+  box-shadow:var(--slds-c-select-shadow, var(--slds-s-input-shadow));
+  transition:background-color 0.1s linear;
+}
+
+.slds-select:focus-visible{
+  border-color:var(--slds-c-select-color-border-focus, transparent);
+  background-color:var(--slds-c-select-color-background-focus, var(--slds-g-color-surface-container-1));
+  color:var(--slds-s-input-color-focus, var(--slds-c-select-text-color-focus));
+  outline:0;
+  box-shadow:var(--slds-g-shadow-outline-focus-1);
+}
+
+.slds-select[disabled]{
+  background-color:var(--slds-g-color-disabled-container-1);
+  border-color:var(--slds-g-color-border-disabled-1);
+  color:var(--slds-g-color-on-disabled-1);
+  cursor:not-allowed;
+  user-select:none;
+  opacity:1;
+}
+
+.slds-select[disabled]:focus,
+.slds-select[disabled]:active{
+  box-shadow:none;
+}
+
+.slds-select_container{
+  position:relative;
+  color:var(--slds-c-select-text-color, var(--slds-s-input-color));
+}
+
+.slds-select_container .slds-select{
+  appearance:none;
+  padding-inline-start:var(--slds-s-input-spacing, var(--slds-g-spacing-2));
+  padding-inline-end:var(--slds-s-input-spacing, var(--slds-g-spacing-5));
+}
+
+.slds-select_container::before,
+.slds-select_container::after{
+  position:absolute;
+  content:'';
+  display:block;
+  inset-inline-end:var(--slds-g-spacing-2);
+  width:0;
+  height:0;
+  border-inline-start:var(--slds-g-sizing-border-3) solid transparent;
+  border-inline-end:var(--slds-g-sizing-border-3) solid transparent;
+  pointer-events:none;
+}
+
+.slds-select_container::before{
+  border-block-end:5px solid currentColor;
+  inset-block-start:calc((var(--slds-g-sizing-8) / 2) - 6px);
+}
+
+.slds-select_container::after{
+  border-block-start:5px solid currentColor;
+  inset-block-end:calc((var(--slds-g-sizing-8) / 2) - 6px);
+}
+/* Local editor layout; no external fonts, sprites, or stylesheet dependencies. */
+*, *::before, *::after { box-sizing: border-box; }
+body.contentful-entry-picker {
+ margin: 0; padding: var(--slds-g-spacing-2);
+ background: var(--slds-g-color-surface-1); color: var(--slds-g-color-on-surface-2);
+ font-family: var(--slds-g-font-family); font-size: var(--slds-g-font-scale-1);
+ line-height: var(--slds-g-font-lineheight-3);
+}
+.contentful-entry-picker .slds-form-element + .slds-form-element { margin-block-start: var(--slds-g-spacing-3); }
+.contentful-entry-picker input, .contentful-entry-picker select { font-family: inherit; font-size: inherit; }
+.contentful-entry-picker input::placeholder { color: var(--slds-g-color-on-surface-1); opacity: 1; }
+.contentful-entry-picker .slds-form-element__help { margin-block-end: 0; overflow-wrap: anywhere; }
+.contentful-entry-picker .contentful-entry-status_error { color: var(--slds-g-color-error-1); }
+@media (forced-colors: active) {
+ .contentful-entry-picker input:focus-visible, .contentful-entry-picker select:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+}
+
+/* In-flow fallback for browsers without anchor positioning and popovers. */
+.contentful-entry-options {
+ margin-block-start: var(--slds-g-spacing-1); max-block-size: 14rem; overflow-y: auto;
+ border: 1px solid var(--slds-g-color-border-1); border-radius: var(--slds-g-radius-border-2);
+ background: var(--slds-g-color-surface-1); padding-block: var(--slds-g-spacing-1); padding-inline: 0;
+}
+.contentful-entry-options[hidden] { display: none; }
+.contentful-entry-group-label { padding: var(--slds-g-spacing-1) var(--slds-g-spacing-2); font-weight: 700; color: var(--slds-g-color-on-surface-1); background: light-dark(#f3f3f3, #333); }
+.contentful-entry-option, .contentful-entry-empty { padding: var(--slds-g-spacing-1) var(--slds-g-spacing-2); overflow-wrap: anywhere; }
+.contentful-entry-option { cursor: pointer; }
+.contentful-entry-options [role="group"] .contentful-entry-option { padding-inline-start: var(--slds-g-spacing-5); }
+.contentful-entry-option:hover, .contentful-entry-option_active { background: var(--slds-g-color-border-1); color: var(--slds-g-color-on-surface-2); }
+@media (forced-colors: active) {
+ .contentful-entry-option_active { outline: 2px solid Highlight; outline-offset: -2px; }
+}
+
+.contentful-entry-input { position: relative; }
+.contentful-entry-input input { padding-inline-end: var(--slds-g-sizing-8); }
+.contentful-entry-indicator {
+ position: absolute; inset-inline-end: var(--slds-g-spacing-3); inset-block-start: calc(50% - 0.25rem);
+ inline-size: 0.4rem; block-size: 0.4rem; border-inline-end: 2px solid currentColor;
+ border-block-end: 2px solid currentColor; transform: rotate(45deg); pointer-events: none;
+}
+
+.contentful-entry-header {
+ display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+ gap: var(--slds-g-spacing-1) var(--slds-g-spacing-2); margin-block-end: var(--slds-g-spacing-1);
+}
+.contentful-entry-header .contentful-entry-label_assistive {
+ position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; padding: 0;
+ border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.contentful-entry-header .slds-form-element__help { flex: 0 1 auto; min-inline-size: 0; margin: 0; margin-inline-start: auto; text-align: end; }
+@supports (position-anchor: --contentful-entry) and (inset-block-start: anchor(end)) and (inline-size: anchor-size(inline)) {
+ #contentful-entry { anchor-name: --contentful-entry; }
+ /* Keep enough document height for Page Designer's iframe resizer while the menu floats. */
+ body.contentful-entry-open { padding-block-end: calc(14rem + var(--slds-g-spacing-2) + var(--slds-g-spacing-1)); }
+ .contentful-entry-options[popover] {
+  position: fixed; position-anchor: --contentful-entry; inset: auto;
+  inset-block-start: anchor(end); inset-inline-start: anchor(start);
+  margin: 0; margin-block-start: var(--slds-g-spacing-1);
+  inline-size: anchor-size(inline);
+  max-inline-size: calc(100vi - 2 * var(--slds-g-spacing-2));
+  max-block-size: 14rem;
+ }
+}
+
+contentful-entry-editor {
+    display: block;
+}

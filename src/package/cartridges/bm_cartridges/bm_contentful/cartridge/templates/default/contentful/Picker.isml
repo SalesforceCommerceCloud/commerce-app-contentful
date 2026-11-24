@@ -1,0 +1,41 @@
+<isdecorate template="application/MenuFrame">
+    <iscontent type="text/html" charset="UTF-8"/>
+    <link rel="stylesheet" href="${URLUtils.staticURL('/contentful/management.css')}" />
+    <div id="contentful-management" class="contentful-management slds-p-around_large slds-theme_default">
+        <h1 class="cf-page-title slds-text-heading_medium slds-p-bottom_large">
+            <isprint value="${Resource.msg('picker.title', 'contentfulManagement', null)}" encoding="htmlcontent"/>
+        </h1>
+        <p class="cf-description slds-p-bottom_large">
+            <isprint value="${pdict.ContentfulManagement.permissionParts[0]}" encoding="htmlcontent"/>
+            <a href="${URLUtils.https('ViewAccessRoles-Start', 'SelectedMenuItem', 'organization_roles', 'CurrentMenuItemId', 'organization')}">
+                <isprint value="${Resource.msg('picker.rolesLink', 'contentfulManagement', null)}" encoding="htmlcontent"/>
+            </a>
+            <isprint value="${pdict.ContentfulManagement.permissionParts[1]}" encoding="htmlcontent"/>
+        </p>
+        <h2 class="cf-section-title slds-text-heading_small slds-p-bottom_medium">
+            <isprint value="${Resource.msg('picker.modelsTitle', 'contentfulManagement', null)}" encoding="htmlcontent"/>
+        </h2>
+        <p class="cf-description slds-p-bottom_medium">
+            <isprint value="${Resource.msg('picker.modelsDescription', 'contentfulManagement', null)}" encoding="htmlcontent"/>
+        </p>
+        <isif condition="${!empty(pdict.ContentfulManagement.error)}">
+            <p class="cf-notice slds-scoped-notification slds-theme_error slds-p-around_small" role="alert">
+                <isprint value="${pdict.ContentfulManagement.error}" encoding="htmlcontent"/>
+            </p>
+        <iselseif condition="${!empty(pdict.ContentfulManagement.contentModelsUrl)}"/>
+            <a href="${pdict.ContentfulManagement.contentModelsUrl}" target="_blank" rel="noopener noreferrer">
+                <isprint value="${Resource.msg('picker.modelsLink', 'contentfulManagement', null)}" encoding="htmlcontent"/>
+                <span class="slds-assistive-text">
+                    <isprint value="${Resource.msg('link.newTab', 'contentfulManagement', null)}" encoding="htmlcontent"/>
+                </span>
+            </a>
+        <iselse/>
+            <p>
+                <isprint value="${Resource.msg('picker.setup', 'contentfulManagement', null)}" encoding="htmlcontent"/>
+                <a href="${URLUtils.url('ViewContentfulConfiguration-Start', 'SelectedMenuItem', 'contentful-configuration', 'CurrentMenuItemId', 'contentful-management')}">
+                    <isprint value="${Resource.msg('configuration.title', 'contentfulManagement', null)}" encoding="htmlcontent"/>
+                </a>
+            </p>
+        </isif>
+    </div>
+</isdecorate>
