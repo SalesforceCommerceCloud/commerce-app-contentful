@@ -46,7 +46,7 @@ resolution; declaration files cannot satisfy runtime imports. See
 
 Remote watch/debug/log operations are explicit Task workflows, excluded from the
 local build. Inspect CLI help without connecting to a sandbox unless authorized;
-see `docs/b2c-development.md` and `.ai/b2c-tooling.md`.
+see `docs/sandbox-development.md` and `.ai/b2c-tooling.md`.
 
 ## Demonstration seed tooling
 

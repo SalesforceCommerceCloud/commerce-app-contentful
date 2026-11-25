@@ -1,6 +1,6 @@
 # Generate mappings with an AI tool
 
-[Mapping contract](model-mappings.md) · [Included examples](included-content-models.md) · [Generate missing models](ai-content-models.md)
+[Mapping contract](model-mappings.md) · [Demonstrations](contentful-demos.md) · [Generate missing models](ai-content-models.md)
 
 Use the supplied [Generate Contentful Mappings skill](../package/storefront-next/.claude/skills/generate-contentful-mappings/SKILL.md)
 to evaluate live Contentful models against the React components in your SFNext

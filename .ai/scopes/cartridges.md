@@ -73,7 +73,7 @@ checks, emits and assembles the CAP; tests execute emitted JavaScript. Type chec
 and ES5 emission do not establish API availability or replace sandbox execution.
 
 Use the official Salesforce B2C Commerce editor extension for ISML formatting and
-Script API IntelliSense; see `docs/b2c-development.md`. Selected platform skill
+Script API IntelliSense; see `docs/sandbox-development.md`. Selected platform skill
 routes are in `.ai/b2c-tooling.md`. Remote watch/debug/log shortcuts are opt-in.
 
 Internal JavaScript helpers use short names because their cartridge paths already

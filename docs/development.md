@@ -1,6 +1,6 @@
 # Development and validation
 
-[Quick start](../README.md) · [Sandbox development](b2c-development.md)
+[Quick start](../README.md) · [Sandbox development](sandbox-development.md)
 
 Use this guide when building or changing the Commerce App itself. To integrate it
 with a storefront, start with [configuration](configuration.md).
@@ -65,6 +65,6 @@ verification. Before releasing changes, check the affected workflows:
 - Storefront rendering, images/video, CSP and Live Preview.
 - Site isolation and any affected install/uninstall behavior.
 
-See [sandbox development](b2c-development.md) for cartridge uploads and debugging,
+See [sandbox development](sandbox-development.md) for cartridge uploads and debugging,
 and [troubleshooting](debugging.md) for diagnostics. Contributor implementation
 and test conventions live in [AGENTS.md](../AGENTS.md) which routes to the relevant scoped guides.

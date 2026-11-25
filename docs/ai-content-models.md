@@ -1,6 +1,6 @@
 # Generate Contentful models from storefront components
 
-[Mapping skill](ai-model-mappings.md) · [Included models](included-content-models.md)
+[Mapping skill](ai-model-mappings.md) · [Demonstration models](contentful-demos.md)
 
 Use the supplied [Generate Contentful Models skill](../package/storefront-next/.claude/skills/generate-contentful-models/SKILL.md)
 when your storefront has components but your Contentful space has no suitable

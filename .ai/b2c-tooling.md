@@ -1,7 +1,7 @@
 # B2C platform tooling and skill routing
 
 Read this when work needs Salesforce platform behavior, cartridge/ISML guidance,
-or a sandbox workflow. Consumer setup is in `docs/b2c-development.md`; this file
+or a sandbox workflow. Consumer setup is in `docs/sandbox-development.md`; this file
 contains agent routing rather than copied upstream instructions.
 
 ## Read the relevant bundled skill

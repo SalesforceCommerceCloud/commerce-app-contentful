@@ -60,7 +60,7 @@ Restore the desired level afterward. See Salesforce's
 
 ### CLI log workflows
 
-With a [configured sandbox](b2c-development.md#select-a-sandbox), run:
+With a [configured sandbox](sandbox-development.md#select-a-sandbox), run:
 
 ```sh
 npm exec -- task logs:ecom -- --instance dev --since 10m --count 100

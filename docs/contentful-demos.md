@@ -94,6 +94,9 @@ visible. Provisioning never creates environments, changes site settings or deplo
 
 ## About Us
 
+For a smaller Page Designer example, select a provisioned About Us card with
+**Contentful Content** rather than the whole page entry.
+
 The demo reproduces the default About Us fallback: title, breadcrumbs, five cards,
 a responsive vision/values grid, links and one shared image (`hero-02.webp`). The
 existing Contact component remains between the mapped regions, including its

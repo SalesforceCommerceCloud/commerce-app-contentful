@@ -1,6 +1,6 @@
 # Configure Contentful model mappings
 
-[Configuration](configuration.md) · [Included models and starter JSON](included-content-models.md) · [Troubleshooting](debugging.md)
+[Configuration](configuration.md) · [Demonstrations](contentful-demos.md) · [Troubleshooting](debugging.md)
 
 Edit `src/extensions/contentful/config/model-mappings.json` in your SFNext
 repository. Keep mappings server-only. Business Manager does not configure or
@@ -40,7 +40,7 @@ and read-only API access; review the generated mappings before applying them.
    deployment. Build/typecheck and deploy the storefront, publish entries and
    references, then select an entry in Page Designer and verify rendering.
 
-The copied file contains [starter mappings](included-content-models.md#starter-mappings).
+The copied file contains [starter mappings](../package/storefront-next/src/extensions/contentful/config/model-mappings.json).
 There is no implicit default configuration: `{}` disables all models. Every mapping
 change requires a rebuild and deployment. The copy helper overwrites the entire
 overlay, including this file; restore custom mappings from version control after
@@ -113,7 +113,7 @@ or hyphen names; prototype keys are prohibited. Literal defaults allow JSON
 objects/arrays up to eight levels deep.
 
 See [configuration](configuration.md) for connection settings and deployment, and
-the [included model reference](included-content-models.md) for starter JSON.
+the [shipped mapping configuration](../package/storefront-next/src/extensions/contentful/config/model-mappings.json) for starter JSON.
 
 ## Component authoring
 

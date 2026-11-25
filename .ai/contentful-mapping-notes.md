@@ -1,7 +1,7 @@
 # Mapping implementation notes
 
 [Architecture](architecture.md) · [Consumer contract](../docs/model-mappings.md) ·
-[Included model reference](../docs/included-content-models.md)
+[Demonstration models](../docs/contentful-demos.md)
 
 Paths below are relative to `package/storefront-next/src/` unless otherwise stated.
 Keep runtime details here; the consumer mapping guide describes configuration.
