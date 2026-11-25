@@ -37,7 +37,7 @@ export class ContentfulImageMetadata {
     contentfulAsset!: { assetId: string };
 
     @AttributeDefinition({
-        name: "Custom alternative text",
+        name: "Custom ALT Text",
         description: "Override the Contentful description. Leave blank to use the image description or title.",
         type: "string",
         required: false,
@@ -45,7 +45,7 @@ export class ContentfulImageMetadata {
     altText?: string;
 
     @AttributeDefinition({
-        name: "Decorative image",
+        name: "Decorative Image",
         description: "Use empty alternative text for an image that adds no information.",
         type: "boolean",
         defaultValue: false,

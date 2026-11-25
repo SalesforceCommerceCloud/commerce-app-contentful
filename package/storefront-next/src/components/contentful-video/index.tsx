@@ -37,7 +37,7 @@ export class ContentfulVideoMetadata {
     contentfulAsset!: { assetId: string };
 
     @AttributeDefinition({
-        name: "Poster image",
+        name: "Poster Image",
         description: "Optionally choose a published image to display before playback.",
         type: "custom",
         required: false,
@@ -46,7 +46,7 @@ export class ContentfulVideoMetadata {
     posterAsset?: { assetId: string };
 
     @AttributeDefinition({
-        name: "Custom video label",
+        name: "Custom Video Label",
         description:
             "Override the Contentful description or title used to label the player. This does not replace captions.",
         type: "string",
@@ -98,7 +98,7 @@ export class ContentfulVideoMetadata {
     captionsUrl?: string;
 
     @AttributeDefinition({
-        name: "Captions language",
+        name: "Captions Language",
         description: "BCP 47 language tag, such as en-US. Leave blank to use the storefront locale.",
         type: "string",
         required: false,

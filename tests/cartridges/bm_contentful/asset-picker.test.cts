@@ -1438,7 +1438,7 @@ test(`hydration cancellation does not display a lookup failure`, async (t) => {
 
 test("video trigger uses the complete English choose label", async (t) => {
     const app = await mount(t, { mediaType: "video" });
-    assert.equal(element(app, "choose").textContent, "Choose video");
+    assert.equal(element(app, "choose").textContent, "Choose Video");
 });
 
 for (const { mediaType, summary } of [

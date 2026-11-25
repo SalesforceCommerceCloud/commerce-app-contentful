@@ -1192,6 +1192,7 @@ class ContentfulConfiguration extends LitElement {
                         <summary class="cf-section-summary" id=${`${section}Heading`}
                             ><h2 class="cf-section-title">${this.t(`section.${section}`)}</h2></summary
                         ><div class="cf-section-fields slds-p-top_medium">
+                            ${section === "Connection" ? html`<p class="cf-description slds-p-bottom_medium">${this.t("section.Connection.description")}</p>` : nothing}
                             ${section === "LivePreview" ? html`<p class="cf-description slds-p-bottom_medium">${this.t("previewSecret.description")}</p>` : nothing}
                             ${repeat(
                                 this.model.fields.filter((field) => field.section === section && !field.group),

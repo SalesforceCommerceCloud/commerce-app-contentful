@@ -22,14 +22,14 @@
         },
         {
           "id": "altText",
-          "name": "Custom alternative text",
+          "name": "Custom ALT Text",
           "description": "Override the Contentful description. Leave blank to use the image description or title.",
           "type": "string",
           "required": false
         },
         {
           "id": "decorative",
-          "name": "Decorative image",
+          "name": "Decorative Image",
           "description": "Use empty alternative text for an image that adds no information.",
           "type": "boolean",
           "default_value": false

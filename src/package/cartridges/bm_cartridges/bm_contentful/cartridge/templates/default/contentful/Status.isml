@@ -5,6 +5,9 @@
         <h1 class="cf-page-title slds-text-heading_medium slds-p-bottom_large">
             <isprint value="${Resource.msg('status.title', 'contentfulManagement', null)}" encoding="htmlcontent"/>
         </h1>
+        <p class="cf-description slds-p-bottom_large">
+            <isprint value="${Resource.msg('status.description', 'contentfulManagement', null)}" encoding="htmlcontent"/>
+        </p>
         <isif condition="${!empty(pdict.ContentfulManagement.error)}">
             <p class="cf-notice slds-scoped-notification slds-theme_error slds-p-around_small slds-m-bottom_medium" role="alert">
                 <svg class="cf-icon" aria-hidden="true" focusable="false">
@@ -77,7 +80,7 @@
                             <isprint value="${Resource.msg('status.results', 'contentfulManagement', null)}" encoding="htmlcontent"/>
                         </caption>
                         <thead>
-                            <tr class="slds-text-title_caps">
+                            <tr>
                                 <th scope="col">
                                     <isprint value="${Resource.msg('status.api', 'contentfulManagement', null)}" encoding="htmlcontent"/>
                                 </th>
@@ -114,9 +117,6 @@
                     </table>
                 </div>
             </div>
-            <p class="slds-text-body_small">
-                <isprint value="${Resource.msg('status.description', 'contentfulManagement', null)}" encoding="htmlcontent"/>
-            </p>
         </isif>
     </div>
 </isdecorate>
