@@ -19,7 +19,7 @@ import { Region, type ComponentType } from "@/components/region";
 import { Component } from "@/lib/decorators/component";
 import { RegionDefinition } from "@/lib/decorators/region-definition";
 
-@Component("aboutUsGrid", { name: "Contentful About Us two-column section", group: "Contentful Demo" })
+@Component("aboutUsGrid", { name: "Contentful About Us two-column section", group: "Contentful" })
 @RegionDefinition([
     { id: "left", name: "Left card", maxComponents: 1 },
     { id: "right", name: "Right card", maxComponents: 1 },

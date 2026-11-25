@@ -19,7 +19,7 @@ import { RegionDefinition } from "@/lib/decorators/region-definition";
 import type { ComponentType } from "@/components/region";
 import ContentCard from "@/components/content-card";
 import { useContentfulInspector } from "@/extensions/contentful/lib/content-preview";
-@Component("homeCard", { name: "Contentful homepage card", group: "Contentful Demo" })
+@Component("homeCard", { name: "Contentful homepage card", group: "Contentful" })
 @RegionDefinition([])
 // oxlint-disable-next-line react/only-export-components -- Page Designer metadata is co-exported with its React component
 export class ContentfulHomeCardMetadata {}

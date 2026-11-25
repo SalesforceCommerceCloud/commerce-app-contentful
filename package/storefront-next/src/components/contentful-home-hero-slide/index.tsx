@@ -20,7 +20,7 @@ import type { ComponentProps } from "react";
 import type { ComponentType } from "@/components/region";
 import Hero from "@/components/hero";
 import { useContentfulInspector } from "@/extensions/contentful/lib/content-preview";
-@Component("homeHeroSlide", { name: "Contentful homepage hero-slide", group: "Contentful Demo" })
+@Component("homeHeroSlide", { name: "Contentful homepage hero-slide", group: "Contentful" })
 @RegionDefinition([])
 // oxlint-disable-next-line react/only-export-components -- Page Designer metadata is co-exported with its React component
 export class ContentfulHomeHeroSlideMetadata {}
