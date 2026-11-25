@@ -30,7 +30,7 @@ import { Component } from "@/lib/decorators/component";
 import { RegionDefinition } from "@/lib/decorators/region-definition";
 import { useContentfulInspector } from "@/extensions/contentful/lib/content-preview";
 
-@Component("aboutUsPage", { name: "Contentful About Us demo page", group: "Contentful" })
+@Component("aboutUsPage", { name: "Contentful About Us demo page", group: "Contentful Demo" })
 @RegionDefinition([
     { id: "headline", name: "Before contact" },
     { id: "additionalinformation", name: "After contact" },

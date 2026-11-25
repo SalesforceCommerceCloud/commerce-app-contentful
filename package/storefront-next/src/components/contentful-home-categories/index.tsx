@@ -25,7 +25,7 @@ import {
     useContentfulHomeCommerce,
     type ContentfulHomeCommerceResult,
 } from "@/extensions/contentful/lib/home-commerce";
-@Component("homeCategories", { name: "Contentful homepage categories", group: "Contentful" })
+@Component("homeCategories", { name: "Contentful homepage categories", group: "Contentful Demo" })
 @RegionDefinition([])
 // oxlint-disable-next-line react/only-export-components -- Page Designer metadata is co-exported with its React component
 export class ContentfulHomeCategoriesMetadata {}

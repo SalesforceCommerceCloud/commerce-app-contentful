@@ -18,7 +18,7 @@ import { Component } from "@/lib/decorators/component";
 import { RegionDefinition } from "@/lib/decorators/region-definition";
 import { Region, type ComponentType } from "@/components/region";
 import { useContentfulInspector } from "@/extensions/contentful/lib/content-preview";
-@Component("homePage", { name: "Contentful homepage page", group: "Contentful" })
+@Component("homePage", { name: "Contentful homepage page", group: "Contentful Demo" })
 @RegionDefinition([{ id: "sections", name: "Homepage sections" }])
 // oxlint-disable-next-line react/only-export-components -- Page Designer metadata is co-exported with its React component
 export class ContentfulHomePageMetadata {}
