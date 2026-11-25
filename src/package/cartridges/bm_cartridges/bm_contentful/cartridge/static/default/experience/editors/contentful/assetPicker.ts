@@ -475,7 +475,7 @@ class ContentfulAssetEditor extends LitElement {
                     type="search"
                     autocomplete="off"
                     aria-describedby="contentful-asset-status"
-                    placeholder=${this.messages.text(`${this.mediaType}.search`)}
+                    placeholder=${this.messages.text(`${this.mediaType}.searchPlaceholder`)}
                     ?disabled=${blocked}
                     @input=${this.onInput}
                     @compositionend=${this.onCompositionEnd}

@@ -816,7 +816,7 @@ test("entry browser: omits Load more for the bounded recent list", async (t) => 
     const note = ui.window.document.querySelector('[role="note"]');
     (note! as HTMLElement).click();
     assert.equal(
-        ui.options().some((option) => /Load more/.test(option.textContent)),
+        ui.options().some((option) => /Load More/.test(option.textContent)),
         false,
     );
 });
@@ -1066,7 +1066,7 @@ test("entry browser: retries recent lookup when reopened after failure", async (
     await settle();
     assert.deepEqual(
         ui.options().map((option) => option.textContent),
-        ["Clear selection", "recent"],
+        ["Clear Selection", "recent"],
     );
 });
 

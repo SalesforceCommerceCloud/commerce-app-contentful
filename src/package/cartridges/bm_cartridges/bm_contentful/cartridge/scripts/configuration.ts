@@ -33,6 +33,7 @@ const MESSAGE_KEYS = [
     "link.newTab",
     "previewSecret.description",
     "section.Connection",
+    "section.Connection.description",
     "section.LivePreview",
     "section.Rendering",
     "setup.aliases",
