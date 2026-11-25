@@ -1,5 +1,7 @@
 # Storefront installation and local tooling
 
+Applies to `scripts/` and repository build/validation tooling.
+
 `copy-to-storefront.cjs` implements `npm run install:storefront -- <root>` for an
 existing SFNext repository. It merges the complete `package/storefront-next/`
 overlay, overwriting matching files and retaining unrelated files. New overlay
@@ -52,6 +54,9 @@ see `docs/b2c-development.md` and `.ai/b2c-tooling.md`.
 `contentful-demo.cjs` own local blueprints and the shared provisioning workflow.
 Their comments own plan/recovery contracts; consumer instructions belong in
 `docs/contentful-demos.md`. Keep schemas and values aligned with mappings/views.
+The homepage baseline is the fallback in `src/routes/_app._index.tsx`, not the
+authored homepage library; About Us uses the empty-region fallback. Preserve these
+baselines when updating source discovery.
 Preserve interrupted-run recovery tests. Local plans remain network-free; remote
 writes require an explicit target and management access. CMA credentials and
 provisioning helpers never ship in the storefront overlay.

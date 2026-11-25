@@ -112,6 +112,11 @@ Use per-request Resource lookups: `contentfulManagement.properties` for manageme
 `contentfulPicker.properties` for editors/endpoints. No module-level translated
 caches or translated technical IDs. Keep full media-specific messages, CLDR count
 fallback and literal numbered browser substitution separate from Java MessageFormat.
+English supplies `one`/`other`; missing extra CLDR categories use translated
+`other`, while missing `one`/`other` use platform bundle fallback. Preserve
+media-specific complete messages and numbered placeholders; double literal
+apostrophes only in Java MessageFormat messages. Native enum tokens and literal
+custom-editor/CAP JSON labels do not resolve cartridge resource keys.
 Use textContent/attributes or encoded ISML, never dynamic HTML. Metadata bundles
 mirror component paths under `templates/resources/experience/`; BM XML/IMPEX
 labels use `xml:lang`. Keep fallback bundles aligned with metadata.
@@ -119,7 +124,7 @@ labels use `xml:lang`. Keep fallback bundles aligned with metadata.
 ## Guided Setup
 
 Configuration's module grant, selected-site login and POST/CSRF rules also protect
-Guided Setup. Consumer steps live in `docs/guided-setup/README.md`; server/browser
+Guided Setup. Consumer steps live in `docs/configuration.md#guided-setup`; server/browser
 comments own temporary-session and refresh internals.
 
 The PAT has the user's account access; only the app's governed requests are GET-only.
@@ -141,7 +146,7 @@ must not misreport a completed save. Sandbox checks remain necessary for native
 permissions, US/EU connectivity, styling and clipboard behavior.
 
 `npm run build` runs source, template and artifact validation. See
-`docs/development.md` for targeted Task commands and `tests/AGENTS.md` for mock
+`docs/development.md` for targeted Task commands and `.ai/scopes/tests.md` for mock
 boundaries. Read upstream BM/ISML guidance through `.ai/b2c-tooling.md` when needed.
 
 Service credential links use native `ServiceCredential-DisplayDetails` with the

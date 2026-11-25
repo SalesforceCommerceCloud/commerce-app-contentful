@@ -15,7 +15,7 @@ create Contentful models, entries or assets.
 ## Requirements
 
 Complete the [CAP installation](../README.md#install) and
-[Guided setup](guided-setup/README.md), configure the associated MRT Delivery token,
+[Business Manager connection setup](configuration.md#business-manager-connection), configure the associated MRT Delivery token,
 and register the image CSP contributor. Both demos reuse native storefront views;
 review [SFNext compatibility](development.md#sfnext-compatibility) before building
 the overlay, including when a demo route will be unused. Customized
@@ -71,9 +71,8 @@ supported by the default reference depth of **3**.
    ```
 
    This makes no API calls. A missing locale is prompted as text. The optional JSON
-   contains schemas, source-derived values, image paths and stable IDs; an existing
-   output file is not overwritten. Provisioning independently generates its plan
-   from current source and does not require or read this file.
+   contains schemas, content, image paths and stable IDs; an existing output file is
+   not overwritten. `--apply` uses the current storefront source, not this plan file.
 
 4. Ensure the site's BM connection selects the **same space and environment** used
    for provisioning, and that its Delivery key can access that environment. The
@@ -112,16 +111,13 @@ before using this baseline for comparison.
 | `sfnextDemoAboutUsCard` | `Contentful.aboutUsCard` | Title, plain-text body, image/alt, CTA and presentation preset. |
 | `sfnextDemoAboutUsGrid` | `Contentful.aboutUsGrid` | One referenced card in each responsive column.                  |
 
-The card delegates to native `ContentCard`; presets preserve presentation without
-storing CSS classes in Contentful. Seven entries comprise five cards, one grid and
-the root. The shared image asset has ID `sfnext-demo-about-us-image`.
+The card's presentation preset selects its layout. The shared image asset has ID
+`sfnext-demo-about-us-image`.
 
 ## Homepage
 
-This demo intentionally reproduces the richer fallback in
-`src/routes/_app._index.tsx`, independently of authored Page Designer content.
-The shipped library can populate homepage regions with sparse carousel definitions,
-so the ordinary homepage need not display that fallback.
+This demo reproduces the storefront's default homepage fallback rather than any
+authored Page Designer homepage content.
 
 The initial order is a four-slide hero carousel, featured products, popular
 categories, Women/Men collection cards, and centered “Style for Real Life” text.
@@ -157,20 +153,15 @@ reuses the storefront's native hero, card, product and category views.
 
 ## Rendering and Live Preview
 
-Both routes use `loadContentfulEntry` for server-side fetching, mapping and renderer
-preparation. They load published Delivery content; query parameters do not enable
-drafts. An unavailable root returns **503** with an in-shell error view; that alone
+Both routes load published Delivery content; query parameters do not enable drafts.
+An unavailable root returns **503** with an in-shell error view; that alone
 does not prove a Contentful 404. Unresolved child references can be omitted, so
 publish and verify the entire graph. Responses use `Cache-Control: no-store` and
-`X-Robots-Tag: noindex, nofollow`. Contentful's CDN supplies content caching; no
-process-local content or Commerce cache is introduced.
+`X-Robots-Tag: noindex, nofollow`.
 
 Use the separate [authorized Live Preview route](live-preview.md) to inspect and
-refresh editorial content after saves. About Us title/breadcrumb fields have
-individual inspector targets; its cards target title and its grid targets
-`internalName`. Homepage wrappers target slide/card titles, grid/carousel internal
-names and section headings. Native views do not expose separate inspector slots
-for every nested field.
+refresh editorial content after saves. Inspector targets cover page metadata,
+section headings and selected card/slide fields; nested fields may share a target.
 
 The generic preview route previews homepage editorial content, but shows
 unavailable messages for commerce sections. Consumers can extend their authorized
@@ -191,6 +182,5 @@ appears. Also test unavailable root content and incomplete references.
   failures must not suppress the other sections. Compare against the source
   fallback, rather than assuming parity with the currently authored homepage.
 
-CAP tests mock Contentful/B2C/SFNext boundaries. A consumer build/typecheck and
-browser checks remain necessary; local success does not establish live credentials,
-preference synchronization, publication visibility, catalog availability or deployed CSP.
+Build and typecheck your storefront, then verify in the browser with your deployed
+credentials, synchronized preferences, published content, catalog and CSP.

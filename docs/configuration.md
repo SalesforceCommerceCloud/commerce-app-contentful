@@ -1,24 +1,47 @@
 # Configuration and storefront setup
 
-Use [Guided Setup](guided-setup/README.md) as the preferred connection setup path:
-connect to Contentful, select a space, its Delivery key and an enabled environment
-or alias, validate and save, then
-set the native service credential passwords and apply the generated MRT secrets snippet. This configures one site connection for
-both the design tools and storefront; non-secret settings synchronize from BM.
-The tables below describe the shared settings and separately stored secrets.
-
 [Quick start](../README.md) · [Model mappings](model-mappings.md) · [Troubleshooting](debugging.md)
+
+Configure one connection per Business Manager site. Non-secret preferences
+synchronize to SFNext; API keys must be configured separately for ECOM and MRT.
+Entry mappings remain in [storefront JSON](model-mappings.md).
 
 ## Business Manager connection
 
-The [Contentful management module](business-manager.md) provides site-specific
-Status, Configuration and Content Picker pages. Select the target site and open
-**Merchant Tools → Contentful → Configuration**. Start with **Guided Setup** to
-discover and validate the connection. For manual configuration or later edits,
-expand **Connected Environment**. **Live Preview** below it explains MRT secret setup and controls preview behavior; reference depth and retry/timeout settings are under
-**Content Retrieval**. Connected Environment links to the site’s native service
-credentials; API keys are entered in those credentials’ Password fields. Mappings live in the
-[storefront JSON file](model-mappings.md), separate from BM preferences.
+Select the target site and open **Merchant Tools → Contentful → Configuration**.
+Connection administrators need the site's full **Configuration** module access;
+entering native credential passwords also requires Services administration access.
+See [role permissions](business-manager.md#enable-access).
+
+### Guided Setup
+
+1. Use the PAT link in the instructions to create or retrieve a Contentful personal
+   access token. Enter it, choose the US or EU region, and connect. The app only
+   reads Contentful; it does not create content or API keys. The PAT needs access
+   to the target space and its keys. If the temporary session expires after
+   15 minutes, reconnect.
+2. Select a space, a Delivery API key, and an environment or alias explicitly
+   enabled for that key. If an expected environment is absent, check the key's
+   grants in Contentful. Choose **Save** to persist the non-secret connection.
+3. In the displayed **Service Credentials** table, copy each discovered key and
+   use its link to open the native credential editor. Set the **Password** field
+   and save. Delivery and Preview credentials are separate. The table checks
+   connectivity after editor loads/closure; use **Contentful → Status** to check manually.
+4. Copy the **Managed Runtime Environment Variables** snippet and apply it to the
+   associated deployed MRT environment. BM does not deploy these secrets. The
+   discovered keys and snippet disappear on navigation/reload; reconnect to retrieve
+   them again. Never commit them to source control.
+
+The PAT is temporary and is not saved as a site preference or exported to MRT.
+Cancel clears the setup session without changing the connection. The app does not
+revoke PATs; manage them in Contentful.
+
+### Manual settings
+
+Expand **Connected Environment** to enter or adjust connection settings and follow
+its native credential links to set API keys. **Content Retrieval** contains
+reference depth, retries and timeout; **Live Preview** contains inspector and
+editor-origin options described below.
 
 Business Manager is the source of non-secret settings for both ECOM and MRT.
 The Configuration page uses these fields:
@@ -35,18 +58,22 @@ The Configuration page uses these fields:
 | Retries (0–3)          | No                   | `2`                     | Storefront entries, images and videos; `contentfulFetchRetries`. Additional attempts for network/JSON failures, HTTP 429 and 5xx. |
 | Timeout (1–30000 ms)   | No                   | `4000`                  | Storefront entries, images and videos; `contentfulFetchTimeoutMs`. Timeout for each attempt. ECOM uses its service profile.       |
 
-The CAP provisions both credential records per site. Guided Setup displays only
-newly discovered tokens, with copy buttons and native editor popup links. Closing
-an editor triggers the Status probe and shows a green check only for a successful
-Contentful collection response. Manual setup uses the native links in Connection
-details. See [credential setup and lifecycle](guided-setup/README.md#multiple-sites-and-credential-lifecycle).
-MRT has no access to ECOM service credential passwords, so configure its environment
-variables separately.
+### Credentials and multiple sites
 
-The CAP connection-health hook checks only the configured Delivery host, key and
-environment for access to content types; an empty collection is healthy. The Status
-page independently lists Delivery and Preview results, probing Preview only when
-its key is configured. Neither validates mappings, renderer compatibility or MRT credentials.
+The CAP provisions instance-wide credential records named
+`contentful.<site ID>.delivery` and `contentful.<site ID>.preview` for each site.
+Enter passwords in **Administration → Operations → Services → Credentials** or
+follow the Configuration page's native links. Saved passwords cannot be read back
+through this app. MRT cannot read them; use its separate environment variables.
+
+CAP uninstall cleanup runs only when the last site is removed. Credential pairs
+for sites removed earlier can remain. After confirming that a site no longer uses
+them, delete those pairs manually in **Services → Credentials**. Do not remove
+credentials still used by another site.
+
+The CAP health hook checks Delivery access to content types; an empty collection
+is healthy. BM Status also checks Preview when configured. Neither validates MRT
+credentials, mappings, renderers or deployed pages.
 
 ## Preview access secret
 
@@ -75,27 +102,15 @@ snippet and apply it to the associated deployed environment. Alternatively, set
 secrets manually in Runtime Admin. Use a local `.env` for development. ECOM service credentials are separate from MRT and
 cannot provide its environment variables. Do not store secrets in plain-text preferences.
 
-MRT entry/image/video server loaders read the current site's synchronized preferences
-through `getSitePreferencesLazy(context)`. Keep the template's site-context and
-lazy data-store middleware enabled, with site context first. The server resolver
-uses these preferences directly; there are no non-secret Contentful environment
-variable overrides. Model mappings remain storefront-owned JSON.
+Keep SFNext's site-context and lazy data-store middleware enabled, with site
+context first. Non-secret Contentful environment-variable overrides are not
+supported. For local development, connect the standard data store to the selected
+BM site; only secrets belong in the local `.env`.
 
-Entry, image and video loaders take the active locale from SFNext's site context via
-`getContentfulLocale(context)` and send that identifier as Contentful's `locale`
-query parameter. The resolver reads SFNext site context; Page Designer's `default`
-sentinel resolves to the current site's configured default locale. It never sends
-`locale=default` to Contentful. No locale setting or identifier mapping is required in BM or MRT.
-For authorized live preview, `cf_locale` overrides the active storefront locale;
-without it, the active locale is used. Missing or invalid locale context prevents
-loading instead of choosing a different language. Keep site-context middleware
-enabled for both shopper routes and the supplied preview route.
-
-The preference object and credentials remain server-only: loaders return mapped
-content/image/video props and, for authorized preview, its enabled/locale state
-and the safe inspector/editor-origin settings.
-They do not return the configuration object or BM password fields.
-Live preview requires per-request authorization; health checks use Delivery only.
+Content uses the active SFNext site locale. Page Designer's `default` sentinel
+resolves to that site's configured default locale. No BM locale mapping is required.
+Missing or invalid locale context prevents loading. Authorized Live Preview may
+supply `cf_locale`; otherwise it uses the active storefront locale.
 
 Preference changes can take up to five minutes to synchronize. Cached page
 responses can delay visible changes further. Missing preferences use documented
@@ -105,9 +120,7 @@ allowlist; enter a hostname without a scheme or path.
 See [Salesforce's MRT Data Store guide](https://developer.salesforce.com/docs/commerce/b2c-commerce/guide/sfnext-mrt-data-store.html).
 
 Each entry/image/video loader call fetches from Contentful; published content relies on
-its Delivery CDN. There is no app-level content cache. For local development,
-configure the storefront's standard data-store access to the selected BM site;
-Contentful connection values are not supplied through a second local `.env`.
+its Delivery CDN. There is no app-level content cache.
 
 A local `.env` does not configure deployed MRT. From the consumer storefront root:
 
@@ -167,13 +180,10 @@ build/typecheck and deploy the consumer storefront normally.
 
 ## Allow Contentful images
 
-The standalone **Contentful Image** component uses the same private connection
-settings and image CSP contributor as entry-based rendering. It resolves published
-assets through the Delivery API even when entry preview is enabled. It requires no
-model mapping. The picker accepts HTTP(S) and protocol-relative image URLs without
-a host allowlist, preserving existing queries and fragments. It does not generate
-signatures for embargoed assets. Browser CSP must permit the actual image hosts;
-extend the storefront CSP contributor for regional or other delivery origins.
+**Contentful Image** always resolves published Delivery assets, including during
+entry preview, and needs no model mapping. The app does not generate embargoed-asset
+signatures. Browser CSP must permit the actual media origins; extend the supplied
+contributor for custom origins.
 
 Contentful images are served from `https://images.ctfassets.net` and
 `https://images.eu.ctfassets.net` for EU spaces. The installation
@@ -207,17 +217,11 @@ const contributors = [
 middleware = createSecurityHeadersMiddleware(config.security?.headers ?? {}, contributors);
 ```
 
-The contributor is active whenever registered and runs at server startup. The
-installation script copies its module but does not edit the storefront's middleware.
-CAP installation does not register it automatically;
-copying the file alone does not activate it. This approach requires an SFNext SDK
-version that exports `CspContributor` and accepts contributors in
+Registration is explicit: copying the overlay does not activate the contributor.
+Your SFNext SDK must export `CspContributor` and accept contributors in
 `createSecurityHeadersMiddleware`.
 
-No additional `config.server.ts` modification is needed for this origin when the
-contributor is registered. Existing custom security configuration remains in effect.
-Contentful API requests run server-side and do not
-require browser `connect-src` changes.
+Contentful API requests run server-side and require no browser `connect-src` changes.
 
 Build and redeploy the storefront. In browser DevTools, inspect the page document's
 `Content-Security-Policy` response header and confirm that `img-src` includes the
@@ -252,18 +256,9 @@ Storefront Next reads their synchronized values.
 Reload preview after changing them and allow MRT synchronization to finish.
 The preference does not enable draft access or replace the preview secret/token.
 
-Preview framing has its own `createContentfulPreviewCspContributor` in
-`src/extensions/contentful/lib/preview-csp.server.ts`. Unlike the image
-contributor, it is consumed by the authorized `contentPreviewMiddleware`; do not
-register it in the boot-static security contributor list. Configure the middleware
-before `securityHeadersMiddleware` as shown in [preview setup](live-preview.md#register-preview-middleware).
-It also handles `X-Frame-Options` and response caching. No global Contentful framing
-overrides in `config.server.ts` are required.
-
-For optional draft previews, save-based refresh and field inspection, follow
-[the live preview guide](live-preview.md). Consumer middleware must protect preview
-HTML/data responses from caching.
-
-The preview route is supplied in `src/extensions/contentful/routes/`; SDK `flatRoutes()`
-discovers it on rebuild. No manual preview route creation is needed. Root preview
-middleware and SDK installation remain explicit setup steps.
+Follow [Live Preview setup](live-preview.md) for the preview middleware,
+request-specific framing CSP, SDK configuration and Contentful preview URLs.
+Register preview middleware before security headers; do not register the preview
+CSP contributor in the static media contributor list. Preview HTML and data
+responses must remain uncached. The supplied route is discovered on rebuild;
+SDK installation and middleware registration are explicit setup steps.

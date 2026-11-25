@@ -47,49 +47,24 @@ the Contentful search endpoint.
 
 ## Status
 
-Shows space ID, environment and key-presence indicators.
-Opening/reloading checks Delivery and, when its key is configured, Preview access
-independently. Each API has its own status row and uses its corresponding BM host
-and key with the configured space/environment. A missing key is shown as not
-configured and is never replaced with the other API's key. Keys and upstream
-response bodies are never displayed. The CAP health hook checks Delivery only.
-The Preview key does not configure MRT or enable storefront Live Preview. Connectivity checks model
-access, not individual entries, draft rendering, images or deployment. Governed
-service timeouts, rate limits and circuit breakers still apply.
+Opening/reloading Status checks Delivery and, when configured, Preview independently
+using the site's hosts, keys, space and environment. It shows connection details
+and key-presence indicators, never saved keys. The CAP health hook checks Delivery
+only. Neither check validates MRT credentials, mappings or storefront deployment;
+a Preview success does not enable storefront Live Preview.
 
 ## Configuration
 
-Start with [Guided Setup](guided-setup/README.md), the recommended path to discover
-Contentful spaces, keys and environments and validate the selected connection.
-Select a space, then one of its Delivery keys, then one
-of that key's enabled environments or aliases. Changing space clears the key and
-environment selections; changing key clears the environment.
-Use the personal access token link embedded in the instructions. Enter a PAT
-and select its region to connect. The wizard only reads Contentful.
-**Save** persists the site's shared settings and reveals
-a Service Credentials table containing both API keys and an MRT secrets snippet to copy to the associated deployed environment. Saving in
-BM does not deploy those secrets; see
-[MRT settings](configuration.md#mrt-connection-and-optional-settings).
+Use [Guided Setup](configuration.md#guided-setup) to select a Contentful space,
+Delivery key and enabled environment/alias. After saving, set native credential
+passwords and apply the separate MRT secrets snippet. BM saves do not deploy MRT
+secrets; Services administration permission is required to enter passwords.
 
-**Connected Environment**, **Live Preview** and **Content Retrieval** are collapsible
-sections, closed initially. Expand a heading to edit its fields. Connected Environment groups each key card and host under **Delivery API** or
-**Preview API**. The **Delivery Key** and **Preview Key** card labels open their
-native credential editors in a new window; their Configured/Not configured status
-matches the key cards on Status. Reference depth and storefront retry/timeout settings are under Content Retrieval.
-Connected Environment links to the site's Delivery and Preview service credentials.
-Set API keys in their native **Password** fields with Services administration
-permission. Guided Setup offers key copying, native editor popups and connectivity
-checks; see [Guided Setup](guided-setup/README.md).
-
-The **Live Preview** section follows Connected Environment. It directs users to
-set **`CONTENTFUL_PREVIEW_SECRET`** directly in each associated MRT environment.
-Generate a long random value distinct from Contentful API keys and use it in the
-Contentful preview URLs. The app does not accept, store or export this access secret
-in Business Manager. Inspector and editor-origin preferences remain editable here.
-See [preview-secret setup](configuration.md#preview-access-secret).
-
-Saving validates reference depth and retry/timeout bounds before an atomic
-preference update. Updates require POST and CSRF validation.
+For manual changes, expand **Connected Environment** and follow its Delivery/Preview
+key links. **Content Retrieval** controls reference depth, retries and timeout.
+**Live Preview** provides inspector/editor-origin options and instructions for
+setting `CONTENTFUL_PREVIEW_SECRET` in MRT. See the
+[configuration reference](configuration.md) for defaults, limits and credential lifecycle.
 
 ## Page Designer content picker
 
@@ -100,28 +75,16 @@ check the storefront mapping; verify that the selected type has a deployed mappi
 content, rather than only the displayed title; it matches word prefixes and ignores
 single-character search tokens. Use at least two characters for text search.
 
-Results are grouped by Contentful content-type display name (falling back to its ID)
-and use the content type's `displayField`, falling back to the entry ID when
-missing or non-string.
-Choose **Load more results…** for another page of text-search
-results.
-
-Focusing an empty picker loads up to 100 recently modified published entries from
-all content types. This initial set is retained in memory for that editor instance
-and restored when the search is cleared. Existing content-type grouping and alphabetical
-labels are preserved within the selected recent set. When more than 100 entries exist,
-the last row asks you to search for more; it cannot be selected or load further defaults.
-Typing still performs a live search, with the usual search-result pagination.
-The recent set uses the Delivery API's `sys.updatedAt` timestamp, reflecting the
-published version rather than unpublished edits. See [Contentful's ordering reference](https://www.contentful.com/developers/docs/references/content-delivery-api/search-parameters/).
+Results are grouped by content type and show its configured display field,
+falling back to the entry ID. Use **Load more results…** for more search results.
+An empty picker initially shows up to 100 recently modified published entries;
+search to find others. Unpublished edits do not affect the recent list.
 
 Selecting an item saves only `{ "entryId": "selected-entry-id" }`; typing or
 navigating results does not change the saved value. Clear selection saves `null`.
 
-Searches use the authenticated BM session and CSRF protection. Contentful
-credentials stay on ECOM; picker searches use the selected site's connection
-settings, separately from MRT credentials. Changing the search performs a new
-query; Contentful publication visibility and delivery caching still apply.
+Picker searches use the selected site's ECOM credentials and BM permissions,
+separately from MRT. Publication visibility and Contentful delivery caching apply.
 
 An unavailable/deleted/unpublished saved entry is flagged for selection
 or clearing. Connection failures preserve the saved value. For a permission or
@@ -155,12 +118,9 @@ URLs are preserved. Contentful live-preview inspector integration is not include
 A temporary connection failure preserves the selection; a confirmed unavailable
 image is flagged for replacement or clearing.
 
-Search and saved-image lookups use the authenticated BM session and
-CSRF protection. Contentful credentials
-stay on ECOM. Storefront rendering uses the separately configured private MRT
-Delivery credentials. BM thumbnails and storefront images both need browser CSP
-access to the actual image hosts. The supplied storefront CSP contributor permits
-`images.ctfassets.net`; add other required origins explicitly.
+BM thumbnails and storefront images need browser CSP access to their actual hosts;
+see [media CSP setup](configuration.md#allow-contentful-images). Storefront rendering
+uses the separately configured MRT Delivery credentials.
 
 ## Page Designer video picker
 
@@ -173,8 +133,8 @@ Clear saves `null`. The same site-specific **Content Picker** permission and
 session/CSRF protections apply.
 
 Video selection and playback always use published Delivery assets with the site's
-configured connection and storefront request locale. No entry, model mapping or
-process-local content cache is involved. Browser codec support
+configured connection and storefront request locale. No entry or model mapping
+is required. Browser codec support
 determines which uploaded video files can play. See [video configuration and
 Contentful capabilities](contentful-video.md) for poster images, playback options,
 captions and browser/CSP requirements.
@@ -186,70 +146,35 @@ models in Contentful**. The link opens the configured Space ID and Environment i
 the Contentful web app, using its EU web app when the Delivery host is
 `cdn.eu.contentful.com`. Sign in to Contentful with access to that space.
 
-The page builds this link from site preferences without querying Contentful or
-requiring an API key. If Space ID is missing, it links to Contentful configuration.
-React renderer mappings remain in the storefront JSON file described in the
-[mapping guide](model-mappings.md).
-
-Its introduction links Roles & Permissions for administrators. The page and editor
-endpoints share the stable `contentful-picker` permission ID.
+If Space ID is missing, the page links to configuration. Renderer mappings remain in the
+[storefront JSON file](model-mappings.md).
 
 ## Translating the Business Manager interface
 
-The installed app's setup checklist already includes localized task names and
-descriptions in `package/app-configuration/translations/`. Those JSON files use
-the task keys from `tasksList.json`; they are separate from cartridge resource
-bundles. Recognizable interface and component names, such as Guided Setup and
-Contentful Image, remain in English so users can find the corresponding controls.
+The CAP ships English fallback bundles. To add a BM language, create UTF-8
+locale-suffixed siblings under
+`src/package/cartridges/bm_cartridges/bm_contentful/cartridge/templates/resources/`:
 
-The CAP ships English fallback resource bundles. The paths below are relative to
-the source repository root. Add translations as locale-suffixed
-sibling files in
-`src/package/cartridges/bm_cartridges/bm_contentful/cartridge/templates/resources/`,
-for example
-`contentfulManagement_de.properties` and `contentfulPicker_fr.properties`. Use UTF-8.
-Missing keys fall back through the platform resource-bundle lookup to English.
+| Resource                                     | Translates                                    |
+| -------------------------------------------- | --------------------------------------------- |
+| `contentfulManagement.properties`            | Management pages, field help and validation   |
+| `contentfulPicker.properties`                | Entry/image/video pickers, dialogs and errors |
+| `experience/components/Content/*.properties` | Native component and attribute labels         |
+| `experience/componentgroups/*.properties`    | Component group names                         |
 
-- `contentfulManagement.properties`: Status, Configuration and Content Picker pages,
-  field labels/help and server validation messages.
-- `contentfulPicker.properties`: entry/image/video editors, dialogs, accessible text,
-  lookup errors and result counts. The server resolves these strings in the BM
-  request locale and supplies them to both property-panel and dialog configurations.
-- `experience/components/Content/contentfulVideo.properties` and the corresponding
-  image/content/component bundles: native Page Designer names, descriptions, groups
-  and attribute labels. Preserve the component subdirectory and append the locale
-  to the filename, such as `contentfulVideo_de.properties`.
-- `experience/componentgroups/`: native component-group names. Custom-editor visible
-  labels come from `contentfulPicker.properties` through configuration, rather than
-  automatic localization of their definition JSON.
+For example, add `contentfulManagement_de.properties`. Preserve the component
+subdirectory for metadata bundles. Missing keys fall back to English. Preserve
+numbered placeholders and stored IDs; browser messages use literal `{0}` tokens,
+while server `Resource.msgf()` messages use Java MessageFormat.
 
-Translate complete messages. Image and video messages have separate keys so each
-language controls nouns, articles and sentence order. Count keys end in CLDR plural
-categories: `zero`, `one`, `two`, `few`, `many`, `other`. English supplies `one` and
-`other`; add the categories your language needs. Missing extra categories use the translated
-`other` message; missing `one`/`other` keys follow platform English fallback. Browser templates use literal numbered placeholders (`{0}`, `{1}`),
-with numbers formatted for the BM UI locale. Editor documents set their language
-and text direction from that locale; controls wrap longer translated labels.
-Preserve placeholder numbers; reorder
-them as needed. Browser templates do not interpret Java MessageFormat or ICU syntax.
-Server messages used with `Resource.msgf()` use Java MessageFormat instead; preserve
-its formatting syntax and double literal apostrophes in those messages.
+Localize BM navigation in `bm_contentful/cartridge/bm_extensions.xml` with
+`xml:lang`, and preference labels in
+`package/impex/install/meta/system-objecttype-extensions.xml`. Keep `x-default`
+fallbacks. Health-hook translations use locale-suffixed
+`contentfulHealth.properties` in the site cartridge's `templates/resources/`.
+Installed setup-checklist translations are separate JSON files under
+`package/app-configuration/translations/`.
 
-For BM navigation, repeat localized `name`/`description` elements with `xml:lang`
-in `src/package/cartridges/bm_cartridges/bm_contentful/cartridge/bm_extensions.xml`,
-keeping `x-default` as the English fallback. Site preference
-metadata similarly supports localized `display-name`/`description` elements in
-`package/impex/install/meta/system-objecttype-extensions.xml`. Keep permission, component,
-attribute and preference IDs unchanged. Native enum values such as `auto`, `none`
-and `metadata` remain stored tokens; the supplied native enum control does not
-provide separate translated labels. Custom-editor definition names/descriptions and
-CAP manifest/setup-task text remain literal JSON; cartridge resource keys are not
-substituted into those fields.
-
-Health messages use
-`src/package/cartridges/site_cartridges/int_contentful/cartridge/templates/resources/contentfulHealth.properties`;
-add locale-suffixed siblings for health-hook translations. BM interface language
-is separate from the Contentful content locale and the shopper's storefront language.
-Contentful-authored titles and descriptions remain content; the editor does not
-translate them. Translations are assigned with the BM cartridge and require a code
-deployment. Reload the BM page and reopen Page Designer after changing languages.
+Deploy the cartridge changes, reload BM and reopen Page Designer. BM interface
+language is independent of the storefront content locale; the app does not
+translate Contentful-authored titles or descriptions.

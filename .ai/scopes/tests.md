@@ -1,5 +1,7 @@
 # Tests and verification limits
 
+Applies to `tests/`, test fixtures and verification changes.
+
 `npm test` depends on the validated build, generates cartridge declarations in
 `dist/types/`, compiles cartridge-related `.test.cts` files into `dist/tests/`, then
 runs those emitted tests alongside `tests/**/*.test.cjs`. Configuration lives under
@@ -118,7 +120,7 @@ guarantee asserted. Coverage and compilation gates do not perform this review.
 - Picker integration fixtures must distinguish REST initialization from browser BM
   sessions, remove parent-window access, exercise Session bootstrap/token renewal
   and model restricted response headers plus pipeline completion. See
-  [picker access contracts](../.ai/page-designer-picker.md). Model `about:srcdoc`
+  [picker access contracts](../page-designer-picker.md). Model `about:srcdoc`
   with inherited origin for asset URLs; ordinary HTTPS fixtures can hide failures.
 - Keep browser lifecycle, endpoint wiring and persistence assertions when they
   exercise distinct behavior, even if their execution overlaps. Do not duplicate

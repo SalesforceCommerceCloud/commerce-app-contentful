@@ -16,30 +16,9 @@ The homepage demonstration additionally prepares Commerce data in its route; it
 does not replace the ordinary shopper homepage. The CAP separately supplies an authorized
 [preview extension route](live-preview.md#configure-contentful-and-open-preview).
 
-## Server API
-
-The installer copies this helper into the storefront:
-
-```ts
-import { loadContentfulEntry } from "@/extensions/contentful/lib/load-entry.server";
-
-const content = await loadContentfulEntry({ entryId: "YOUR_ENTRY_ID", context });
-```
-
-`entryId` is a Contentful entry ID (1–128 letters, digits, underscores or hyphens).
-`context` is the SFNext route loader's request context, used for synchronized site
-preferences and request logging. The result is `ContentfulRenderData | null`:
-`renderer`, JSON `props`, and optional mapped `regions`. It contains no credentials.
-
-Call it only from a server loader. `ContentfulContent` accepts resolved `data`;
-`<ContentfulContent contentfulEntry="id" />` does not load content. Do not call the
-helper from a render function, effect or `clientLoader`, or pass credentials to React.
-
 ## Example: replace a homepage body
 
-First follow the [installation and configuration](../README.md). Copy the overlay,
-regenerate the registry, configure MRT credentials and storefront JSON mappings, and register
-the image CSP contributor if your content uses images.
+Complete [installation and configuration](../README.md) first.
 
 For a working content example, [provision the About Us demonstration](contentful-demos.md#about-us)
 and use one of its published card entries. Retain the corresponding starter mapping
@@ -86,12 +65,6 @@ titles, canonical URLs or HTTP cache headers. You can return a local fallback
 instead of throwing, according to your storefront's error policy. Keep your route's
 ErrorBoundary aligned with that policy.
 
-Keep the `.server` import used exclusively by server loader code so the storefront
-build can exclude credentials and server dependencies from browser bundles. No
-Contentful entry-picker interaction or authored Page Designer page is required
-for this route, but the generated renderer registry and storefront JSON mappings
-are still used.
-
 ## Compose a page from linked entries
 
 A single mapped renderer can implement a complete page layout. It must already
@@ -121,39 +94,24 @@ own mapping. The following subset renders the two-column section:
 Merge these models into
 `src/extensions/contentful/config/model-mappings.json`, preserving unrelated mappings,
 [register the mapping Vite plugin](configuration.md#register-mapping-validation),
-then rebuild and deploy. The registered plugin validates structure and renderer registration on every fresh
-development startup and build; restart development after edits. Include
-every model needed by your content. Publish the parent and referenced entries and
-use the parent ID in the route loader.
+then rebuild and deploy. Publish the parent and all referenced entries and use
+the parent ID in the route loader.
 
 The supplied card accepts plain text for its description. For a different page layout, map to your own registered direct-prop component and
 its actual regions. The [AI mapping skill](ai-model-mappings.md) can help discover
 those contracts.
 
-References use the same includes depth and bounded region expansion as Page
-Designer content. Unavailable or unmapped linked entries are skipped. An unavailable,
-unregistered or loader-dependent renderer makes the helper return null. Give each
-embedded `ContentfulContent` instance a stable, unique `component.id`; generated
-region occurrence IDs are scoped to that instance, separately from fetched data.
+Follow the [reference depth and region limits](model-mappings.md#regions). Give
+each embedded `ContentfulContent` instance a stable, unique `component.id`.
 
-## Rendering, caching and verification
+## Caching and preview
 
-Both entry points fetch and map content on every loader call, relying on Contentful
-Delivery CDN caching. There is no app-level content cache or stale fallback; exhausted
-fetch retries return null. Site-preference caching and MRT/CDN page-response caching
-remain separate; the route must choose its own response cache and failure policies. Review preview
-and draft-content response caching before enabling preview on a deployed route.
-
-In the consumer storefront, build/typecheck, confirm the entry renders in the
-initial server response, and test hydration and client navigation. Verify linked
-sections and unique identities when rendering multiple instances. Also test a
-missing entry and invalid mapping against your route's failure policy, and inspect
-browser bundles/network requests for accidental credential exposure. CAP unit and
-schema checks do not verify a complete storefront deployment.
+Follow the [shared loading and failure behavior](storefront-components.md#loading-and-failure-behavior).
+Your route owns page metadata, response caching and failure policy. Build/typecheck
+the storefront and verify SSR, hydration, navigation and linked sections before deployment.
 
 For authorized drafts, save-based refresh and inspector tags, see
-[Contentful live preview](live-preview.md). Pass `request` to the shared loader for per-request preview.
-
-For a before/after example of adding preview to an existing route, including
-Page Designer regions and preserving revalidation policy, see
-[preview within an existing storefront page](live-preview.md#preview-within-an-existing-storefront-page).
+[Contentful live preview](live-preview.md). Pass `request` to the shared loader for
+per-request preview, and protect draft HTML/data from caching. See
+[preview within an existing storefront page](live-preview.md#preview-within-an-existing-storefront-page)
+for route and Page Designer examples.

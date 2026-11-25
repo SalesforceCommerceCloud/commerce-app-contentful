@@ -35,7 +35,6 @@ them. Use real published Contentful IDs in place of the example placeholders.
 
 ## Use case: an image in an existing page
 
-This is the smallest integration: one asset ID, one helper call, one React element.
 The image uses Contentful's description/title as alternative text and generates
 responsive image sources where supported. Use `altText` to override the description,
 or `decorative` for an image that adds no information.
@@ -55,9 +54,6 @@ export default function ImagePage() {
   return <ContentfulImage data={image} />;
 }
 ```
-
-The helper's result can also be passed through your own layout components. It
-contains no credentials and does not require a Page Designer component object.
 
 ## Use case: a video with an optional poster
 
@@ -94,8 +90,7 @@ An unavailable optional poster does not suppress a valid video.
 ## Use case: a mapped content section in your own layout
 
 Publish an entry, such as a card from the [About Us demo](contentful-demos.md#about-us), and configure its
-[model mapping](model-mappings.md). The helper fetches the entry, maps its fields,
-and prepares its registered renderer. The route controls where that renderer appears.
+[model mapping](model-mappings.md). The route controls where the mapped renderer appears.
 
 ```tsx
 import { useLoaderData, type LoaderFunctionArgs } from "react-router";
@@ -118,8 +113,7 @@ export default function ContentPage() {
 ```
 
 Give every embedded content instance a stable, unique `component.id`, particularly
-when its mapping renders linked-entry regions. This is an identity for your React
-placement; it does not create an authored Page Designer component.
+when its mapping renders linked-entry regions. This identifies the placement in your route.
 The generated renderer registry is still required. For a whole-page layout and
 linked-entry examples, see [Contentful-driven storefront pages](contentful-pages.md).
 
@@ -159,7 +153,8 @@ export default function CampaignPage() {
 
 ## Loading and failure behavior
 
-Direct routes supply string IDs to the helpers.
+Direct routes supply string IDs (1–128 letters, digits, underscores or hyphens)
+to the helpers.
 Passing an ID as a React prop alone does not load data. Keep `.server` imports
 exclusively in server loader code so credentials and server dependencies are
 excluded from browser bundles. Do not call these helpers from effects or a
@@ -168,8 +163,7 @@ excluded from browser bundles. Do not call these helpers from effects or a
 All three React components render nothing for `null` data. Routes can instead
 render a local fallback or choose a response status. A `null` result can mean an
 invalid ID/configuration, an unavailable resource, or an upstream failure; it does
-not establish a Contentful 404. Entry loading additionally checks mapping and
-renderer eligibility. Optional poster failures are isolated from video availability.
+not establish a Contentful 404. Entries also require a valid mapping and supported renderer.
 
 Entry helpers accept an optional `request` for [authorized preview](live-preview.md).
 Images and videos remain published-only. Preview authorization errors can propagate
@@ -177,7 +171,5 @@ from the entry helper; passing `request` does not grant access by itself.
 Every helper fetches on each call, relying on Contentful's CDN; this integration
 adds no content cache. Routes own their HTML/data response cache policy.
 
-Before deployment, build/typecheck the consumer storefront and verify initial SSR,
-hydration and client navigation. Test unavailable assets, missing mappings and your
-route's fallbacks. Repository tests use mocked Contentful and SFNext APIs and do
-not establish deployed credentials, CSP or live connectivity.
+Before deployment, build/typecheck your storefront and verify SSR, hydration,
+client navigation, CSP and your fallbacks with published Contentful content.

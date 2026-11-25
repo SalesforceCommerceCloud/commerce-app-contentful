@@ -13,15 +13,13 @@ for their contracts.
 
 See [Contentful storefront demonstrations](contentful-demos.md) for the model/renderer
 reference, shared provisioning steps and demo behavior. Installing the CAP does not
-create Contentful resources. The seed scripts are the executable schema/content
-reference. For a smaller Page Designer example, select a provisioned About Us card
+create Contentful resources. For a smaller Page Designer example, select a provisioned About Us card
 with **Contentful Content** rather than the whole page entry.
 
 ## Starter mappings
 
-The following is the complete starter JSON shipped in
-`package/storefront-next/src/extensions/contentful/config/model-mappings.json`.
-Edit the copied file in your storefront,
+The following is the complete starter JSON. Edit
+`src/extensions/contentful/config/model-mappings.json` in your storefront,
 [register the mapping Vite plugin](configuration.md#register-mapping-validation),
 then rebuild and deploy. The registered plugin validates structure and renderer registration on each fresh
 development startup and build; restart development after edits. This is

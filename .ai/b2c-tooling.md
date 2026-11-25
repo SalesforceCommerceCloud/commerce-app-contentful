@@ -60,6 +60,16 @@ The [official B2C MCP toolsets](https://salesforcecommercecloud.github.io/b2c-de
 expose documentation/skills and connected logs/debugging/deployment. CLI installation
 alone does not make MCP tools available in an assistant. Use the already configured
 server when present; otherwise use the pinned CLI for documentation, or follow the
-client-specific setup in `docs/b2c-development.md` when connecting is requested.
+[client-specific MCP setup](https://salesforcecommercecloud.github.io/b2c-developer-tooling/mcp/)
+when connecting is requested.
 Do not add user-level MCP configuration or install plugins as a side effect of a
 code edit. No MCP server or developer configuration belongs in `package/`.
+
+## Editor and build details
+
+For tooling changes, inspect `.vscode/settings.json` / `extensions.json`,
+`Taskfile.yml`, `tools/typescript/` and `tools/validation/` rather than expanding
+consumer setup docs with their implementation. Keep schema registration explicit:
+pipeline XML has no bundled XSD but still needs well-formedness/reference checks.
+The repository build compiles cartridges, not a full consumer SFNext application.
+Generated Script API types and all tooling configuration remain outside CAP inputs.

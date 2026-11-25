@@ -18,10 +18,10 @@ appropriate entries below before editing their corresponding `src/` or `package/
 | React components, server fetching, mappings and CSP     | [.ai/scopes/storefront-next.md](.ai/scopes/storefront-next.md)                                                                             |
 | Preview SDK lifecycle, rendering and security decisions | [.ai/contentful-live-preview.md](.ai/contentful-live-preview.md)                                                                           |
 | CAP installation data, service definitions, preferences | [.ai/scopes/impex.md](.ai/scopes/impex.md)                                                                                                 |
-| Copying files into a storefront                         | [scripts/AGENTS.md](scripts/AGENTS.md)                                                                                                     |
-| Tests and validation limits                             | [tests/AGENTS.md](tests/AGENTS.md)                                                                                                         |
+| Copying files into a storefront                         | [Script and tooling guidance](.ai/scopes/scripts.md)                                                                                       |
+| Tests and validation limits                             | [test guidance](.ai/scopes/tests.md)                                                                                                       |
 | AI-assisted mapping generation                          | [Mapping skill](package/storefront-next/.claude/skills/generate-contentful-mappings/SKILL.md), [consumer usage](docs/ai-model-mappings.md) |
-| Consumer documentation organization                     | [docs/AGENTS.md](docs/AGENTS.md)                                                                                                           |
+| Consumer documentation organization                     | [Documentation guidance](.ai/scopes/documentation.md)                                                                                      |
 | Merchant setup and troubleshooting                      | [Quick start](README.md), [Debugging](docs/debugging.md), [Mappings](docs/model-mappings.md)                                               |
 
 For component-driven model authoring, read the companion
@@ -32,7 +32,10 @@ The root `README.md` is the consumer quick start; detailed guides live in `docs/
 For platform-specific work, read [.ai/b2c-tooling.md](.ai/b2c-tooling.md) for
 selected upstream skills, documentation lookup and editor/sandbox tool boundaries.
 
-The scoped guides supplement this file. There are no scope-specific overrides.
+This is the repository's only AGENTS.md entry point. Read the relevant `.ai/`
+guides from the table before editing that area; they are not separate scope
+overrides. Portable `SKILL.md` files remain with the storefront overlay so they
+work in consumer repositories independently of this checkout.
 Keep these documents concise and update the affected guidance when a contract changes.
 Use source paths and documentation section names for rediscovery, not session history or
 machine-specific workspace paths.
@@ -89,7 +92,11 @@ complete `dist/package/`; never install/package the root or incomplete input tre
 Keep dependencies, credentials, tests, type caches and repository guidance outside
 CAP inputs. Portable Contentful skills/helpers are the intentional exception.
 
-Before adding or changing any tests, read [tests/AGENTS.md](tests/AGENTS.md). This
+Dependency updates must keep package-lock.json downloads on registry.npmjs.org;
+`tests/tooling/package-lock.test.cjs` checks this without installed dependencies.
+The pinned Task binary also requires GitHub release access during npm installation.
+
+Before adding or changing any tests, read [test guidance](.ai/scopes/tests.md). This
 applies to feature work as well as test refactors. Review every new test and helper
 for focused assertions and independently named scenarios; passing coverage does not
 verify these requirements.
@@ -121,7 +128,7 @@ copies the storefront overlay. See [development setup](docs/development.md).
 `npm run format` fixes Prettier/ISML formatting. ESLint lives in `tools/eslint/`,
 with separate ECOM 22.7, browser, Node and SFNext scopes; preserve scoped fixtures
 in `tests/tooling/lint-config.test.cts`. Cartridge tests compile using configurations under
-`tools/typescript/` and execute emitted JS with mocks; see `tests/AGENTS.md`.
+`tools/typescript/` and execute emitted JS with mocks; see `.ai/scopes/tests.md`.
 
 Run `npm run test:coverage` when changing non-storefront executable code; it enforces
 100% per-file coverage for cartridges, scripts and custom validation tooling.

@@ -36,11 +36,9 @@ The server loader checks renderer eligibility before rendering. Mapping, rendere
 and can suppress selected content; unavailable or unmapped region references are
 skipped individually.
 
-Field traversal uses own properties only. Intermediate Asset/Entry links resolve
-from returned includes/items; already-resolved objects also work. Terminal objects
-and arrays pass through unchanged, including embedded Link objects. No recursive
-inlining, per-reference requests or client-side Contentful fetches are performed.
-Cross-space ResourceLinks are not resolved. Cyclic/non-JSON prop values are rejected.
+Field traversal uses own properties only. Already-resolved objects also work.
+Terminal objects and arrays pass through unchanged, including embedded Link objects.
+Reject cyclic/non-JSON props; never fetch Contentful from the browser.
 
 MRT reads mapping JSON from the source overlay and reference depth through
 `getSitePreferencesLazy`. There is no mapping fallback; `{}` disables all models.
@@ -50,24 +48,13 @@ requires validation, rebuild and deployment. Each loader call fetches and adapts
 the entry. Delivery relies on Contentful CDN caching; there is no process-local
 content cache or stale fallback. Cached HTML follows the consumer MRT/CDN policy.
 
-## Contentful API response contract
+## Linked-resource requests
 
-The [Content Delivery API](https://www.contentful.com/developers/docs/references/content-delivery-api/links/)
-can return entries and their linked entries/assets in one request using `include`.
-The default depth is one, the maximum is ten, and zero omits linked resources.
-REST responses keep references in the entry and supply related resources in
-`includes.Entry` and `includes.Asset`, unless an entry is already in `items`.
-The same link-resolution functionality is available through the
-[Content Preview API](https://www.contentful.com/developers/docs/concepts/links/).
+`load-entry.server.ts` must use `/entries?sys.id={id}&include={depth}&limit=1`:
+Contentful's `include` parameter does not apply to `/entries/{id}`. The
+`contentfulReferenceDepth` site preference defaults to `3`; zero omits includes.
+Resolve only requested mapping paths from `items`, `includes.Entry` and
+`includes.Asset`, with no per-link requests or recursive inlining. Missing,
+unpublished, beyond-depth and cross-space resources may remain unresolved.
 
-The `include` parameter applies to the collection endpoint, not
-[`/entries/{id}`](https://www.contentful.com/developers/docs/references/content-delivery-api/entries/get-an-entry/).
-Our selected-entry loader requests `/entries?sys.id={id}&include={depth}&limit=1`,
-where `depth` is the `contentfulReferenceDepth` site preference (default `3`).
-Nested mapping resolves the resources returned in that response on MRT without extra
-requests. Links beyond that depth, unpublished delivery content, and missing resources
-may remain unresolved. Cross-space ResourceLinks are not resolved by this mapper.
-
-Contentful's [JavaScript SDK](https://github.com/contentful/contentful.js) also offers
-automatic inlining of resolvable links. This CAP uses raw REST responses and resolves
-only the paths requested by the mapping.
+Reference: [Contentful link resolution](https://www.contentful.com/developers/docs/references/content-delivery-api/links/).

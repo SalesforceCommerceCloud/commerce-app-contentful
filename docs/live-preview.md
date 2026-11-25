@@ -11,9 +11,9 @@ provides `/contentful-preview`; saves refresh its server-rendered content.
 
 ### Install the storefront files
 
-Complete the [CAP quick start](../README.md), including connection settings on
-**Merchant Tools → Contentful → Configuration** and model mappings in
-`src/extensions/contentful/config/model-mappings.json` before rebuilding/deploying. The CAP connection-health hook uses only the Delivery API and does not enable storefront drafts. Configure MRT preview credentials separately below.
+Complete the [CAP quick start](../README.md) and [model mappings](model-mappings.md).
+Configure the private MRT preview credentials below; a successful BM connection
+check does not enable storefront drafts.
 If the quick start already installed the current overlay, skip this copy. To install
 or update it, run from the CAP repository:
 
@@ -23,10 +23,7 @@ npm run install:storefront -- /path/to/storefront
 
 An update overwrites `src/extensions/contentful/config/model-mappings.json`. Restore
 your custom mapping file from version control after copying.
-[Register the mapping Vite plugin](configuration.md#register-mapping-validation)
-in the storefront before building; its `contentfulMappings()` entry in the existing
-plugins validates structure and renderer registration on every fresh development startup and build. Restart
-development after mapping edits.
+[Register mapping validation](configuration.md#register-mapping-validation) before building.
 
 In the storefront, install the SDK and regenerate the registry/cartridge metadata:
 
@@ -35,10 +32,9 @@ pnpm add @contentful/live-preview@^4.10.26
 pnpm cartridge:generate
 ```
 
-The overlay includes the [preview route](../package/storefront-next/src/extensions/contentful/routes/_empty.contentful-preview.tsx).
-SFNext discovers it on rebuild; you do not need to create a route. The SDK is a
-build dependency even if preview access is not configured. For custom routing or
-source monorepos, see [storefront setup](configuration.md#storefront-build-and-registration).
+The overlay includes `/contentful-preview`; rebuild to register it. The SDK is
+required even when preview is disabled. For custom routing or source monorepos,
+see [storefront setup](configuration.md#storefront-build-and-registration).
 
 ### Configure MRT
 
@@ -157,7 +153,7 @@ Per-node Rich Text inspection is not provided. See [Contentful's inspector guide
 
 Verify document/data responses have `Cache-Control: private, no-store`. If the
 storefront needs cookies inside the iframe, check browser restrictions and
-`SameSite=None; Secure`. See [diagnostic logs](debugging.md#contentful-live-preview)
+`SameSite=None; Secure`. See [diagnostic logs](debugging.md#diagnostic-reference)
 and [Contentful's iframe requirements](https://www.contentful.com/developers/docs/tutorials/preview/live-preview/).
 
 ## Customization
@@ -166,7 +162,6 @@ and [Contentful's iframe requirements](https://www.contentful.com/developers/doc
 
 Edit the copied
 `src/extensions/contentful/routes/_empty.contentful-preview.tsx`
-([CAP source](../package/storefront-next/src/extensions/contentful/routes/_empty.contentful-preview.tsx))
 for layout, failure UI or a different URL. Inspector mode and editor origin are
 controlled by the selected site's **Contentful → Configuration → Live Preview**
 settings. **Contentful editor origin** is an optional HTTPS origin text field.
@@ -176,10 +171,8 @@ preview-only framing policy, without a domain allowlist. Do not enter an API hos
 or storefront URL here. Settings are non-secret and synchronize through the MRT
 Data Store; allow synchronization to finish and reload the preview document.
 
-The supplied routes do not offer a parallel code-configuration override. Customers
-needing behavior beyond these preferences can edit their route code. The low-level
-React provider still accepts `inspector` and `targetOrigin` props for custom routes;
-custom routes must keep those values aligned with their framing policy.
+Custom routes may pass `inspector` and `targetOrigin` to `ContentPreviewProvider`;
+keep those values aligned with the route's framing policy.
 
 Preserve server authorization, request forwarding, no-store/no-index headers and
 save revalidation. Change the filename and Contentful preview URL together if you
@@ -188,7 +181,7 @@ route with the same ID. Keep changes in version control; the overlay copy comman
 overwrites matching files.
 
 Mount one provider per document. Reload when changing locale, origin or inspection
-settings. The default route uses the existing chrome-free `_empty` layout.
+settings. The supplied route uses a chrome-free layout.
 
 ### Preview within an existing storefront page
 

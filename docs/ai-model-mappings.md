@@ -2,13 +2,11 @@
 
 [Mapping contract](model-mappings.md) · [Included examples](included-content-models.md) · [Generate missing models](ai-content-models.md)
 
-Use the repository-owned [Generate Contentful Mappings skill](../package/storefront-next/.claude/skills/generate-contentful-mappings/SKILL.md)
+Use the supplied [Generate Contentful Mappings skill](../package/storefront-next/.claude/skills/generate-contentful-mappings/SKILL.md)
 to evaluate live Contentful models against the React components in your SFNext
-storefront and produce mapping JSON. The complete skill ships in the CAP ZIP and is copied into your storefront by
-`npm run install:storefront -- /path/to/storefront`. It lives at
-`.claude/skills/generate-contentful-mappings/`. Commit this directory with the
-storefront source. The skill and its helpers are development tools; no runtime
-registration or placement in `public/` is needed.
+storefront and produce mapping JSON. Install it with `npm run install:storefront -- /path/to/storefront` and commit the
+complete `.claude/skills/generate-contentful-mappings/` folder with your storefront.
+It is a development tool; no runtime registration is needed.
 
 If no suitable model exists, use the companion
 [model-generation skill](ai-content-models.md) to derive models from your components.
@@ -31,18 +29,11 @@ Give your AI tool:
 - Whether the local storefront revision is deployed; local source and registry
   discovery cannot establish deployment status.
 
-No prebuilt component catalogue is needed. The AI scans component/region decorators,
-the generated registry, prop types, implementations and loaders. It checks rendered
-region slots and referenced child models rather than inferring eligibility from a
-component's name alone. Keep the generated registry aligned with your source using
-your storefront's normal build workflow.
-
-The skill also reports promising components that are not registered yet, including
-the matching models, compatible props and changes needed. Those candidates stay
-out of saved mappings until registered. If you request exposing selected candidates,
-it can add metadata/regions or a dedicated presentation adapter, regenerate the
-registry, and validate and save the resulting mappings. Editable Page Designer
-attributes are not required for mapping.
+No component catalogue is needed. Keep your generated registry current using the
+storefront's normal build workflow. The skill checks component props, loaders and
+regions, and reports compatible components that need registration or an adapter.
+It saves only mappings for verified, registered renderers. See
+[component exposure](#discover-and-expose-additional-components) to request that work.
 
 ## Invoke the skill
 
@@ -61,10 +52,8 @@ results.
 Claude Code uses the storefront's `.claude/skills/` directory. Other tools can
 read `SKILL.md` directly or install the complete folder using their supported
 mechanism. Keep its `scripts/`, `references/` and `agents/` resources together.
-It works without the CAP repository; the validator executes the installed storefront parser
-using that storefront's TypeScript dependency. Normal generation/update requests save
-the configuration directly; ask for draft-only analysis when you want a proposal
-without changing storefront files.
+Normal generation/update requests save the configuration directly; ask for
+draft-only analysis when you want a proposal without changing storefront files.
 
 ## Discover and expose additional components
 
@@ -87,10 +76,8 @@ metadata alone cannot make them compatible. See the skill's
 
 ## Live discovery and validation helpers
 
-Use Node.js 22.13+ on the 22.x line or 24+. Discovery uses Node built-ins; mapping validation uses the storefront's installed
-TypeScript parser and TypeScript dependency. This dependency is for the skill CLI;
-the storefront Vite plugin needs no additional validator dependency. With credentials
-already provided to the process environment,
+Use Node.js 22.13+ on the 22.x line or 24+, and install the storefront development
+dependencies, including TypeScript. With credentials in the process environment,
 run from the copied skill directory:
 
 ```sh
@@ -106,23 +93,19 @@ do not change the CAP runtime configuration. Never include tokens in command
 arguments, generated mappings or reports. The helper does not overwrite an existing
 inventory file. See [live discovery details](../package/storefront-next/.claude/skills/generate-contentful-mappings/references/live-discovery.md).
 
-The validator executes the installed storefront parser. Add `--parser RELATIVE_PATH`
-if its location differs. It does not verify renderer deployment, prop type
-compatibility, Contentful field existence or rendered region layouts; the skill
-evaluates those from source and schema evidence. If the parser or integration is
-unavailable, restore/install it before validation; install the storefront development
-dependencies when TypeScript is missing. API/credential failures
-must be reported, not replaced with invented live discoveries.
+The validator checks structure against the installed storefront parser; add
+`--parser RELATIVE_PATH` if its location differs. It does not verify component
+compatibility, Contentful fields, rendered regions or deployment. Review the skill
+report for those checks and any access or validation failures.
 
 ## Review and verify
 
-The skill saves the merged configuration to the storefront's
-`src/extensions/contentful/config/model-mappings.json` and reports model, renderer,
-field and region choices, defaults, preserved mappings, gaps and validation results. Review
-ambiguous matches and unresolved requirements. Plain text and Rich Text are distinct
-data shapes; this CAP does not transform values to make incompatible types fit.
+Review the saved `src/extensions/contentful/config/model-mappings.json` diff and
+the skill report for mapping choices, preserved configuration, unresolved matches
+and validation results. Plain text and Rich Text require compatible components;
+the CAP does not transform their data shapes.
 
-Review the saved JSON diff in your storefront. For draft-only output, apply the
+For draft-only output, apply the
 reviewed mappings to that same configuration path when ready.
 [Register the mapping Vite plugin](configuration.md#register-mapping-validation)
 and rebuild and deploy, following the [mapping setup steps](model-mappings.md#configure-mappings).

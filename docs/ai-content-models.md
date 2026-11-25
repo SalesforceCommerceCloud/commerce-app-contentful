@@ -5,8 +5,7 @@
 Use the supplied [Generate Contentful Models skill](../package/storefront-next/.claude/skills/generate-contentful-models/SKILL.md)
 when your storefront has components but your Contentful space has no suitable
 models. Both skills install under `.claude/skills/` through the normal storefront
-overlay. Keep both folders together; they share component discovery and mapping
-validation rather than duplicating those contracts.
+overlay. Keep both folders together.
 
 ## Generate a model proposal
 
@@ -24,12 +23,10 @@ Generate local migration scripts and mapping proposals, and explain required fie
 localization, image references and child content. Do not apply remote changes yet.
 ```
 
-The result includes an authoring model proposal, version-controlled Contentful
-migration scripts (the storefront's existing convention, otherwise
-`contentful/migrations/`), and a compatible mapping fragment. Scripts create models;
-they do not supply sample entries or deploy the storefront. The skill checks actual
-component behavior and distinguishes plain text from Rich Text and image URLs from
-Asset references. It also reports components needing registration or adapters.
+The result includes a model proposal, version-controlled Contentful migration
+scripts (in the storefront's existing location, otherwise `contentful/migrations/`),
+and a compatible mapping fragment. Review field types, localization and references,
+plus any component registration or adapter work identified by the skill.
 
 ## Create models and save mappings
 
@@ -44,12 +41,11 @@ using my existing management access. Preserve existing models and entries. Verif
 the resulting schemas, then validate and save the corresponding storefront mappings.
 ```
 
-The skill checks existing IDs, applies the concrete creation artifact, verifies the
-resulting model definitions and activation, then uses the mapping skill to merge
-and save `src/extensions/contentful/config/model-mappings.json`. It runs available
-storefront validation/build checks and reports anything unverified. Request draft
-content types explicitly if activation is not desired. Component exposure is also
-separate: include it in the request if a selected view needs metadata or an adapter.
+The skill creates and verifies the models, then validates and saves
+`src/extensions/contentful/config/model-mappings.json`, preserving unrelated mappings.
+Review its validation results and any remaining work. Request draft content types
+explicitly if activation is not desired. Also request component exposure if a
+selected view needs registration or an adapter.
 
 When applying a generated script yourself, use your installed, authenticated
 Contentful CLI with explicit target identifiers, for example:
