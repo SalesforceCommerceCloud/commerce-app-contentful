@@ -32,7 +32,7 @@
         },
         {
           "name": "Custom Video Label",
-          "description": "Override the Contentful description or title used to label the player. This does not replace captions.",
+          "description": "Override the Contentful description or title used to label the player. This doesn't replace captions.",
           "type": "string",
           "required": false,
           "id": "videoLabel"
@@ -69,7 +69,7 @@
         },
         {
           "name": "Captions URL",
-          "description": "Optional WebVTT captions URL. The host must permit cross-origin access and be allowed by storefront media CSP.",
+          "description": "Optional Web Video Text Tracks (WebVTT) captions URL. The host must permit cross-origin access and be allowed by the storefront's media Content Security Policy (CSP).",
           "type": "url",
           "required": false,
           "id": "captionsUrl"

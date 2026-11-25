@@ -33,7 +33,7 @@ const plain = (value: unknown) => JSON.parse(JSON.stringify(value));
         assert.deepEqual(plain(app.events.find((event) => event.type === "sfcc:breakout")?.payload), {
             id: "assetDialog",
             type: "modal",
-            title: `Choose a Contentful image`,
+            title: `Choose a Contentful Image`,
         });
     });
     test(`image native Cancel preserves the saved value`, async (t) => {
@@ -183,7 +183,7 @@ const plain = (value: unknown) => JSON.parse(JSON.stringify(value));
         assert.deepEqual(plain(app.events.find((event) => event.type === "sfcc:breakout")?.payload), {
             id: "assetDialog",
             type: "modal",
-            title: `Choose a Contentful video`,
+            title: `Choose a Contentful Video`,
         });
     });
     test(`video native Cancel preserves the saved value`, async (t) => {
@@ -966,6 +966,7 @@ const french = localization.configuration("fr_FR", {
     contentfulPicker: {
         "image.choose": "Choisir une image",
         "image.search": "Rechercher des images publiées",
+        "image.searchPlaceholder": "Rechercher des images publiées...",
         "image.dialog": "Sélection d’une image Contentful",
         "image.results.one": "Sélectionnez une image parmi {0} résultat.",
         "image.results.other": "Sélectionnez une image parmi {0} résultats.",
@@ -1015,7 +1016,7 @@ test(`localized dialog formats the plural result message`, async (t) => {
 });
 test("localized search placeholder uses the media-specific message", async (t) => {
     const app = await mount(t, { dialog: true, localized: french });
-    assert.equal((element(app, "search") as HTMLInputElement).placeholder, "Rechercher des images publiées");
+    assert.equal((element(app, "search") as HTMLInputElement).placeholder, "Rechercher des images publiées...");
 });
 {
     const noun = "Bild [.*+?^${}()|]";

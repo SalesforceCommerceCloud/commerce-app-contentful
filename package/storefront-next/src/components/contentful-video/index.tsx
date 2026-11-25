@@ -48,7 +48,7 @@ export class ContentfulVideoMetadata {
     @AttributeDefinition({
         name: "Custom Video Label",
         description:
-            "Override the Contentful description or title used to label the player. This does not replace captions.",
+            "Override the Contentful description or title used to label the player. This doesn't replace captions.",
         type: "string",
         required: false,
     })
@@ -91,7 +91,7 @@ export class ContentfulVideoMetadata {
     @AttributeDefinition({
         name: "Captions URL",
         description:
-            "Optional WebVTT captions URL. The host must permit cross-origin access and be allowed by storefront media CSP.",
+            "Optional Web Video Text Tracks (WebVTT) captions URL. The host must permit cross-origin access and be allowed by the storefront's media Content Security Policy (CSP).",
         type: "url",
         required: false,
     })
