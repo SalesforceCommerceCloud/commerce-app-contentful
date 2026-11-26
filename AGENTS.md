@@ -11,7 +11,7 @@ appropriate entries below before editing their corresponding `src/` or `package/
 
 | Work                                                    | Read next                                                                                                                                  |
 | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Architecture, configuration boundaries, missing content | [.ai/architecture.md](.ai/architecture.md)                                                                                                 |
+| Architecture, configuration boundaries, missing content | [Important contracts](#important-contracts)                                                                                                |
 | ECOM services and connection health                     | [.ai/scopes/cartridges.md](.ai/scopes/cartridges.md), [site cartridge guidance](.ai/scopes/site-cartridges.md)                             |
 | Page Designer picker and CSS                            | [.ai/scopes/cartridges.md](.ai/scopes/cartridges.md), [BM cartridge guidance](.ai/scopes/bm-cartridges.md)                                 |
 | Picker authentication, authorization and CSRF           | [Picker access contracts](.ai/page-designer-picker.md)                                                                                     |
