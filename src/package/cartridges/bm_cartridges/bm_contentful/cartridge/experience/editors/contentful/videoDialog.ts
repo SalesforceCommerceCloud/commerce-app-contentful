@@ -22,7 +22,7 @@ import diagnostics = require("int_contentful/cartridge/scripts/diagnostics");
 
 /**
  * Reuse the asset dialog's session bootstrap configuration, selecting the published
- * video endpoint and video presentation. Credentials remain on ECOM and the native
+ * video endpoint and video presentation. Credentials remain on B2C Commerce and the native
  * host owns Apply/Cancel for the staged { assetId } value.
  * @param {dw.experience.CustomEditor} editor Page Designer dialog configuration
  */

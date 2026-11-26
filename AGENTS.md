@@ -12,7 +12,7 @@ appropriate entries below before editing their corresponding `src/` or `package/
 | Work                                                    | Read next                                                                                                                                  |
 | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | Architecture, configuration boundaries, missing content | [Important contracts](#important-contracts)                                                                                                |
-| ECOM services and connection health                     | [.ai/scopes/cartridges.md](.ai/scopes/cartridges.md), [site cartridge guidance](.ai/scopes/site-cartridges.md)                             |
+| B2C Commerce services and connection health             | [.ai/scopes/cartridges.md](.ai/scopes/cartridges.md), [site cartridge guidance](.ai/scopes/site-cartridges.md)                             |
 | Page Designer picker and CSS                            | [.ai/scopes/cartridges.md](.ai/scopes/cartridges.md), [BM cartridge guidance](.ai/scopes/bm-cartridges.md)                                 |
 | Picker authentication, authorization and CSRF           | [Picker access contracts](.ai/page-designer-picker.md)                                                                                     |
 | React components, server fetching, mappings and CSP     | [.ai/scopes/storefront-next.md](.ai/scopes/storefront-next.md)                                                                             |
@@ -56,7 +56,7 @@ machine-specific workspace paths.
 - `contentfulEntry` is a plain `{ entryId: string }` custom-attribute object, or
   `null` when cleared. Only the server component loader unwraps it. A raw string
   does not satisfy the Page Designer custom-editor contract.
-- ECOM and MRT read non-secret BM site preferences. MRT reads only three secrets
+- B2C Commerce and MRT read non-secret BM site preferences. MRT reads only three secrets
   from environment variables: `CONTENTFUL_CDA_TOKEN`, `CONTENTFUL_PREVIEW_TOKEN`,
   `CONTENTFUL_PREVIEW_SECRET`. CAP health checks use only the configured Delivery API. BM Status also probes Preview when a key is configured. Content locale comes from the
   Storefront Next request site context; resolve its `default` sentinel through the current
@@ -66,7 +66,7 @@ machine-specific workspace paths.
   editor data, saved component attributes, browser bundles, or diagnostic payloads.
 - Storefront Next storefront mappings live in `src/extensions/contentful/config/model-mappings.json`,
   imported exclusively by `lib/model-mappings.server.ts`. There is no fallback;
-  `{}` disables all models. The shared ECOM integration owns no mapping parser or preference. Keep
+  `{}` disables all models. The shared B2C Commerce integration owns no mapping parser or preference. Keep
   `mappings.ts` canonical. The supplied `vite-plugins/contentful-mappings.ts` must
   be explicitly registered as `contentfulMappings()` in the consumer Vite plugins;
   it validates structure and generated renderer registration on each fresh
@@ -78,7 +78,7 @@ machine-specific workspace paths.
   storefront rendering. Storefront adapters own mappings, routing, presentation
   and caching; consume shared modules through explicit contracts.
 - Keep configured Contentful API hosts unrestricted by domain; do not add hardcoded
-  hostname allowlists to BM forms, ECOM services, MRT configuration, preview
+  hostname allowlists to BM forms, B2C Commerce services, MRT configuration, preview
   provider props or discovery tooling. Default
   hostnames and CSP origins serve different purposes from configuration validation.
 - Use Storefront Next's generated component registry, not a hardcoded renderer allowlist.
@@ -129,7 +129,7 @@ copies the storefront overlay. See [development setup](docs/development.md).
 
 `npm run lint` checks ESLint, Prettier and ISML. `npm run lint:fix` fixes ESLint;
 `npm run format` fixes Prettier/ISML formatting. ESLint lives in `tools/eslint/`,
-with separate ECOM 22.7, browser, Node and Storefront Next scopes; preserve scoped fixtures
+with separate B2C Commerce 22.7, browser, Node and Storefront Next scopes; preserve scoped fixtures
 in `tests/tooling/lint-config.test.cts`. Cartridge tests compile using configurations under
 `tools/typescript/` and execute emitted JS with mocks; see `.ai/scopes/tests.md`.
 

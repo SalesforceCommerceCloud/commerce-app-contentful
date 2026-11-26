@@ -4,7 +4,7 @@ Applies to `src/package/cartridges/site_cartridges/`.
 
 - Delivery is authoritative for pickers and the CAP health hook; Preview is an
   explicit additional Status probe. Do not introduce cross-API credential fallback
-  or infer MRT connectivity from a healthy ECOM probe.
+  or infer MRT connectivity from a healthy B2C Commerce probe.
 - Exact saved-ID hydration must never degrade into text search. Short nonempty
   queries must not become unfiltered listings; errors must not look like no matches.
   Metadata-name failures may fall back to IDs without failing an otherwise valid lookup.

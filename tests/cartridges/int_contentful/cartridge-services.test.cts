@@ -113,7 +113,7 @@ test("Delivery calls disable framework authentication when supplying a Bearer to
     assert.deepEqual(h.authentication, ["NONE"]);
 });
 
-test("ECOM health configuration always uses Delivery and ignores retired preview controls", () => {
+test("B2C Commerce health configuration always uses Delivery and ignores retired preview controls", () => {
     const { api, calls } = service(() => ({ ok: true, object: { items: [] } }), undefined, {
         contentfulEnvironment: "production",
         contentfulHost: "delivery.example.test",
@@ -342,7 +342,7 @@ test("CAP separates BM editor assets and resolves server dependencies without a 
     assert.equal(configuration.entries, undefined);
 });
 
-test("ECOM diagnostics preserve service status, safe status without leaking upstream error messages", () => {
+test("B2C Commerce diagnostics preserve service status, safe status without leaking upstream error messages", () => {
     diagnosticEvents.length = 0;
     const { api } = service(() => ({ ok: false, error: 429, status: "ERROR", errorMessage: "Bearer secret" }));
     assert.throws(() => api.searchContentEntries({ query: "sale offer" }).items);

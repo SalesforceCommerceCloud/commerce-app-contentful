@@ -29,7 +29,7 @@ b2c cap install . --site-id YOUR_SITE_ID
    [Register `contentfulMappings()` and the media CSP contributor](https://github.com/SalesforceCommerceCloud/commerce-app-contentful/blob/release/docs/storefront-next.md#configuration),
    configure mappings, regenerate the registry/cartridge metadata, then build and deploy.
 3. Complete [Guided Setup](https://github.com/SalesforceCommerceCloud/commerce-app-contentful/blob/release/docs/commerce-app.md#guided-setup)
-   for the site. Set the indicated ECOM credential passwords and deploy the MRT
+   for the site. Set the indicated Business Manager service credential passwords and deploy the MRT
    environment-variable snippet; BM saves do not configure MRT secrets.
 4. Check **Contentful → Status**, then select a published image in Page Designer,
    publish the page, and verify it on the storefront. Authors need the site's

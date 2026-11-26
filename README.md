@@ -10,7 +10,7 @@ The Contentful Commerce App provides a streamlined integration and adoption path
 ## Requirements
 
 - A B2C Commerce instance/site, configured B2C CLI, and an existing Storefront Next storefront (release 2026.7.0 or later).
-  - ECOM compatibility mode **22.7 or later**, selected for the active code version
+  - B2C Commerce compatibility mode **22.7 or later**, selected for the active code version
     under **Administration → Site Development → Code Deployment**.
 - A Contentful space and associated API key.
 

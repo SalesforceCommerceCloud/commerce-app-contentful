@@ -63,8 +63,8 @@ desired level afterward. See Salesforce's
 With a [configured sandbox](sandbox-development.md#select-a-sandbox), run:
 
 ```sh
-npm exec -- task logs:ecom -- --instance dev --since 10m --count 100
-npm exec -- task logs:ecom:tail -- --instance dev
+npm exec -- task logs:b2c -- --instance dev --since 10m --count 100
+npm exec -- task logs:b2c:tail -- --instance dev
 ```
 
 For service-framework logs:

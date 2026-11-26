@@ -2,7 +2,7 @@
 
 [Development checks](development.md) · [Troubleshooting](debugging.md)
 
-These workflows are for changing the ECOM cartridges. Run commands from the CAP
+These workflows are for changing the B2C Commerce cartridges. Run commands from the CAP
 source repository after `npm ci` and `npm run build`.
 
 ## Editor Setup
@@ -29,7 +29,7 @@ a Business Manager username and a **WebDAV File Access and UX Studio** access ke
 as the password, plus debugger permissions; OAuth alone is insufficient.
 These developer credentials are separate from Contentful API keys and MRT secrets.
 
-## Manual ECOM Deployment
+## Manual B2C Commerce Deployment
 
 For a local build, follow [development setup](development.md#setup), then install
 the assembled CAP on the target sandbox site:
@@ -70,7 +70,7 @@ storefront changes, recopy the overlay and rebuild the storefront.
 
 [Code watch reference](https://salesforcecommercecloud.github.io/b2c-developer-tooling/cli/code.html#b2c-code-watch).
 
-## Debug Server-Side ECOM Code
+## Debug Server-Side B2C Commerce Code
 
 Use the extension's **B2C Script Debugger**, or start the terminal debugger:
 
@@ -82,6 +82,6 @@ Map sources to `dist/package/cartridges/`, matching the sandbox code version.
 Trigger the BM action, inspect it, and resume paused requests before ending the
 session. Do not share credentials, headers, or full content responses.
 
-This debugs ECOM on the instance. Use the storefront's tooling for React/MRT.
+This debugs B2C Commerce on the instance. Use the storefront's tooling for React/MRT.
 See the [debugger guide](https://salesforcecommercecloud.github.io/b2c-developer-tooling/guide/script-debugger.html)
 and [CLI log workflows](debugging.md#cli-log-workflows).

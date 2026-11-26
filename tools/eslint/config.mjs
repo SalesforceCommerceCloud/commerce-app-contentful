@@ -85,7 +85,7 @@ export default defineConfig(
             ],
         },
     },
-    // Apply Rhino safeguards after general rules, so fixes remain valid on ECOM.
+    // Apply Rhino safeguards after general rules, so fixes remain valid on B2C Commerce.
     ...createRecommendedConfig({ cartridgesDir: "src/package/cartridges" }).map((config) => ({
         ...config,
         files: config.files.map((pattern) => pattern.replace("*.{js,ds}", "*.ts")),

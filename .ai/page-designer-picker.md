@@ -17,7 +17,7 @@ Consumer permissions: [Commerce App](../docs/commerce-app.md#grant-the-content-p
   cross-origin barrier, not authentication; Search/Assets/Videos still require
   POST/CSRF and module authorization. Do not add CORS or JSONP to token bootstrap.
 - Resolve credential ownership from native `Site.getCurrent()`, never request data.
-  ECOM IDs are opaque; do not copy the MRT loader's stricter ID grammar into pickers.
+  B2C Commerce IDs are opaque; do not copy the MRT loader's stricter ID grammar into pickers.
 
 ## Native UI and Pipeline Behavior
 

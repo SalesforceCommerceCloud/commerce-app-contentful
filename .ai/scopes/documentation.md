@@ -9,6 +9,8 @@ Applies to root/packaged READMEs and `docs/`.
 - The four parts are Commerce App, Storefront Next overlay, demos, and mapping tools.
   Live Preview settings/setup stay in `docs/live-preview.md`; worked examples stay
   under `docs/examples/`. Link rather than repeat.
+- Use “B2C Commerce” for the platform and “Business Manager service credentials”
+  for its credential records; distinguish both from Managed Runtime.
 - Use title case, Oxford commas, and “Storefront Next” in prose. Preserve actual
   identifiers, commands, paths, and URLs. The extracted CAP's `package/README.md`
   needs fully qualified public links; repository documents use relative links.

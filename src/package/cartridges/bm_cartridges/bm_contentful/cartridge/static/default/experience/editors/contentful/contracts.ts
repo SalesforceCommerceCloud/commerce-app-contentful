@@ -87,7 +87,7 @@ export type EntryChoice =
       };
 
 /**
- * Native editor initialization supplied by ECOM; includes endpoint metadata and localization, never API
+ * Native editor initialization supplied by B2C Commerce; includes endpoint metadata and localization, never API
  * credentials.
  *
  * @remarks

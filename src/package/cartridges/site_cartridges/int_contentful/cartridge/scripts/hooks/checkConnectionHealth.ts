@@ -27,7 +27,7 @@ function status(
     return result;
 }
 
-/** Lightweight, live ECOM connectivity probe; an empty content-type collection is healthy. */
+/** Lightweight, live B2C Commerce connectivity probe; an empty content-type collection is healthy. */
 function checkConnectionHealth() {
     const started = Date.now();
     let config: ReturnType<typeof service.getConfig>;

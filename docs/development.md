@@ -15,7 +15,7 @@ npm run build
 ```
 
 The build creates the installable CAP in `dist/package/`; local checks need no
-sandbox credentials. See [sandbox deployment](sandbox-development.md#manual-ecom-deployment)
+sandbox credentials. See [sandbox deployment](sandbox-development.md#manual-b2c-commerce-deployment)
 to install it.
 
 ## Common Commands
@@ -47,7 +47,7 @@ one checkout; they share output directories.
 ## Storefront Next Compatibility
 
 See the [README requirements](../README.md#requirements) for the Storefront Next template
-and ECOM compatibility versions. The storefront also needs
+and B2C Commerce compatibility versions. The storefront also needs
 `@salesforce/storefront-next-runtime` **1.1.0 or later**. The CAP minimum uses the
 customer template version, not the SDK package version.
 
