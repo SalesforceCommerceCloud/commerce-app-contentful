@@ -36,7 +36,7 @@ for (const row of [
     });
     for (const status of [
         { name: "configured", isSet: true, text: "Configured", style: "cf-status--good", icon: "#key" },
-        { name: "unconfigured", isSet: false, text: "Not configured", style: "cf-status--neutral", icon: "#close" },
+        { name: "unconfigured", isSet: false, text: "Not Configured", style: "cf-status--neutral", icon: "#close" },
     ]) {
         test(`${row.name} key card displays the Status page's ${status.name} state`, async (t) => {
             const initial = model();

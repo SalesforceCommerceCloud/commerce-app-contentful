@@ -246,7 +246,7 @@ describe("StatusStart.execute", () => {
     }
     for (const [name, preferences, expected] of [
         ["configured", { contentfulSpaceId: "space" }, "space"],
-        ["missing", {}, "Not configured"],
+        ["missing", {}, "Not Configured"],
     ] as const) {
         test(`reports the ${name} space`, () => {
             const h = actions({ preferences });
