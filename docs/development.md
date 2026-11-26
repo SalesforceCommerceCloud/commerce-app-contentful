@@ -1,9 +1,9 @@
-# Development and validation
+# Development and Validation
 
 [Quick start](../README.md) · [Sandbox development](sandbox-development.md)
 
 Use this guide when building or changing the Commerce App itself. To integrate it
-with a storefront, start with [configuration](configuration.md).
+with a storefront, start with [configuration](commerce-app.md).
 
 ## Setup
 
@@ -14,24 +14,24 @@ npm ci
 npm run build
 ```
 
-Local checks require no sandbox credentials. The build assembles the installable
-CAP in `dist/package/`. `package/` and `src/package/` are source inputs; install
-only the assembled CAP or a ZIP produced by `npm run package`.
+The build creates the installable CAP in `dist/package/`; local checks need no
+sandbox credentials. See [sandbox deployment](sandbox-development.md#manual-ecom-deployment)
+to install it.
 
-## Common commands
+## Common Commands
 
 Run these at the repository root:
 
-| Command                                     | Purpose                                              |
-| ------------------------------------------- | ---------------------------------------------------- |
-| `npm run build`                             | Compile, assemble and validate the CAP.              |
-| `npm run package`                           | Build and create the CAP ZIP in `dist/`.             |
-| `npm run install:storefront -- <directory>` | Copy the overlay into an existing SFNext repository. |
-| `npm run lint`                              | Check formatting, lint rules and ISML.               |
-| `npm run lint:fix`                          | Apply ESLint fixes.                                  |
-| `npm run format`                            | Format supported source files and templates.         |
-| `npm test`                                  | Build and run the complete test suite.               |
-| `npm run test:coverage`                     | Run tests with the required 100% coverage gates.     |
+| Command                                     | Purpose                                                       |
+| ------------------------------------------- | ------------------------------------------------------------- |
+| `npm run build`                             | Compile, assemble, and validate the CAP.                      |
+| `npm run package`                           | Build and create the CAP ZIP in `dist/`.                      |
+| `npm run install:storefront -- <directory>` | Copy the overlay into an existing Storefront Next repository. |
+| `npm run lint`                              | Check formatting, lint rules, and ISML.                       |
+| `npm run lint:fix`                          | Apply ESLint fixes.                                           |
+| `npm run format`                            | Format supported source files and templates.                  |
+| `npm test`                                  | Build and run the complete test suite.                        |
+| `npm run test:coverage`                     | Run tests with the required 100% coverage gates.              |
 
 For a complete local release check, share one build across tests and packaging:
 
@@ -44,26 +44,22 @@ standalone artifact validators such as `npm exec -- task validate:xml`, which
 inspect existing output. Do not run separate build/test processes concurrently in
 one checkout; they share output directories.
 
-## SFNext compatibility
+## Storefront Next Compatibility
 
-The integration requires **SFNext template 2026.7.0 or later** and
+See the [README requirements](../README.md#requirements) for the Storefront Next template
+and ECOM compatibility versions. The storefront also needs
 `@salesforce/storefront-next-runtime` **1.1.0 or later**. The CAP minimum uses the
-customer template version, not the SDK package version. ECOM code must use
-compatibility mode **22.7 or later**.
+customer template version, not the SDK package version.
 
 After copying the overlay, run the target storefront's build and typecheck.
 Customized storefronts and the supplied [demonstrations](contentful-demos.md)
 may need adjustments to their native component imports and props.
 
-## Verify in a storefront and sandbox
+## Verify in a Storefront and Sandbox
 
-Local tests do not replace a consumer SFNext build or native Business Manager
-verification. Before releasing changes, check the affected workflows:
-
-- CAP installation, connection setup and site-specific credentials.
-- Picker permissions, selection, saving and publishing in Page Designer.
-- Storefront rendering, images/video, CSP and Live Preview.
-- Site isolation and any affected install/uninstall behavior.
+Local tests do not replace a consumer storefront build or native BM verification.
+Before release, check the affected installation, connection, picker, rendering, and
+Live Preview workflows, including site isolation.
 
 See [sandbox development](sandbox-development.md) for cartridge uploads and debugging,
 and [troubleshooting](debugging.md) for diagnostics. Contributor implementation

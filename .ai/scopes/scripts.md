@@ -3,7 +3,7 @@
 Applies to `scripts/` and repository build/validation tooling.
 
 `copy-to-storefront.cjs` implements `npm run install:storefront -- <root>` for an
-existing SFNext repository. It merges the complete `package/storefront-next/`
+existing Storefront Next repository. It merges the complete `package/storefront-next/`
 overlay, overwriting matching files and retaining unrelated files. New overlay
 files must copy automatically. Mapping JSON is overwritten too; document restoring
 consumer mappings from version control before building. Removed source files are
@@ -17,7 +17,7 @@ The helper prints required setup but does not edit consumer configuration or
 middleware. Preserve instructions for dependency installation, explicit CSP and
 `contentfulMappings()` Vite registration, registry generation, private MRT secrets
 and a consumer build. `target-config.json` intentionally registers no UI targets.
-Consumer instructions live in `README.md` and `docs/configuration.md`.
+Consumer instructions live in `README.md` and `docs/commerce-app.md`.
 
 Test copying into temporary destinations, including paths with spaces. Do not use
 a real consumer checkout for a smoke test unless requested. Preserve useful

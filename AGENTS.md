@@ -1,6 +1,6 @@
 # Contentful Commerce App: agent entry point
 
-This repository packages a Salesforce B2C Commerce App (CAP), plus SFNext source
+This repository packages a Salesforce B2C Commerce App (CAP), plus Storefront Next source
 files for Contentful rendering. Read this file first; then read only the scoped
 guidance and source files relevant to the task. Package-scope guidance lives under
 `.ai/scopes/` so repository-only guidance is not included in the installed CAP. The portable Contentful
@@ -28,7 +28,10 @@ For component-driven model authoring, read the companion
 [model-generation skill](package/storefront-next/.claude/skills/generate-contentful-models/SKILL.md)
 and [consumer guide](docs/ai-content-models.md). Both skills ship in the storefront overlay.
 
-The root `README.md` is the consumer quick start; detailed guides live in `docs/`.
+The root `README.md` is the consumer quick start. The four part guides are
+`docs/commerce-app.md` (Commerce App), `docs/storefront-next.md` (overlay),
+`docs/contentful-demos.md` (demos), and `docs/model-mapping-tools.md` (tools/skills).
+Worked examples live under `docs/examples/`; focused references remain in `docs/`.
 For platform-specific work, read [.ai/b2c-tooling.md](.ai/b2c-tooling.md) for
 selected upstream skills, documentation lookup and editor/sandbox tool boundaries.
 
@@ -56,12 +59,12 @@ machine-specific workspace paths.
 - ECOM and MRT read non-secret BM site preferences. MRT reads only three secrets
   from environment variables: `CONTENTFUL_CDA_TOKEN`, `CONTENTFUL_PREVIEW_TOKEN`,
   `CONTENTFUL_PREVIEW_SECRET`. CAP health checks use only the configured Delivery API. BM Status also probes Preview when a key is configured. Content locale comes from the
-  SFNext request site context; resolve its `default` sentinel through the current
+  Storefront Next request site context; resolve its `default` sentinel through the current
   site's configured default locale. Authorized live preview may override it with `cf_locale`.
   Do not add public extension config or a browser connection-settings provider.
   Tokens are never synchronized by this app and must never be public config,
   editor data, saved component attributes, browser bundles, or diagnostic payloads.
-- SFNext storefront mappings live in `src/extensions/contentful/config/model-mappings.json`,
+- Storefront Next storefront mappings live in `src/extensions/contentful/config/model-mappings.json`,
   imported exclusively by `lib/model-mappings.server.ts`. There is no fallback;
   `{}` disables all models. The shared ECOM integration owns no mapping parser or preference. Keep
   `mappings.ts` canonical. The supplied `vite-plugins/contentful-mappings.ts` must
@@ -78,14 +81,14 @@ machine-specific workspace paths.
   hostname allowlists to BM forms, ECOM services, MRT configuration, preview
   provider props or discovery tooling. Default
   hostnames and CSP origins serve different purposes from configuration validation.
-- Use SFNext's generated component registry, not a hardcoded renderer allowlist.
+- Use Storefront Next's generated component registry, not a hardcoded renderer allowlist.
 - Preserve `contentful.*` diagnostic event names and safe metadata conventions.
   Do not log content values, headers, tokens, or raw upstream exceptions.
 
 ## Working and checking
 
 Inspect `git status` before edits and preserve unrelated work. This is a CAP source
-repository, not a runnable SFNext storefront. Cartridge sources live in
+repository, not a runnable Storefront Next storefront. Cartridge sources live in
 `src/package/cartridges/`, including Lit editor TypeScript under the BM cartridge’s
 `static/` directory; other CAP inputs live in `package/`. Build assembles the
 complete `dist/package/`; never install/package the root or incomplete input tree.
@@ -126,13 +129,13 @@ copies the storefront overlay. See [development setup](docs/development.md).
 
 `npm run lint` checks ESLint, Prettier and ISML. `npm run lint:fix` fixes ESLint;
 `npm run format` fixes Prettier/ISML formatting. ESLint lives in `tools/eslint/`,
-with separate ECOM 22.7, browser, Node and SFNext scopes; preserve scoped fixtures
+with separate ECOM 22.7, browser, Node and Storefront Next scopes; preserve scoped fixtures
 in `tests/tooling/lint-config.test.cts`. Cartridge tests compile using configurations under
 `tools/typescript/` and execute emitted JS with mocks; see `.ai/scopes/tests.md`.
 
 Run `npm run test:coverage` when changing non-storefront executable code; it enforces
 100% per-file coverage for cartridges, scripts and custom validation tooling.
 Run relevant checks and report their scope accurately. Local tests/schema validation
-do not establish Rhino execution, native BM enforcement, consumer SFNext builds,
+do not establish Rhino execution, native BM enforcement, consumer Storefront Next builds,
 browser behavior or live Contentful correctness. Do not deploy, push or change
 external configuration unless authorized.

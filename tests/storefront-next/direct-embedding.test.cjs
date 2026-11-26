@@ -7,20 +7,20 @@ const vm = require("node:vm");
 const ts = require("typescript");
 const React = require("react");
 const { renderToStaticMarkup } = require("react-dom/server");
-const guide = fs.readFileSync(path.join(__dirname, "../../docs/storefront-components.md"), "utf8");
-const examples = [...guide.matchAll(/```tsx\n([\s\S]*?)\n```/g)].map((match) => match[1]);
-
-test("direct embedding guide provides four complete route examples", () => {
-    assert.equal(examples.length, 4);
-});
-
-for (const { name, index, kinds, contentIds } of [
-    { name: "image", index: 0, kinds: ["image"], contentIds: [] },
-    { name: "video with poster", index: 1, kinds: ["video"], contentIds: [] },
-    { name: "mapped content", index: 2, kinds: ["content"], contentIds: ["route-content-section"] },
-    { name: "combined campaign", index: 3, kinds: ["content", "image", "video"], contentIds: ["campaign-content"] },
+for (const { name, file, kinds, contentIds } of [
+    { name: "image", file: "image.md", kinds: ["image"], contentIds: [] },
+    { name: "video with poster", file: "video.md", kinds: ["video"], contentIds: [] },
+    { name: "mapped content", file: "content.md", kinds: ["content"], contentIds: ["route-content-section"] },
+    {
+        name: "combined campaign",
+        file: "campaign.md",
+        kinds: ["content", "image", "video"],
+        contentIds: ["campaign-content"],
+    },
 ]) {
     test(`direct embedding ${name} example passes IDs and complete helper data to components`, async () => {
+        const guide = fs.readFileSync(path.join(__dirname, "../../docs/examples", file), "utf8");
+        const example = guide.match(/```tsx\n([\s\S]*?)\n```/)[1];
         const context = {};
         const calls = [];
         const rendered = [];
@@ -45,7 +45,7 @@ for (const { name, index, kinds, contentIds } of [
             "@/extensions/contentful/lib/load-video.server": { loadContentfulVideo: helper("video") },
         };
         const module = { exports: {} };
-        const compiled = ts.transpileModule(examples[index], {
+        const compiled = ts.transpileModule(example, {
             compilerOptions: {
                 module: ts.ModuleKind.CommonJS,
                 esModuleInterop: false,

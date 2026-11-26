@@ -10,14 +10,14 @@
     "taskKey": "update_storefront",
     "name": "Incorporate Contentful into the storefront",
     "description": "Install the SFNext storefront overlay, register the required build plugin and providers, configure model mappings, and publish the storefront.",
-    "link": "https://github.com/SalesforceCommerceCloud/commerce-app-contentful/blob/release/docs/model-mappings.md",
+    "link": "https://github.com/SalesforceCommerceCloud/commerce-app-contentful/blob/release/docs/storefront-next.md#configuration",
     "taskNumber": "2"
   },
   {
     "taskKey": "configure_live_preview",
     "name": "Configure Contentful Live Preview (optional)",
     "description": "Follow the Live Preview guide to configure Contentful to use the newly-added preview route.",
-    "link": "https://github.com/SalesforceCommerceCloud/commerce-app-contentful/blob/release/docs/live-preview.md",
+    "link": "https://github.com/SalesforceCommerceCloud/commerce-app-contentful/blob/release/docs/live-preview.md#setup",
     "taskNumber": "3"
   },
   {

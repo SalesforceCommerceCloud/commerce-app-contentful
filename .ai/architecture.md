@@ -20,7 +20,7 @@ Consumer setup is in `README.md` and `docs/`; diagnostic operations belong in
   helpers. Consumer routes call these APIs with string IDs and pass returned data
   to components. JSX does not fetch content. Consumers own routing/failure policy.
 - **Rendering:** entry mappings produce JSON props and explicit bounded regions.
-  Use the generated SFNext registry, with an undecorated root renderer and native
+  Use the generated Storefront Next registry, with an undecorated root renderer and native
   Region descendants. Renderers receive direct props; do not invoke their loaders.
   Preserve outer Page Designer identity and occurrence-scoped embedded IDs.
   See [mapping notes](contentful-mapping-notes.md).
@@ -48,7 +48,7 @@ There are no implicit defaults: `{}` disables all models. The explicit Vite plug
 checks structure and generated registration at fresh startup/build; renderer
 prop/loader contracts and deployment still need separate verification.
 
-Resolve locale from the request site's SFNext context, including its `default`
+Resolve locale from the request site's Storefront Next context, including its `default`
 sentinel; only authorized entry preview may override it. Entry/asset loaders fetch
 on every call, relying on Delivery CDN caching. Do not add process-local content
 caches or stale fallback. Exhausted retries return null. MRT/CDN HTML caching is
@@ -79,7 +79,7 @@ portable Contentful skills intentionally ship in the storefront overlay.
 `sfcc.app.content-management.checkConnectionHealth`. Local validation cannot
 establish target-instance domain support or installation acceptance.
 
-The storefront copy helper merges the overlay into an existing SFNext checkout.
+The storefront copy helper merges the overlay into an existing Storefront Next checkout.
 It overwrites matching files, including mappings, without editing consumer Vite or
 security middleware. Explicitly register the mappings plugin and CSP contributor,
 install dependencies, generate metadata/registry and build the consumer storefront.

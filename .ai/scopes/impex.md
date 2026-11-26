@@ -18,7 +18,7 @@ contains service cleanup.
 
 Delivery and Preview tokens live only in the site-specific service credential
 passwords. Native CAP uninstall runs only for the final site, so earlier sites’
-credential pairs require manual cleanup; see `docs/configuration.md#credentials-and-multiple-sites`.
+credential pairs require manual cleanup; see `docs/commerce-app.md#multi-site-installation`.
 The preview access secret is MRT-only: merchants set `CONTENTFUL_PREVIEW_SECRET`
 directly in MRT. The CAP has no preference, input, parser or export for that value.
 The Live Preview section provides instructions alongside the non-secret options.

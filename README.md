@@ -9,7 +9,7 @@ The Contentful Commerce App provides a streamlined integration and adoption path
 
 ## Requirements
 
-- A B2C Commerce instance/site, configured B2C CLI, and an existing SFNext storefront (release 2026.7.0 or later).
+- A B2C Commerce instance/site, configured B2C CLI, and an existing Storefront Next storefront (release 2026.7.0 or later).
   - ECOM compatibility mode **22.7 or later**, selected for the active code version
     under **Administration → Site Development → Code Deployment**.
 - A Contentful space and associated API key.
@@ -48,6 +48,7 @@ These more detailed docs provide guidance and examples illustrating how to incor
   [AI mapping skill](docs/ai-model-mappings.md).
 - [Author new components that render Contentful content](docs/examples/component-authoring.md).
 - [Troubleshoot connections and rendering](docs/debugging.md).
+- Develop or build this integration locally by following the [development guide](docs/development.md)
 
 ## Contributing
 

@@ -121,10 +121,31 @@ Use textContent/attributes or encoded ISML, never dynamic HTML. Metadata bundles
 mirror component paths under `templates/resources/experience/`; BM XML/IMPEX
 labels use `xml:lang`. Keep fallback bundles aligned with metadata.
 
+### Translation Resources
+
+The CAP ships English fallback bundles. Add UTF-8 locale-suffixed siblings (for
+example, `contentfulManagement_de.properties`) under
+`src/package/cartridges/bm_cartridges/bm_contentful/cartridge/templates/resources/`.
+Management strings use `contentfulManagement.properties`; picker strings use
+`contentfulPicker.properties`. Native component/attribute labels use
+`experience/components/Content/*.properties`, and group labels use
+`experience/componentgroups/*.properties`. Preserve those subdirectories.
+
+Navigation labels live in `bm_contentful/cartridge/bm_extensions.xml`; preference
+labels live in `package/impex/install/meta/system-objecttype-extensions.xml`.
+Preserve their `x-default` fallbacks. Health-hook translations use locale-suffixed
+`contentfulHealth.properties` in the site cartridge's `templates/resources/`.
+Installed setup-checklist translations are separate JSON files under
+`package/app-configuration/translations/`.
+
+After deploying localization changes, reload BM and reopen Page Designer. BM
+interface language is independent of storefront content locale; these resources
+do not translate Contentful-authored content.
+
 ## Guided Setup
 
 Configuration's module grant, selected-site login and POST/CSRF rules also protect
-Guided Setup. Consumer steps live in `docs/configuration.md#guided-setup`; server/browser
+Guided Setup. Consumer steps live in `docs/commerce-app.md#guided-setup`; server/browser
 comments own temporary-session and refresh internals.
 
 The PAT has the user's account access; only the app's governed requests are GET-only.

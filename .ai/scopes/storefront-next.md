@@ -1,4 +1,4 @@
-# SFNext overlay
+# Storefront Next overlay
 
 Applies to `package/storefront-next/`; paths below are relative to that directory.
 This is a source overlay, not a standalone application. Inspect the consumer SDK,
@@ -58,12 +58,12 @@ media CSP contributor in security middleware. The plugin checks structure and
 registration on each fresh startup/build, with no live watcher; it cannot establish
 renderer prop/loader/deployment compatibility.
 
-Core embedded rendering requires the SFNext `EmbeddedSubtreeProvider` contract;
+Core embedded rendering requires the Storefront Next `EmbeddedSubtreeProvider` contract;
 see `docs/development.md` for template/runtime requirements. The full overlay's
 homepage also requires native Hero/HeroCarousel contracts described in
 `docs/contentful-demos.md`. Verify actual APIs, not version labels alone.
 
-Repository compilation covers cartridge sources, not the complete SFNext overlay.
+Repository compilation covers cartridge sources, not the complete Storefront Next overlay.
 A consumer build/typecheck and deployed browser checks remain necessary for
 aliases, registry generation, security APIs, server/client separation and hydration.
 

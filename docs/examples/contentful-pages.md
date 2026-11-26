@@ -1,26 +1,26 @@
-# Contentful-driven storefront pages
+# Contentful-Driven Storefront Pages
 
-[Quick start](../README.md) · [Configuration](configuration.md) · [Model mappings](model-mappings.md)
+[Quick start](../../README.md) · [Commerce App](../commerce-app.md) · [Model mappings](../model-mappings.md)
 
 For copy-ready examples of all three components, start with
-[embedding entries, images and videos without Page Designer](storefront-components.md).
+[embedding entries, images, and videos without Page Designer](../storefront-components.md).
 This guide expands the entry use case into complete pages and linked content.
 For a shipped example with the storefront shell and unchanged contact form, see
-the [About Us demonstration](contentful-demos.md#about-us). For editorial composition
-combined with route-owned Commerce queries, see the [homepage demonstration](contentful-demos.md#homepage).
+the [About Us demonstration](about-us.md#about-us). For editorial composition
+combined with route-owned Commerce queries, see the [homepage demonstration](homepage.md#homepage).
 
 Use the same Contentful integration for a Page Designer component, a section in
 an ordinary route, or the entire body of a route. A route selects an entry ID on
 the server and renders its mapped React component through the shared entry helper.
 The homepage demonstration additionally prepares Commerce data in its route; it
 does not replace the ordinary shopper homepage. The CAP separately supplies an authorized
-[preview extension route](live-preview.md#configure-contentful-and-open-preview).
+[preview extension route](../live-preview.md#configure-contentful-and-open-preview).
 
-## Example: replace a homepage body
+## Example: Replace a Homepage Body
 
-Complete [installation and configuration](../README.md) first.
+Complete [installation and configuration](../../README.md) first.
 
-For a working content example, [provision the About Us demonstration](contentful-demos.md#about-us)
+For a working content example, [provision the About Us demonstration](about-us.md#about-us)
 and use one of its published card entries. Retain the corresponding starter mapping
 in your storefront JSON and copy the card's entry ID.
 
@@ -28,7 +28,7 @@ Adapt your existing homepage route module with the following React Router patter
 Use the actual homepage file already registered by your storefront: filenames and
 route registration differ between templates. This example replaces the route's
 loader and page body. Merge any required existing loader work and preserve the
-storefront's middleware, context setup, exports and route registration.
+storefront's middleware, context setup, exports, and route registration.
 
 ```tsx
 import { useLoaderData, type LoaderFunctionArgs } from "react-router";
@@ -61,11 +61,11 @@ export default function HomePage() {
 The surrounding application layout (for example, navigation and footer) still
 applies. The entry supplies the route's page body. Preserve or define page metadata
 in your route using its existing metadata convention; the helper does not generate
-titles, canonical URLs or HTTP cache headers. You can return a local fallback
+titles, canonical URLs, or HTTP cache headers. You can return a local fallback
 instead of throwing, according to your storefront's error policy. Keep your route's
 ErrorBoundary aligned with that policy.
 
-## Compose a page from linked entries
+## Compose a Page from Linked Entries
 
 A single mapped renderer can implement a complete page layout. It must already
 be deployed and registered, accept mapped props directly, and have no component
@@ -93,25 +93,25 @@ own mapping. The following subset renders the two-column section:
 
 Merge these models into
 `src/extensions/contentful/config/model-mappings.json`, preserving unrelated mappings,
-[register the mapping Vite plugin](configuration.md#register-mapping-validation),
+[register the mapping Vite plugin](../storefront-next.md#register-mapping-validation),
 then rebuild and deploy. Publish the parent and all referenced entries and use
 the parent ID in the route loader.
 
 The supplied card accepts plain text for its description. For a different page layout, map to your own registered direct-prop component and
-its actual regions. The [AI mapping skill](ai-model-mappings.md) can help discover
+its actual regions. The [AI mapping skill](../ai-model-mappings.md) can help discover
 those contracts.
 
-Follow the [reference depth and region limits](model-mappings.md#regions). Give
+Follow the [reference depth and region limits](../model-mappings.md#regions). Give
 each embedded `ContentfulContent` instance a stable, unique `component.id`.
 
-## Caching and preview
+## Caching and Preview
 
-Follow the [shared loading and failure behavior](storefront-components.md#loading-and-failure-behavior).
-Your route owns page metadata, response caching and failure policy. Build/typecheck
-the storefront and verify SSR, hydration, navigation and linked sections before deployment.
+Follow the [shared loading and failure behavior](../storefront-components.md#loading-and-failure-behavior).
+Your route owns page metadata, response caching, and failure policy. Build/typecheck
+the storefront and verify SSR, hydration, navigation, and linked sections before deployment.
 
-For authorized drafts, save-based refresh and inspector tags, see
-[Contentful live preview](live-preview.md). Pass `request` to the shared loader for
+For authorized drafts, save-based refresh, and inspector tags, see
+[Contentful live preview](../live-preview.md). Pass `request` to the shared loader for
 per-request preview, and protect draft HTML/data from caching. See
-[preview within an existing storefront page](live-preview.md#preview-within-an-existing-storefront-page)
+[preview within an existing storefront page](existing-page-preview.md)
 for route and Page Designer examples.

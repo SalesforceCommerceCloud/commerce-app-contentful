@@ -14,7 +14,7 @@ VM/JSDOM with explicit B2C mocks, not Rhino. Configuration and editor fixtures e
 resource order, including the real bundled Lit runtime, and await `updateComplete`
 after UI/host changes before reading rendered state. `tests/types/editor-contracts.ts`
 is checked with the strict browser configuration during the editor build; it is
-never bundled or executed. SFNext fixtures use source from
+never bundled or executed. Storefront Next fixtures use source from
 `package/storefront-next/`; transpilation is not a consumer storefront typecheck.
 Unexpected imports must fail. Keep network calls, real credentials and platform
 writes out of unit tests.
@@ -129,7 +129,7 @@ guarantee asserted. Coverage and compilation gates do not perform this review.
   dependencies. Test copied-skill portability. Vite fixtures exercise fresh
   startup/build and generated-registry ordering; parser acceptance alone cannot
   establish renderer prop/loader/deployment compatibility.
-- Lint tests must cover cartridge server/browser, Node and SFNext scopes using
+- Lint tests must cover cartridge server/browser, Node and Storefront Next scopes using
   actual source paths. Preserve source and emitted-module resolution checks.
   Compiler fixtures cover rejected API/global/import contracts and `noEmitOnError`.
   XML/ISML fixtures retain integration-specific checks beyond upstream validators.
@@ -157,6 +157,6 @@ Mocks and schema validation cannot establish native authentication/module grants
 CSRF enforcement, pipeline servlet behavior, Contentful permissions, deployment
 or live connectivity. Real React/JSDOM tests improve lifecycle assertions but do
 not establish iframe messaging, native modal focus, CSS, CSP or browser playback.
-Consumer SFNext builds and focused sandbox/browser checks remain necessary for
+Consumer Storefront Next builds and focused sandbox/browser checks remain necessary for
 those contracts. Report those boundaries accurately; do not claim Rhino execution
 or full storefront compatibility from local tests.

@@ -7,9 +7,9 @@ The Storefront Next aspects of the Contentful integration are organized to match
 - A Vite build plugin that validates [Contentful mappings](model-mappings.md)
 - A route supporting Contentful [Live Preview](https://www.contentful.com/developers/docs/tutorials/preview/live-preview/)
 - Page Designer components that incorporate common Contentful resources:
-  - [Contentful Image](../package/storefront-next/src/components/contentful-image/index.tsx) - enables the selection and display of any Contentful image asset
-  - [Contentful Video](../package/storefront-next/src/components/contentful-video/index.tsx) - enables the selection and display of any Contentful video asset
-  - [Contentful Content](../package/storefront-next/src/components/contentful-content/index.tsx) - enables the selection and display of any Contentful content entry, provided it has a React component [mapping](model-mappings.md)
+  - [Contentful Image](../package/storefront-next/src/components/contentful-image/index.tsx) - enables the selection and display of published Contentful image assets
+  - [Contentful Video](../package/storefront-next/src/components/contentful-video/index.tsx) - enables the selection and display of published Contentful video assets
+  - [Contentful Content](../package/storefront-next/src/components/contentful-content/index.tsx) - enables the selection and display of a published Contentful entry, provided it has a React component [mapping](model-mappings.md)
 - A centralized [mapping](model-mappings.md) mechanism to resolve Contentful content to storefront React components
 - A Content Security Policy (CSP) contributor that permits the browser to load Contentful resources
 - Libraries to enable Contentful content to be incorporated directly into the storefront pages and components
@@ -37,7 +37,7 @@ The overlay may also be readily installed from this repository using an npm comm
 
 ### Live Preview
 
-Contentful Live Preview support requires the installation of the Contentful Live Preview SDK, which can be installed to the storefront by running `pnpm add @contentful/live-preview@^4.10.26`.
+Contentful Live Preview support requires the installation of the Contentful Live Preview SDK, which can be installed in the storefront by running `pnpm add @contentful/live-preview@^4.10.26`.
 
 ## Configuration
 

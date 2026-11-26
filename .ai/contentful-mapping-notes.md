@@ -11,7 +11,7 @@ Keep runtime details here; the consumer mapping guide describes configuration.
 `extensions/contentful/lib/props.ts` produces `{ renderer, props }`,
 with a serializable `regions` tree when configured. The shared `load-entry.server.ts` helper (used by route loaders and
 the Page Designer adapter) imports the root through the undecorated Contentful registry and descendants
-through the native storefront Region registry. Both use SFNext's generated static
+through the native storefront Region registry. Both use Storefront Next's generated static
 importer table; there is no Contentful renderer allowlist.
 
 `component-tree.ts` binds synthetic occurrence IDs to the authored

@@ -14,14 +14,14 @@ npm exec -- b2c docs skill --collection b2c SKILL_NAME
 npm exec -- b2c docs skill --collection storefront-next SKILL_NAME
 ```
 
-| Work                                                       | Collection        | Skill                             |
-| ---------------------------------------------------------- | ----------------- | --------------------------------- |
-| BM menus, pipelines, permissions and management screens    | `b2c`             | `b2c-business-manager-extensions` |
-| ISML tags, expressions, escaping and template structure    | `b2c`             | `b2c-isml`                        |
-| Governed Contentful HTTP integration and service callbacks | `b2c`             | `b2c-webservices`                 |
-| Site preferences and metadata XML                          | `b2c`             | `b2c-metadata`                    |
-| Safe ECOM diagnostics and logger usage                     | `b2c`             | `b2c-logging`                     |
-| SFNext decorators, registry components and regions         | `storefront-next` | `sfnext-page-designer`            |
+| Work                                                        | Collection        | Skill                             |
+| ----------------------------------------------------------- | ----------------- | --------------------------------- |
+| BM menus, pipelines, permissions and management screens     | `b2c`             | `b2c-business-manager-extensions` |
+| ISML tags, expressions, escaping and template structure     | `b2c`             | `b2c-isml`                        |
+| Governed Contentful HTTP integration and service callbacks  | `b2c`             | `b2c-webservices`                 |
+| Site preferences and metadata XML                           | `b2c`             | `b2c-metadata`                    |
+| Safe ECOM diagnostics and logger usage                      | `b2c`             | `b2c-logging`                     |
+| Storefront Next decorators, registry components and regions | `storefront-next` | `sfnext-page-designer`            |
 
 Use `npm exec -- b2c docs skill --all --search "TOPIC"` to discover another skill,
 then read its exact collection/name. Search/read platform references with
@@ -30,7 +30,7 @@ For CLI syntax, prefer the pinned command's `--help`; online documentation and a
 installed editor extension can describe a different release.
 
 Keep repository/user instructions authoritative. General skills can describe storefront
-patterns that do not apply to the BM pipeline adapters or SFNext React overlay.
+patterns that do not apply to the BM pipeline adapters or Storefront Next React overlay.
 Do not replace our plain-object Page Designer boundary, private credentials,
 registry eligibility rules, generated type workspace or mapping contract based on
 an unrelated example. The portable Contentful skills use the installed storefront contracts; these CLI
@@ -41,7 +41,7 @@ references are repository development aids, not consumer prerequisites.
 Run `npm run build` for local formatting, lint, cartridge types, ISML, XML/reference,
 CAP and Page Designer schema validation; run `npm test` separately for tests. The official B2C editor extension
 adds ISML formatting/diagnostics, XML completion and Script API IntelliSense; those
-editor checks do not replace the repository checks or a consumer SFNext build.
+editor checks do not replace the repository checks or a consumer Storefront Next build.
 
 `dev:watch` uploads/deletes remote cartridge files; `debug:cartridges` connects a
 live debugger and can pause requests. Neither belongs in local builds, startup tasks or
@@ -71,5 +71,5 @@ For tooling changes, inspect `.vscode/settings.json` / `extensions.json`,
 `Taskfile.yml`, `tools/typescript/` and `tools/validation/` rather than expanding
 consumer setup docs with their implementation. Keep schema registration explicit:
 pipeline XML has no bundled XSD but still needs well-formedness/reference checks.
-The repository build compiles cartridges, not a full consumer SFNext application.
+The repository build compiles cartridges, not a full consumer Storefront Next application.
 Generated Script API types and all tooling configuration remain outside CAP inputs.

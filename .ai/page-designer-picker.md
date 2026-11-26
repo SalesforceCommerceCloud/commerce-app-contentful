@@ -1,7 +1,7 @@
 # Page Designer picker: request and access contracts
 
 Read this before changing picker transport, BM endpoints, permissions or CSRF.
-Consumer role setup is in [Business Manager](../docs/business-manager.md#grant-the-content-picker-permission);
+Consumer role setup is in [Business Manager](../docs/commerce-app.md#grant-the-content-picker-permission);
 symptoms and safe diagnostic handling are in [Debugging](../docs/debugging.md#browser-and-cache-boundaries).
 Keep this note aligned with the implementation; it documents platform boundaries,
 not an alternative authentication mechanism.
@@ -154,4 +154,4 @@ transport/editor resources. Use full resource messages per media kind, CLDR coun
 categories and literal numbered browser placeholders, with text-only DOM insertion.
 Do not use Contentful content locale to select the editor UI language. Native
 breakout dependencies initialize their own message configuration; Apply/Cancel
-chrome remains host-owned. See `docs/business-manager.md` for translation paths.
+chrome remains host-owned. See [BM localization guidance](scopes/bm-cartridges.md#translation-resources) for translation paths.
