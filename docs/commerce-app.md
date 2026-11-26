@@ -6,9 +6,9 @@ The **Contentful Commerce App** provides a streamlined configuration surface tha
 
 The Commerce App includes the following pages in Business Manager under Merchant Tools:
 
-- Status - Displays the current status of the connection to the configured Contentful environment, testing access to the content in the connected environment.
-- Configuration - Settings that establish the connection to a Contentful environment.
-- Content Picker - Supplemental information related to the use of the included overlay components in Page Designer.
+- **Status** - Displays the current status of the connection to the configured Contentful environment, testing access to the content in the connected environment.
+- **Configuration** - Settings that establish the connection to a Contentful environment.
+- **Content Picker** - Supplemental information related to the use of the included overlay components in Page Designer.
 
 Additionally, the Commerce App includes custom picker controls for Contentful image, video, and content entry selection. These controls are provided with the **Contentful Image**, **Contentful Video**, and **Contentful Content** components in the [Storefront Next overlay](storefront-next.md).
 
@@ -23,14 +23,6 @@ If you wish to connect multiple sites to different (or the same) Contentful envi
 ## Configuration
 
 Once installed for the site, open **Merchant Tools → Contentful → Configuration** to configure a connection to Contentful.
-
-Follow the [README quick start](../README.md#quick-start) for App Catalog installation.
-For local builds and manual cartridge/metadata deployment, see
-[sandbox deployment](sandbox-development.md#manual-ecom-deployment).
-
-## Business Manager Connection
-
-Select the target site and open **Merchant Tools → Contentful → Configuration**.
 
 > [!NOTE]
 > Configuration requires elevated access permissions. See [user permissions](#user-permissions).
