@@ -6,7 +6,7 @@
     },
     "update_storefront": {
       "name": "将 Contentful 集成到店面",
-      "description": "安装 SFNext 店面集成源码层，注册所需的构建插件和 Provider，配置模型映射，然后发布店面。"
+      "description": "安装 Storefront Next 店面代码，注册所需的构建插件和 Provider，配置模型映射，然后发布店面。"
     },
     "configure_live_preview": {
       "name": "配置 Contentful Live Preview（可选）",

@@ -6,7 +6,7 @@
     },
     "update_storefront": {
       "name": "Contentful in die Storefront integrieren",
-      "description": "Installieren Sie die mitgelieferte Integrationsschicht für die SFNext-Storefront, registrieren Sie das erforderliche Build-Plugin und die erforderlichen Provider, konfigurieren Sie die Modellzuordnungen und veröffentlichen Sie die Storefront."
+      "description": "Installieren Sie den Storefront-Code für Storefront Next, registrieren Sie das erforderliche Build-Plugin und die erforderlichen Provider, konfigurieren Sie die Modellzuordnungen und veröffentlichen Sie die Storefront."
     },
     "configure_live_preview": {
       "name": "Contentful Live Preview konfigurieren (optional)",

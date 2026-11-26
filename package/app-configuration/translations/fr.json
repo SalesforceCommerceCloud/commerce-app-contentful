@@ -6,7 +6,7 @@
     },
     "update_storefront": {
       "name": "Intégrer Contentful à la boutique en ligne",
-      "description": "Installez la couche d’intégration fournie pour la boutique SFNext, enregistrez le plugin de compilation et les providers requis, configurez les correspondances de modèles et publiez la boutique."
+      "description": "Installez le code de la boutique Storefront Next, enregistrez le plugin de compilation et les providers requis, configurez les correspondances de modèles et publiez la boutique."
     },
     "configure_live_preview": {
       "name": "Configurer Contentful Live Preview (facultatif)",

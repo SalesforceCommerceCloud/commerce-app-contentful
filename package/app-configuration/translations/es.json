@@ -6,7 +6,7 @@
     },
     "update_storefront": {
       "name": "Integrar Contentful en la tienda",
-      "description": "Instale la capa de integración suministrada para la tienda SFNext, registre el plugin de compilación y los providers necesarios, configure las asignaciones de modelos y publique la tienda."
+      "description": "Instale el código de la tienda Storefront Next, registre el plugin de compilación y los providers necesarios, configure las asignaciones de modelos y publique la tienda."
     },
     "configure_live_preview": {
       "name": "Configurar Contentful Live Preview (opcional)",

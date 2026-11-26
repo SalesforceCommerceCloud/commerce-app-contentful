@@ -6,7 +6,7 @@
     },
     "update_storefront": {
       "name": "ストアフロントに Contentful を組み込む",
-      "description": "SFNext ストアフロントのオーバーレイ（統合ソースレイヤー）をインストールし、必要なビルドプラグインとプロバイダーを登録して、モデルマッピングを設定し、ストアフロントを公開します。"
+      "description": "Storefront Next ストアフロントのコードをインストールし、必要なビルドプラグインとプロバイダーを登録して、モデルマッピングを設定し、ストアフロントを公開します。"
     },
     "configure_live_preview": {
       "name": "Contentful Live Preview を設定する（任意）",

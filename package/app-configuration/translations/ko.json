@@ -6,7 +6,7 @@
     },
     "update_storefront": {
       "name": "스토어프런트에 Contentful 통합",
-      "description": "SFNext 스토어프런트 오버레이(통합 소스 계층)를 설치하고, 필요한 빌드 플러그인과 프로바이더를 등록하고, 모델 매핑을 구성한 다음 스토어프런트를 게시합니다."
+      "description": "Storefront Next 스토어프런트 코드를 설치하고, 필요한 빌드 플러그인과 프로바이더를 등록하고, 모델 매핑을 구성한 다음 스토어프런트를 게시합니다."
     },
     "configure_live_preview": {
       "name": "Contentful Live Preview 구성(선택 사항)",

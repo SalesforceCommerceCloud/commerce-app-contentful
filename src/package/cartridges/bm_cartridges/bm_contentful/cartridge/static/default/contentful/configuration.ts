@@ -931,7 +931,7 @@ class ContentfulConfiguration extends LitElement {
             <div class="slds-scrollable_x" role="region" aria-label=${this.t("setup.serviceCredentials")} tabindex="0">
                 <table class="cf-credential-table slds-table slds-table_cell-buffer slds-table_bordered">
                     <thead
-                        ><tr class="slds-text-title_caps">
+                        ><tr>
                             <th scope="col">${this.t("setup.credential")}</th>
                             <th scope="col">${this.t("setup.apiKey")}</th>
                             <th scope="col">${this.t("status.state")}</th>

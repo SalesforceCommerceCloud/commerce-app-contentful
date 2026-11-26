@@ -6,7 +6,7 @@
     },
     "update_storefront": {
       "name": "Contentful integreren in de storefront",
-      "description": "Installeer de meegeleverde integratielaag voor de SFNext-storefront, registreer de vereiste buildplugin en providers, configureer de modeltoewijzingen en publiceer de storefront."
+      "description": "Installeer de storefrontcode voor Storefront Next, registreer de vereiste buildplugin en providers, configureer de modeltoewijzingen en publiceer de storefront."
     },
     "configure_live_preview": {
       "name": "Contentful Live Preview configureren (optioneel)",
