@@ -1,20 +1,20 @@
 {
   "tasks": {
     "connect_contentful": {
-      "name": "Conecte o site ao Contentful",
-      "description": "Conecte este site a um ambiente do Contentful seguindo o processo e as instruções do Guided Setup."
+      "name": "Ligar ao Contentful",
+      "description": "Ligue este site a um ambiente do Contentful seguindo o processo e as instruções da configuração guiada."
     },
     "update_storefront": {
-      "name": "Integre o Contentful à vitrine da loja",
-      "description": "Instale o código da vitrine Storefront Next, registre o plugin de compilação e os provedores de software necessários, configure os mapeamentos de modelos e publique a vitrine."
+      "name": "Integrar o Contentful na loja",
+      "description": "Instale o código da loja Storefront Next, registe o plugin de compilação e os providers necessários, configure os mapeamentos de modelos e publique a loja."
     },
     "configure_live_preview": {
-      "name": "Configure o Contentful Live Preview (opcional)",
-      "description": "Siga o guia do Live Preview para configurar o Contentful para usar a rota de pré-visualização recém-adicionada."
+      "name": "Configurar o Contentful Live Preview (opcional)",
+      "description": "Siga o guia Live Preview para configurar o Contentful para utilizar a rota de pré-visualização recém-adicionada."
     },
     "verify_page_designer": {
-      "name": "Verifique o Contentful no Page Designer (opcional)",
-      "description": "Teste a integração com o Contentful adicionando uma imagem do Contentful a uma página do Page Designer com o novo componente 'Contentful Image'."
+      "name": "Verificar o Contentful no Page Designer (opcional)",
+      "description": "Teste a integração do Contentful adicionando uma imagem do Contentful a uma página do Page Designer com o novo componente 'Imagem do Contentful'."
     }
   }
 }

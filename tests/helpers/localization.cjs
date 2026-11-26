@@ -4,12 +4,15 @@ const path = require("node:path");
 const vm = require("node:vm");
 const { cartridgesRoot } = require("./package.cjs");
 const root = path.join(cartridgesRoot, "bm_cartridges/bm_contentful/cartridge");
+const siteRoot = path.join(cartridgesRoot, "site_cartridges/int_contentful/cartridge");
+function catalogPath(name) {
+    const bm = path.join(root, "templates/resources", `${name}.properties`);
+    return fs.existsSync(bm) ? bm : path.join(siteRoot, "templates/resources", `${name}.properties`);
+}
 /** Read this project's UTF-8, single-line catalog convention; fail on missing/duplicate keys. */
 function catalog(name) {
     const messages = {};
-    for (const line of fs
-        .readFileSync(path.join(root, "templates/resources", `${name}.properties`), "utf8")
-        .split(/\r?\n/)) {
+    for (const line of fs.readFileSync(catalogPath(name), "utf8").split(/\r?\n/)) {
         if (!line || line.startsWith("#")) {
             continue;
         }
@@ -26,18 +29,44 @@ function catalog(name) {
 function resource(overrides = {}) {
     return {
         msg(key, bundle, fallback) {
-            const value = overrides[bundle]?.[key] ?? catalog(bundle)[key] ?? fallback;
-            if (value == null) {
-                throw new Error(`Missing resource: ${bundle}:${key}`);
-            }
-            return value;
+            const base = bundle.replace(/_[a-z]{2}(?:_[A-Z]{2})?$/, "");
+            const messages = fs.existsSync(catalogPath(bundle)) ? catalog(bundle) : {};
+            return overrides[bundle]?.[key] ?? overrides[base]?.[key] ?? messages[key] ?? fallback ?? key;
         },
         msgf(key, bundle, fallback, ...values) {
-            return this.msg(key, bundle, fallback).replace(/\{(\d+)(?:,number,0)?\}/g, (_, index) =>
-                String(values[index]),
-            );
+            return format(this.msg(key, bundle, fallback), ...values);
         },
     };
+}
+/** Model the MessageFormat constructs used by the shipped messages. */
+function format(pattern, ...values) {
+    return pattern.replace(/''|'(?:[^']|'')*'|\{(\d+)(?:,number,0)?\}/g, (match, index) => {
+        if (index !== undefined) {
+            return String(values[index]);
+        }
+        return match === "''" ? "'" : match.slice(1, -1).replace(/''/g, "'");
+    });
+}
+/** Execute the real adapter; only its native resource and formatting dependencies are mocked. */
+function uiResources(locale = "en_US", native = resource()) {
+    const module = { exports: {} };
+    const filename = path.join(siteRoot, "scripts/uiResources.js");
+    const imports = { "dw/web/Resource": native, "dw/util/StringUtils": { format } };
+    vm.runInNewContext(
+        fs.readFileSync(filename, "utf8"),
+        {
+            module,
+            request: { locale },
+            require(id) {
+                if (!Object.hasOwn(imports, id)) {
+                    throw new Error(`Unexpected resource adapter import: ${id}`);
+                }
+                return imports[id];
+            },
+        },
+        { filename },
+    );
+    return module.exports;
 }
 /** Model a serializable Script API HashMap, including its put API. */
 class HashMap {
@@ -51,7 +80,11 @@ function initializer(locale = "en_US", overrides = {}) {
     vm.runInNewContext(fs.readFileSync(path.join(root, "scripts/localization.js"), "utf8"), {
         module,
         request: { locale },
-        require: (id) => ({ "dw/web/Resource": resource(overrides), "dw/util/HashMap": HashMap })[id],
+        require: (id) =>
+            ({
+                "int_contentful/cartridge/scripts/uiResources": uiResources(locale, resource(overrides)),
+                "dw/util/HashMap": HashMap,
+            })[id],
     });
     return module.exports;
 }
@@ -67,4 +100,4 @@ function configuration(locale = "en_US", overrides = {}) {
     });
     return JSON.parse(JSON.stringify(config));
 }
-module.exports = { catalog, resource, initializer, configuration };
+module.exports = { catalog, resource, format, uiResources, initializer, configuration };

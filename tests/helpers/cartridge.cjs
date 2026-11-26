@@ -9,12 +9,16 @@ const scripts = path.join(cartridgesRoot, "bm_cartridges/bm_contentful/cartridge
 /** Load actual BM helpers and standalone actions; only explicit external mocks are allowed. */
 function cartridge(mocks, globals = {}) {
     const cache = new Map();
+    const request = { locale: "en_US", ...globals.request };
     function imports(from) {
         return (id) => {
             if (Object.hasOwn(mocks, id)) {
                 return mocks[id];
             }
-            if (id === "int_contentful/cartridge/scripts/previewSettings") {
+            if (
+                id === "int_contentful/cartridge/scripts/previewSettings" ||
+                id === "int_contentful/cartridge/scripts/uiResources"
+            ) {
                 return load(id);
             }
             if (id.startsWith("bm_contentful/cartridge/scripts/")) {
@@ -22,6 +26,9 @@ function cartridge(mocks, globals = {}) {
             }
             if (id.startsWith(".")) {
                 return load(path.relative(scripts, path.resolve(path.dirname(from), id)));
+            }
+            if (id === "dw/util/StringUtils") {
+                return { format: require("./localization.cjs").format };
             }
             throw new Error(`Unexpected import: ${id}`);
         };
@@ -32,16 +39,20 @@ function cartridge(mocks, globals = {}) {
         return absolute;
     }
     function load(file) {
-        const absolute =
-            file === "int_contentful/cartridge/scripts/previewSettings"
-                ? path.join(cartridgesRoot, "site_cartridges/int_contentful/cartridge/scripts/previewSettings.js")
-                : filename(file);
+        const absolute = file.startsWith("int_contentful/cartridge/scripts/")
+            ? path.join(
+                  cartridgesRoot,
+                  "site_cartridges/int_contentful/cartridge/scripts",
+                  `${file.slice("int_contentful/cartridge/scripts/".length)}.js`,
+              )
+            : filename(file);
         if (!cache.has(absolute)) {
             const module = { exports: {} };
             vm.runInNewContext(
                 fs.readFileSync(absolute, "utf8"),
                 {
                     ...globals,
+                    request,
                     module,
                     exports: module.exports,
                     require: imports(absolute),
@@ -52,7 +63,9 @@ function cartridge(mocks, globals = {}) {
         }
         return cache.get(absolute);
     }
-    function action(name, request = {}, response = {}, session = {}) {
+    function action(name, actionRequest = {}, response = {}, session = {}) {
+        actionRequest.locale ??= "en_US";
+        request.locale = actionRequest.locale;
         const absolute = filename(`contentful/${name}`);
         const source = fs.readFileSync(absolute, "utf8");
         const declared = new Set(Array.from(source.matchAll(/@output\s+(\w+)\s*:\s*Object/g), (match) => match[1]));
@@ -66,7 +79,14 @@ function cartridge(mocks, globals = {}) {
                 },
             },
         );
-        const context = { ...globals, require: imports(absolute), request, response, session, PIPELET_NEXT: 0 };
+        const context = {
+            ...globals,
+            require: imports(absolute),
+            request: actionRequest,
+            response,
+            session,
+            PIPELET_NEXT: 0,
+        };
         // No module/exports: Script pipelets execute outside the CommonJS wrapper.
         vm.runInNewContext(source, context, { filename: absolute });
         assert.equal(context.execute(pdict), 0);

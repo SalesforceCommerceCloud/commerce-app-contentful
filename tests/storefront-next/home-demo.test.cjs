@@ -38,6 +38,9 @@ function load(relative, mocks = {}) {
         Request,
         Response,
         require(id) {
+            if (id === "react-i18next") {
+                return { useTranslation: () => ({ t: (key) => key }) };
+            }
             if (id in mocks) {
                 return mocks[id];
             }

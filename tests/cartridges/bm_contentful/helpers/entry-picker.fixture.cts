@@ -143,7 +143,7 @@ function server(
             id: () => "contentful.merchant.delivery",
             get: () => ({ getPassword: () => preferences.contentfulCdaToken }),
         },
-        "dw/web/Resource": localization.resource(),
+        "int_contentful/cartridge/scripts/uiResources": localization.uiResources(),
         "../../../scripts/localization": localization.initializer(),
         "dw/system/Site": {
             getCurrent: () => currentSite,

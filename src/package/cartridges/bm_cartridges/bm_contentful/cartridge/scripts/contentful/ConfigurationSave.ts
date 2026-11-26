@@ -5,7 +5,8 @@
  */
 /* exported execute */
 var execute: (pdict: dw.system.PipelineDictionary) => number = function execute(pdict) {
-    const Resource = require("dw/web/Resource") as unknown as typeof import("dw/web/Resource");
+    const Resource =
+        require("int_contentful/cartridge/scripts/uiResources") as unknown as typeof import("int_contentful/cartridge/scripts/uiResources");
     const CSRFProtection = require("dw/web/CSRFProtection") as unknown as typeof import("dw/web/CSRFProtection");
     const configuration =
         require("bm_contentful/cartridge/scripts/configuration") as unknown as typeof import("bm_contentful/cartridge/scripts/configuration");

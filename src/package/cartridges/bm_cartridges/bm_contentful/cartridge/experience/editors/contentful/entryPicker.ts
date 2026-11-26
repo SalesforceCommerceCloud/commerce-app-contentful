@@ -17,7 +17,7 @@
 "use strict";
 import URLUtils = require("dw/web/URLUtils");
 import CSRFProtection = require("dw/web/CSRFProtection");
-import Resource = require("dw/web/Resource");
+import Resource = require("int_contentful/cartridge/scripts/uiResources");
 import localization = require("../../../scripts/localization");
 import diagnostics = require("int_contentful/cartridge/scripts/diagnostics");
 

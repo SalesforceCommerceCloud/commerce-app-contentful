@@ -32,6 +32,7 @@ function load<K extends keyof CartridgeFiles>(
         "../diagnostics": diagnostics,
         "./credentials": { get: () => null, id: () => "contentful.TestSite.delivery" },
         "int_contentful/cartridge/scripts/diagnostics": diagnostics,
+        "../uiResources": localization.uiResources("en_US", mocks["dw/web/Resource"] || localization.resource()),
         ...mocks,
     });
 }
@@ -200,9 +201,9 @@ function healthFixture(
         {
             "dw/system/Status": Status,
             "dw/web/Resource": {
-                msg(key: string, name: string) {
+                msg(key: string, name: string, fallback: string) {
                     resources.push({ key, name });
-                    return bundle[key];
+                    return localization.resource().msg(key, name, fallback);
                 },
             },
             "int_contentful/cartridge/scripts/services/cdaService": {
@@ -232,7 +233,9 @@ for (const { name, response } of [
         assert.equal(result.code, "HEALTHY");
         assert.ok(result.getDetail("message"));
         assert.equal(result.getDetail("remediation"), undefined);
-        assert.ok(h.resources.every(({ key, name }) => name === "contentfulHealth" && Object.hasOwn(h.bundle, key)));
+        assert.ok(
+            h.resources.every(({ key, name }) => name.startsWith("contentfulHealth_") && Object.hasOwn(h.bundle, key)),
+        );
     });
 }
 
@@ -249,7 +252,9 @@ for (const { httpStatus, expectedCode } of [
         assert.equal(result.code, expectedCode);
         assert.ok(result.getDetail("message"));
         assert.ok(result.getDetail("remediation"));
-        assert.ok(h.resources.every(({ key, name }) => name === "contentfulHealth" && Object.hasOwn(h.bundle, key)));
+        assert.ok(
+            h.resources.every(({ key, name }) => name.startsWith("contentfulHealth_") && Object.hasOwn(h.bundle, key)),
+        );
         assert.ok(
             h.events.some(
                 (event) =>
@@ -325,7 +330,7 @@ test("CAP separates BM editor assets and resolves server dependencies without a 
         {
             "dw/web/URLUtils": { https: () => ({ toString: () => "https://bm.example/ContentfulPicker-Search" }) },
             "dw/web/CSRFProtection": { getTokenName: () => "csrf", generateToken: () => "session-token" },
-            "dw/web/Resource": localization.resource(),
+            "int_contentful/cartridge/scripts/uiResources": localization.uiResources(),
             "../../../scripts/localization": localization.initializer(),
         },
     );

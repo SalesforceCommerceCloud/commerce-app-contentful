@@ -17,6 +17,7 @@
 /** @sfdc-extension-file SFDC_EXT_CONTENTFUL */
 
 import { data, useLoaderData, type LoaderFunctionArgs } from "react-router";
+import { useTranslation } from "react-i18next";
 import { getContentfulLocale } from "@/extensions/contentful/lib/locale.server";
 import ContentfulContent from "@/components/contentful-content";
 import { ContentPreviewProvider } from "@/components/content-preview-provider";
@@ -79,4 +80,10 @@ export default function ContentfulPreviewRoute() {
             <ContentfulContent data={content} component={{ id: ownerId }} />
         </ContentPreviewProvider>
     );
+}
+
+/** Keep rejected and unavailable previews indistinguishable without showing diagnostic response text. */
+export function ErrorBoundary() {
+    const { t } = useTranslation("extContentful");
+    return <h1>{t("previewUnavailable")}</h1>;
 }

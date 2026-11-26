@@ -53,7 +53,7 @@ function initializer(name: EditorName, failure?: "url" | "dependency") {
         generatedTokens: 0,
     };
     const api = load(name, {
-        "dw/web/Resource": localization.resource(),
+        "int_contentful/cartridge/scripts/uiResources": localization.uiResources(),
         "../../../scripts/localization": {
             initialize: (input: dw.experience.CustomEditor) => calls.localizations.push(input),
         },
@@ -96,7 +96,7 @@ function initializer(name: EditorName, failure?: "url" | "dependency") {
 function composed(media: "image" | "video") {
     const trigger = editor();
     const imports: Record<string, unknown> = {
-        "dw/web/Resource": localization.resource(),
+        "int_contentful/cartridge/scripts/uiResources": localization.uiResources(),
         "../../../scripts/localization": localization.initializer(),
         "dw/web/URLUtils": { https: (route: string) => ({ toString: () => `https://bm.example/${route}` }) },
         "dw/web/CSRFProtection": { getTokenName: () => "csrf_name" },

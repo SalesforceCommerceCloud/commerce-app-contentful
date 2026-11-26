@@ -3,7 +3,7 @@
 import credentials = require("int_contentful/cartridge/scripts/services/credentials");
 import URLUtils = require("dw/web/URLUtils");
 import previewSettings = require("int_contentful/cartridge/scripts/previewSettings");
-import Resource = require("dw/web/Resource");
+import Resource = require("int_contentful/cartridge/scripts/uiResources");
 import CSRFProtection = require("dw/web/CSRFProtection");
 
 import type ConfigurationContracts = require("../static/default/contentful/configuration-contracts");

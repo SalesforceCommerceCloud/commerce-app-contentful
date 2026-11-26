@@ -107,7 +107,7 @@ function harness(config: { provider?: (url: URL) => unknown } = {}) {
             getSelectedSite: () => sites.find((site) => site.getID() === selected) || null,
         },
         "dw/web/CSRFProtection": { validateRequest: () => csrf },
-        "dw/web/Resource": localization.resource(),
+        "int_contentful/cartridge/scripts/uiResources": localization.uiResources(),
         "./preferences": {
             writePreferences: (site: { getID: () => string }, values: Record<string, string | number | boolean>) => {
                 if (failWrite) {

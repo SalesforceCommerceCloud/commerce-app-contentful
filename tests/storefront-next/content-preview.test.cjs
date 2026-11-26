@@ -30,6 +30,9 @@ function load(name, env = {}, mocks = {}, globals = {}) {
         clearTimeout,
         process: { env },
         require(id) {
+            if (id === "react-i18next") {
+                return { useTranslation: () => ({ t: (key) => key }) };
+            }
             if (id in mocks) {
                 return mocks[id];
             }

@@ -3,7 +3,7 @@
 import siteSelection = require("./site");
 const { getSelectedSite } = siteSelection;
 import CSRFProtection = require("dw/web/CSRFProtection");
-import Resource = require("dw/web/Resource");
+import Resource = require("int_contentful/cartridge/scripts/uiResources");
 import Registry = require("dw/svc/LocalServiceRegistry");
 import configuration = require("./configuration");
 import status = require("./status");

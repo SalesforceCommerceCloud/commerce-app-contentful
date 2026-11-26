@@ -18,7 +18,7 @@
 import PageMgr = require("dw/experience/PageMgr");
 import HashMap = require("dw/util/HashMap");
 import dialog = require("./videoDialog");
-import Resource = require("dw/web/Resource");
+import Resource = require("int_contentful/cartridge/scripts/uiResources");
 import diagnostics = require("int_contentful/cartridge/scripts/diagnostics");
 
 /**

@@ -17,6 +17,7 @@
 import { Component } from "@/lib/decorators/component";
 import { RegionDefinition } from "@/lib/decorators/region-definition";
 import { Suspense } from "react";
+import { useTranslation } from "react-i18next";
 import { Await } from "react-router";
 import type { ComponentType } from "@/components/region";
 import { ProductCarouselWithData } from "@/components/product-carousel/carousel";
@@ -46,11 +47,12 @@ export default function ContentfulHomeProducts({
     failureMessage?: string;
     component?: ComponentType;
 }) {
+    const { t } = useTranslation("extContentful");
     const inspector = useContentfulInspector(component);
     const pending = useContentfulHomeCommerce(component);
     const unavailable = (
         <p role="status" className="section-container py-8 text-center text-muted-foreground">
-            {failureMessage || "This section is temporarily unavailable."}
+            {failureMessage || t("sectionUnavailable")}
         </p>
     );
     return (

@@ -5,7 +5,7 @@ import assert = require("node:assert/strict");
 import { fixtureRequire } from "../../../helpers/environment.cjs";
 import type { CartridgeModules } from "../../../helpers/typed-cartridge.cjs";
 const { cartridgesRoot } = fixtureRequire("./helpers/package.cjs");
-const { resource } = fixtureRequire("./helpers/localization.cjs");
+const { resource, uiResources } = fixtureRequire("./helpers/localization.cjs");
 const base = path.join(cartridgesRoot, "bm_cartridges/bm_contentful/cartridge");
 interface LocalizationConfig {
     locale?: string;
@@ -47,7 +47,10 @@ function initialize(locale = "en_US", overrides: Record<string, Record<string, s
             this[key] = value;
         }
     }
-    const imports: Record<string, unknown> = { "dw/web/Resource": resource(overrides), "dw/util/HashMap": HashMap };
+    const imports: Record<string, unknown> = {
+        "int_contentful/cartridge/scripts/uiResources": uiResources(locale, resource(overrides)),
+        "dw/util/HashMap": HashMap,
+    };
     vm.runInNewContext(
         fs.readFileSync(filename, "utf8"),
         {

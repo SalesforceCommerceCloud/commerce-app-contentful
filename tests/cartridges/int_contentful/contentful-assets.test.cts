@@ -71,7 +71,10 @@ function harness(
             id: () => "contentful.merchant.delivery",
             get: () => ({ getPassword: () => prefs.contentfulCdaToken }),
         },
-        "dw/web/Resource": localization.resource(translations),
+        "int_contentful/cartridge/scripts/uiResources": localization.uiResources(
+            "en_US",
+            localization.resource(translations),
+        ),
         "../../../scripts/localization": localization.initializer(),
         "dw/system/Site": { getCurrent: () => currentSite, getAllSites: () => ({ toArray: () => [site] }) },
         "dw/web/CSRFProtection": { validateRequest: () => csrf },

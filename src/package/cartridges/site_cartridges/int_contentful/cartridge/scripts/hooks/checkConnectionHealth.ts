@@ -2,7 +2,7 @@
 
 import type ConnectionHealthCheckHooks = require("dw/commerceapps/hooks/ConnectionHealthCheckHooks");
 import Status = require("dw/system/Status");
-import Resource = require("dw/web/Resource");
+import Resource = require("../uiResources");
 import service = require("int_contentful/cartridge/scripts/services/cdaService");
 
 import diagnostics = require("../diagnostics");

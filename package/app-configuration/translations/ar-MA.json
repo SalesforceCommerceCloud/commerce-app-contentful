@@ -1,20 +1,20 @@
 {
   "tasks": {
     "connect_contentful": {
-      "name": "ربط الموقع بـ Contentful",
-      "description": "اربط هذا الموقع ببيئة Contentful باتباع إجراءات Guided Setup وتعليماته."
+      "name": "الاتصال بـ Contentful",
+      "description": "اربط هذا الموقع ببيئة Contentful باتّباع عملية الإعداد الإرشادي وتعليماته."
     },
     "update_storefront": {
       "name": "دمج Contentful في واجهة المتجر",
-      "description": "ثبّت كود واجهة متجر Storefront Next، وسجّل إضافة عملية البناء وموفّرات البرمجيات المطلوبة، واضبط تعيينات النماذج، ثم انشر واجهة المتجر."
+      "description": "ثبّت كود واجهة متجر Storefront Next، وسجّل المكوّن الإضافي للبناء والموفّرين المطلوبين، وهيّئ تعيينات النماذج، ثم انشر واجهة المتجر."
     },
     "configure_live_preview": {
-      "name": "إعداد Contentful Live Preview (اختياري)",
-      "description": "اتبع دليل Live Preview لإعداد Contentful لاستخدام مسار المعاينة الذي أُضيف حديثًا."
+      "name": "تهيئة Contentful Live Preview (اختياري)",
+      "description": "اتّبع دليل Live Preview لتهيئة Contentful لاستخدام مسار المعاينة المُضاف حديثًا."
     },
     "verify_page_designer": {
-      "name": "التحقق من Contentful في Page Designer (اختياري)",
-      "description": "اختبر التكامل مع Contentful بإضافة صورة من Contentful إلى صفحة في Page Designer باستخدام المكوّن الجديد 'Contentful Image'."
+      "name": "التحقّق من Contentful في Page Designer (اختياري)",
+      "description": "اختبر تكامل Contentful بإضافة صورة Contentful إلى صفحة في Page Designer باستخدام مكوّن 'صورة Contentful' الجديد."
     }
   }
 }

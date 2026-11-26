@@ -1,20 +1,20 @@
 {
   "tasks": {
     "connect_contentful": {
-      "name": "Verbinding maken met Contentful",
-      "description": "Verbind deze site met een Contentful-omgeving door het proces en de instructies van Guided Setup te volgen."
+      "name": "Verbinden met Contentful",
+      "description": "Verbind deze site met een Contentful-omgeving door het proces en de instructies van Begeleide configuratie te volgen."
     },
     "update_storefront": {
-      "name": "Contentful integreren in de storefront",
-      "description": "Installeer de storefrontcode voor Storefront Next, registreer de vereiste buildplugin en providers, configureer de modeltoewijzingen en publiceer de storefront."
+      "name": "Contentful in de storefront integreren",
+      "description": "Installeer de Storefront Next-storefrontcode, registreer de vereiste buildplug-in en providers, configureer modeltoewijzingen en publiceer de storefront."
     },
     "configure_live_preview": {
       "name": "Contentful Live Preview configureren (optioneel)",
-      "description": "Volg de Live Preview-handleiding om Contentful te configureren voor het gebruik van de nieuw toegevoegde previewroute."
+      "description": "Volg de Live Preview-handleiding om Contentful te configureren voor het gebruik van de nieuw toegevoegde voorbeeldroute."
     },
     "verify_page_designer": {
-      "name": "Contentful in Page Designer controleren (optioneel)",
-      "description": "Test de Contentful-integratie door met de nieuwe component 'Contentful Image' een Contentful-afbeelding toe te voegen aan een pagina in Page Designer."
+      "name": "Contentful verifiëren in Page Designer (optioneel)",
+      "description": "Test de Contentful-integratie door met de nieuwe component 'Contentful-afbeelding' een Contentful-afbeelding toe te voegen aan een Page Designer-pagina."
     }
   }
 }

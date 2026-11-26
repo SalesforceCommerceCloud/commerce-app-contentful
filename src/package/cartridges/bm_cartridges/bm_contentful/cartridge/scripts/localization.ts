@@ -1,5 +1,5 @@
 "use strict";
-import Resource = require("dw/web/Resource");
+import Resource = require("int_contentful/cartridge/scripts/uiResources");
 import HashMap = require("dw/util/HashMap");
 
 const MESSAGE_KEYS = [

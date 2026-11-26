@@ -163,6 +163,9 @@ function load(relative, imports = {}) {
         URL,
         Response,
         require(id) {
+            if (id === "react-i18next") {
+                return { useTranslation: () => ({ t: (key) => key }) };
+            }
             if (id in imports) {
                 return imports[id];
             }

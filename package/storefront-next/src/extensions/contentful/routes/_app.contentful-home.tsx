@@ -17,6 +17,7 @@
 /** @sfdc-extension-file SFDC_EXT_CONTENTFUL */
 
 import { useLoaderData, type LoaderFunctionArgs } from "react-router";
+import { useTranslation } from "react-i18next";
 import ContentfulContent from "@/components/contentful-content";
 import { SeoMeta } from "@/components/seo-meta";
 import { Link } from "@/components/link";
@@ -73,11 +74,12 @@ export default function ContentfulHomeRoute() {
 }
 
 export function ErrorBoundary() {
+    const { t } = useTranslation("extContentful");
     return (
         <section className="max-w-screen-2xl mx-auto px-4 py-12">
-            <h1 className="text-2xl font-semibold">Contentful homepage is unavailable</h1>
-            <p className="py-4">This demonstration page is temporarily unavailable. Please try again later.</p>
-            <Link to="/">Return to the store</Link>
+            <h1 className="text-2xl font-semibold">{t("homeUnavailable")}</h1>
+            <p className="py-4">{t("demoUnavailable")}</p>
+            <Link to="/">{t("returnToStore")}</Link>
         </section>
     );
 }

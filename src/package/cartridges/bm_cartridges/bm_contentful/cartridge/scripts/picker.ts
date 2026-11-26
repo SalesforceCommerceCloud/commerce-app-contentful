@@ -1,6 +1,6 @@
 "use strict";
 
-import Resource = require("dw/web/Resource");
+import Resource = require("int_contentful/cartridge/scripts/uiResources");
 import siteSelection = require("./site");
 import CSRFProtection = require("dw/web/CSRFProtection");
 import service = require("int_contentful/cartridge/scripts/services/cdaService");

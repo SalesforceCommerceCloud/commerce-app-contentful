@@ -41,7 +41,10 @@ Read [picker pitfalls](../page-designer-picker.md) for session/CSRF and native d
 
 ## Localization
 
-- Use per-request Resource lookups, not module-level translated caches. Browser
+- Use the shared `uiResources` adapter for app UI copy: native Resource lookups can
+  follow BM data locale. Resolve request UI region, language, then explicit English;
+  never mutate locale state or fall back through a data-localized base bundle.
+  Keep `_en` anchors aligned with the English fallback bundles. Browser
   placeholders are literal numbered substitutions; Java MessageFormat has different
   apostrophe escaping. Keep complete media-specific messages and CLDR count fallback.
 - Native enum tokens and literal custom-editor/CAP labels do not resolve cartridge
@@ -49,3 +52,8 @@ Read [picker pitfalls](../page-designer-picker.md) for session/CSRF and native d
   BM XML/IMPEX labels use `xml:lang`, not cartridge bundle lookups.
 - BM interface language and storefront content locale are independent. Setup task
   translation policy lives in [installation guidance](impex.md).
+
+- Keep all shipped locale bundles aligned with the English key/placeholder contract.
+  Add language-specific plural forms without changing saved identifiers. Review
+  back-translations separately from structural checks; native label wording and RTL
+  layout still need sandbox verification. See development's UI Localization section.

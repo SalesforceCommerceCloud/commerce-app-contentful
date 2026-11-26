@@ -1,6 +1,6 @@
 "use strict";
 
-import Resource = require("dw/web/Resource");
+import Resource = require("int_contentful/cartridge/scripts/uiResources");
 import service = require("int_contentful/cartridge/scripts/services/cdaService");
 import diagnostics = require("int_contentful/cartridge/scripts/diagnostics");
 

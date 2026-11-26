@@ -7,9 +7,35 @@
         <custom-attribute-definitions>
             <attribute-definition attribute-id="contentfulSpaceId">
                 <display-name xml:lang="x-default">Contentful space ID</display-name>
+<display-name xml:lang="ar-MA">معرّف مساحة Contentful</display-name>
+<display-name xml:lang="de">Contentful-Bereichs-ID</display-name>
+<display-name xml:lang="es">ID del espacio de Contentful</display-name>
+<display-name xml:lang="fr">ID de l’espace Contentful</display-name>
+<display-name xml:lang="it">ID spazio Contentful</display-name>
+<display-name xml:lang="ja">Contentful スペース ID</display-name>
+<display-name xml:lang="ko">Contentful 스페이스 ID</display-name>
+<display-name xml:lang="nl">Contentful-ruimte-ID</display-name>
+<display-name xml:lang="pl">Identyfikator przestrzeni Contentful</display-name>
+<display-name xml:lang="pt">ID do espaço do Contentful</display-name>
+<display-name xml:lang="zh-CN">Contentful 空间 ID</display-name>
+<display-name xml:lang="zh-TW">Contentful 空間 ID</display-name>
                 <description
           xml:lang="x-default"
         >The Contentful space containing the entries available to the integration.</description>
+<description xml:lang="ar-MA">مساحة Contentful التي تحتوي على الإدخالات المتاحة للتكامل.</description>
+<description xml:lang="de">Der Contentful-Bereich mit den für die Integration verfügbaren Einträgen.</description>
+<description
+          xml:lang="es"
+        >Espacio de Contentful que contiene las entradas disponibles para la integración.</description>
+<description xml:lang="fr">Espace Contentful contenant les entrées disponibles pour l’intégration.</description>
+<description xml:lang="it">Spazio Contentful che contiene le voci disponibili per l’integrazione.</description>
+<description xml:lang="ja">連携で利用できるエントリーを含む Contentful スペース。</description>
+<description xml:lang="ko">통합에서 사용할 수 있는 항목이 포함된 Contentful 스페이스입니다.</description>
+<description xml:lang="nl">De Contentful-ruimte met de items die beschikbaar zijn voor de integratie.</description>
+<description xml:lang="pl">Przestrzeń Contentful zawierająca wpisy dostępne dla integracji.</description>
+<description xml:lang="pt">O espaço do Contentful que contém as entradas disponíveis para a integração.</description>
+<description xml:lang="zh-CN">包含集成可用条目的 Contentful 空间。</description>
+<description xml:lang="zh-TW">包含整合可用項目的 Contentful 空間。</description>
                 <type>string</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
@@ -17,9 +43,35 @@
             </attribute-definition>
             <attribute-definition attribute-id="contentfulEnvironment">
                 <display-name xml:lang="x-default">Contentful environment</display-name>
+<display-name xml:lang="ar-MA">بيئة Contentful</display-name>
+<display-name xml:lang="de">Contentful-Umgebung</display-name>
+<display-name xml:lang="es">Entorno de Contentful</display-name>
+<display-name xml:lang="fr">Environnement Contentful</display-name>
+<display-name xml:lang="it">Ambiente Contentful</display-name>
+<display-name xml:lang="ja">Contentful 環境</display-name>
+<display-name xml:lang="ko">Contentful 환경</display-name>
+<display-name xml:lang="nl">Contentful-omgeving</display-name>
+<display-name xml:lang="pl">Środowisko Contentful</display-name>
+<display-name xml:lang="pt">Ambiente do Contentful</display-name>
+<display-name xml:lang="zh-CN">Contentful 环境</display-name>
+<display-name xml:lang="zh-TW">Contentful 環境</display-name>
                 <description
           xml:lang="x-default"
         >Contentful environment to use within the space. Defaults to master.</description>
+<description xml:lang="ar-MA">بيئة Contentful المستخدمة داخل المساحة. القيمة الافتراضية هي master.</description>
+<description xml:lang="de">Contentful-Umgebung innerhalb des Bereichs. Standardmäßig master.</description>
+<description
+          xml:lang="es"
+        >Entorno de Contentful que se usará dentro del espacio. Valor predeterminado: master.</description>
+<description xml:lang="fr">Environnement Contentful à utiliser dans l’espace. Valeur par défaut : master.</description>
+<description xml:lang="it">Ambiente Contentful da usare nello spazio. Valore predefinito: master.</description>
+<description xml:lang="ja">スペース内で使用する Contentful 環境。デフォルトは master です。</description>
+<description xml:lang="ko">스페이스 내에서 사용할 Contentful 환경입니다. 기본값은 master입니다.</description>
+<description xml:lang="nl">Contentful-omgeving die binnen de ruimte wordt gebruikt. Standaard: master.</description>
+<description xml:lang="pl">Środowisko Contentful używane w przestrzeni. Domyślnie: master.</description>
+<description xml:lang="pt">Ambiente do Contentful a utilizar no espaço. A predefinição é master.</description>
+<description xml:lang="zh-CN">空间内要使用的 Contentful 环境。默认值为 master。</description>
+<description xml:lang="zh-TW">空間內要使用的 Contentful 環境。預設值為 master。</description>
                 <type>string</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
@@ -28,7 +80,31 @@
             </attribute-definition>
             <attribute-definition attribute-id="contentfulPreviewInspector">
                 <display-name xml:lang="x-default">Contentful preview inspector</display-name>
+<display-name xml:lang="ar-MA">فاحص معاينة Contentful</display-name>
+<display-name xml:lang="de">Contentful-Vorschauinspektor</display-name>
+<display-name xml:lang="es">Inspector de vista previa de Contentful</display-name>
+<display-name xml:lang="fr">Inspecteur d’aperçu Contentful</display-name>
+<display-name xml:lang="it">Ispettore anteprima Contentful</display-name>
+<display-name xml:lang="ja">Contentful プレビューインスペクター</display-name>
+<display-name xml:lang="ko">Contentful 미리 보기 검사기</display-name>
+<display-name xml:lang="nl">Contentful-voorbeeldinspector</display-name>
+<display-name xml:lang="pl">Inspektor podglądu Contentful</display-name>
+<display-name xml:lang="pt">Inspetor de pré-visualização do Contentful</display-name>
+<display-name xml:lang="zh-CN">Contentful 预览检查器</display-name>
+<display-name xml:lang="zh-TW">Contentful 預覽檢查器</display-name>
                 <description xml:lang="x-default">Enable field inspection on the preview route.</description>
+<description xml:lang="ar-MA">تمكين فحص الحقول على مسار المعاينة.</description>
+<description xml:lang="de">Feldinspektion auf der Vorschau-Route aktivieren.</description>
+<description xml:lang="es">Habilitar la inspección de campos en la ruta de vista previa.</description>
+<description xml:lang="fr">Activer l’inspection des champs sur la route d’aperçu.</description>
+<description xml:lang="it">Abilitare l’ispezione dei campi nella route di anteprima.</description>
+<description xml:lang="ja">プレビュールートでフィールドの検査を有効にします。</description>
+<description xml:lang="ko">미리 보기 경로에서 필드 검사를 활성화합니다.</description>
+<description xml:lang="nl">Veldinspectie inschakelen op de voorbeeldroute.</description>
+<description xml:lang="pl">Włącz inspekcję pól w trasie podglądu.</description>
+<description xml:lang="pt">Ativar a inspeção de campos na rota de pré-visualização.</description>
+<description xml:lang="zh-CN">在预览路由上启用字段检查。</description>
+<description xml:lang="zh-TW">在預覽路由上啟用欄位檢查。</description>
                 <type>boolean</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
@@ -36,18 +112,114 @@
             </attribute-definition>
             <attribute-definition attribute-id="contentfulPreviewEditorOrigin">
                 <display-name xml:lang="x-default">Contentful editor origin</display-name>
+<display-name xml:lang="ar-MA">أصل محرّر Contentful</display-name>
+<display-name xml:lang="de">Contentful-Editor-Origin</display-name>
+<display-name xml:lang="es">Origen del editor de Contentful</display-name>
+<display-name xml:lang="fr">Origine de l’éditeur Contentful</display-name>
+<display-name xml:lang="it">Origine dell’editor Contentful</display-name>
+<display-name xml:lang="ja">Contentful エディターのオリジン</display-name>
+<display-name xml:lang="ko">Contentful 편집기 출처</display-name>
+<display-name xml:lang="nl">Contentful-editororigin</display-name>
+<display-name xml:lang="pl">Pochodzenie edytora Contentful</display-name>
+<display-name xml:lang="pt">Origem do editor do Contentful</display-name>
+<display-name xml:lang="zh-CN">Contentful 编辑器源</display-name>
+<display-name xml:lang="zh-TW">Contentful 編輯器來源</display-name>
                 <description
           xml:lang="x-default"
         >Leave blank to select the standard US or EU editor automatically. Otherwise enter an HTTPS origin, such as https://app.eu.contentful.com, without a path, query, fragment or credentials.</description>
+<description
+          xml:lang="ar-MA"
+        >اتركه فارغًا لتحديد المحرّر القياسي للولايات المتحدة أو الاتحاد الأوروبي تلقائيًا. أو أدخل أصل HTTPS مثل https://app.eu.contentful.com، بدون مسار أو استعلام أو جزء أو بيانات اعتماد.</description>
+<description
+          xml:lang="de"
+        >Leer lassen, um automatisch den Standardeditor für die USA oder EU auszuwählen. Andernfalls einen HTTPS-Origin wie https://app.eu.contentful.com ohne Pfad, Abfrage, Fragment oder Anmeldedaten eingeben.</description>
+<description
+          xml:lang="es"
+        >Déjelo en blanco para seleccionar automáticamente el editor estándar de EE. UU. o la UE. En caso contrario, introduzca un origen HTTPS, como https://app.eu.contentful.com, sin ruta, consulta, fragmento ni credenciales.</description>
+<description
+          xml:lang="fr"
+        >Laissez vide pour sélectionner automatiquement l’éditeur standard des États-Unis ou de l’UE. Sinon, saisissez une origine HTTPS, telle que https://app.eu.contentful.com, sans chemin, requête, fragment ni identifiants.</description>
+<description
+          xml:lang="it"
+        >Lasciare vuoto per selezionare automaticamente l’editor standard degli Stati Uniti o dell’UE. Altrimenti inserire un’origine HTTPS, ad esempio https://app.eu.contentful.com, senza percorso, query, frammento o credenziali.</description>
+<description
+          xml:lang="ja"
+        >空欄にすると、標準の米国または EU エディターが自動的に選択されます。指定する場合は、パス、クエリ、フラグメント、認証情報を含まない HTTPS オリジン（https://app.eu.contentful.com など）を入力してください。</description>
+<description
+          xml:lang="ko"
+        >비워 두면 표준 미국 또는 EU 편집기가 자동으로 선택됩니다. 직접 지정하려면 경로, 쿼리, 프래그먼트 또는 자격 증명 없이 https://app.eu.contentful.com 같은 HTTPS 출처를 입력하세요.</description>
+<description
+          xml:lang="nl"
+        >Laat leeg om automatisch de standaardeditor voor de VS of EU te selecteren. Voer anders een HTTPS-origin in, zoals https://app.eu.contentful.com, zonder pad, query, fragment of aanmeldgegevens.</description>
+<description
+          xml:lang="pl"
+        >Pozostaw puste, aby automatycznie wybrać standardowy edytor dla USA lub UE. W przeciwnym razie wprowadź pochodzenie HTTPS, np. https://app.eu.contentful.com, bez ścieżki, zapytania, fragmentu ani danych uwierzytelniających.</description>
+<description
+          xml:lang="pt"
+        >Deixe em branco para selecionar automaticamente o editor padrão dos EUA ou da UE. Caso contrário, introduza uma origem HTTPS, como https://app.eu.contentful.com, sem caminho, consulta, fragmento nem credenciais.</description>
+<description
+          xml:lang="zh-CN"
+        >留空可自动选择标准美国或欧盟编辑器。否则，请输入 HTTPS 源（例如 https://app.eu.contentful.com），且不包含路径、查询、片段或凭据。</description>
+<description
+          xml:lang="zh-TW"
+        >留空可自動選取標準美國或歐盟編輯器。否則，請輸入 HTTPS 來源（例如 https://app.eu.contentful.com），且不包含路徑、查詢、片段或認證資訊。</description>
                 <type>string</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
             </attribute-definition>
             <attribute-definition attribute-id="contentfulHost">
                 <display-name xml:lang="x-default">Contentful Delivery API host</display-name>
+<display-name xml:lang="ar-MA">مضيف Contentful Delivery API</display-name>
+<display-name xml:lang="de">Contentful-Delivery-API-Host</display-name>
+<display-name xml:lang="es">Host de Delivery API de Contentful</display-name>
+<display-name xml:lang="fr">Hôte Contentful de la Delivery API</display-name>
+<display-name xml:lang="it">Host Contentful Delivery API</display-name>
+<display-name xml:lang="ja">Contentful Delivery API ホスト</display-name>
+<display-name xml:lang="ko">Contentful Delivery API 호스트</display-name>
+<display-name xml:lang="nl">Contentful Delivery API-host</display-name>
+<display-name xml:lang="pl">Host Contentful Delivery API</display-name>
+<display-name xml:lang="pt">Host da Delivery API do Contentful</display-name>
+<display-name xml:lang="zh-CN">Contentful Delivery API 主机</display-name>
+<display-name xml:lang="zh-TW">Contentful Delivery API 主機</display-name>
                 <description
           xml:lang="x-default"
         >Delivery API host shared by B2C Commerce and MRT. Common hosts: cdn.contentful.com (US/default) and cdn.eu.contentful.com (EU). Defaults to cdn.contentful.com; custom endpoints are supported.</description>
+<description
+          xml:lang="ar-MA"
+        >مضيف Delivery API مشترك بين B2C Commerce وMRT. المضيفان الشائعان: cdn.contentful.com (الولايات المتحدة/الافتراضي) وcdn.eu.contentful.com (الاتحاد الأوروبي). القيمة الافتراضية هي cdn.contentful.com؛ نقاط النهاية المخصصة مدعومة.</description>
+<description
+          xml:lang="de"
+        >Delivery-API-Host, der von B2C Commerce und MRT gemeinsam verwendet wird. Gängige Hosts: cdn.contentful.com (USA/Standard) und cdn.eu.contentful.com (EU). Standardmäßig cdn.contentful.com; benutzerdefinierte Endpunkte werden unterstützt.</description>
+<description
+          xml:lang="es"
+        >Host de Delivery API compartido por B2C Commerce y MRT. Hosts habituales: cdn.contentful.com (EE. UU./predeterminado) y cdn.eu.contentful.com (UE). Valor predeterminado: cdn.contentful.com; se admiten puntos de conexión personalizados.</description>
+<description
+          xml:lang="fr"
+        >Hôte de la Delivery API partagé par B2C Commerce et MRT. Hôtes courants : cdn.contentful.com (États-Unis/par défaut) et cdn.eu.contentful.com (UE). Valeur par défaut : cdn.contentful.com ; les points de terminaison personnalisés sont pris en charge.</description>
+<description
+          xml:lang="it"
+        >Host Delivery API condiviso da B2C Commerce e MRT. Host comuni: cdn.contentful.com (Stati Uniti/predefinito) e cdn.eu.contentful.com (UE). Valore predefinito: cdn.contentful.com; sono supportati endpoint personalizzati.</description>
+<description
+          xml:lang="ja"
+        >B2C Commerce と MRT で共有する Delivery API ホスト。一般的なホストは cdn.contentful.com（米国、デフォルト）と cdn.eu.contentful.com（EU）です。デフォルトは cdn.contentful.com で、カスタムエンドポイントも使用できます。</description>
+<description
+          xml:lang="ko"
+        >B2C Commerce 및 MRT에서 공유하는 Delivery API 호스트입니다. 일반적인 호스트는 cdn.contentful.com(미국/기본값) 및 cdn.eu.contentful.com(EU)입니다. 기본값은 cdn.contentful.com이며 사용자 지정 엔드포인트도 지원됩니다.</description>
+<description
+          xml:lang="nl"
+        >Delivery API-host gedeeld door B2C Commerce en MRT. Gebruikelijke hosts: cdn.contentful.com (VS/standaard) en cdn.eu.contentful.com (EU). Standaard: cdn.contentful.com; aangepaste eindpunten worden ondersteund.</description>
+<description
+          xml:lang="pl"
+        >Host Delivery API współdzielony przez B2C Commerce i MRT. Typowe hosty: cdn.contentful.com (USA/domyślny) i cdn.eu.contentful.com (UE). Domyślnie: cdn.contentful.com; obsługiwane są niestandardowe punkty końcowe.</description>
+<description
+          xml:lang="pt"
+        >Host da Delivery API partilhado pelo B2C Commerce e MRT. Hosts habituais: cdn.contentful.com (EUA/predefinido) e cdn.eu.contentful.com (UE). A predefinição é cdn.contentful.com; são suportados endpoints personalizados.</description>
+<description
+          xml:lang="zh-CN"
+        >B2C Commerce 与 MRT 共用的 Delivery API 主机。常用主机为 cdn.contentful.com（美国/默认）和 cdn.eu.contentful.com（欧盟）。默认值为 cdn.contentful.com；支持自定义端点。</description>
+<description
+          xml:lang="zh-TW"
+        >B2C Commerce 與 MRT 共用的 Delivery API 主機。常用主機為 cdn.contentful.com（美國/預設）和 cdn.eu.contentful.com（歐盟）。預設值為 cdn.contentful.com；支援自訂端點。</description>
                 <type>string</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
@@ -56,9 +228,53 @@
             </attribute-definition>
             <attribute-definition attribute-id="contentfulReferenceDepth">
                 <display-name xml:lang="x-default">Contentful reference depth</display-name>
+<display-name xml:lang="ar-MA">عمق مراجع Contentful</display-name>
+<display-name xml:lang="de">Contentful-Referenztiefe</display-name>
+<display-name xml:lang="es">Profundidad de referencias de Contentful</display-name>
+<display-name xml:lang="fr">Profondeur des références Contentful</display-name>
+<display-name xml:lang="it">Profondità riferimenti Contentful</display-name>
+<display-name xml:lang="ja">Contentful 参照の深さ</display-name>
+<display-name xml:lang="ko">Contentful 참조 깊이</display-name>
+<display-name xml:lang="nl">Contentful-referentiediepte</display-name>
+<display-name xml:lang="pl">Głębokość odwołań Contentful</display-name>
+<display-name xml:lang="pt">Profundidade das referências do Contentful</display-name>
+<display-name xml:lang="zh-CN">Contentful 引用深度</display-name>
+<display-name xml:lang="zh-TW">Contentful 參照深度</display-name>
                 <description
           xml:lang="x-default"
         >Number of linked entry and asset levels to retrieve. Set to 0 to omit linked resources. Defaults to 3.</description>
+<description
+          xml:lang="ar-MA"
+        >عدد مستويات الإدخالات والأصول المرتبطة المطلوب جلبها. اضبطه على 0 لاستبعاد الموارد المرتبطة. القيمة الافتراضية هي 3.</description>
+<description
+          xml:lang="de"
+        >Anzahl der abzurufenden Ebenen verknüpfter Einträge und Assets. Auf 0 setzen, um verknüpfte Ressourcen auszulassen. Standardmäßig 3.</description>
+<description
+          xml:lang="es"
+        >Número de niveles de entradas y recursos vinculados que se recuperarán. Establézcalo en 0 para omitir los recursos vinculados. Valor predeterminado: 3.</description>
+<description
+          xml:lang="fr"
+        >Nombre de niveaux d’entrées et de ressources liées à récupérer. Indiquez 0 pour exclure les ressources liées. Valeur par défaut : 3.</description>
+<description
+          xml:lang="it"
+        >Numero di livelli di voci e risorse collegate da recuperare. Impostare su 0 per omettere le risorse collegate. Valore predefinito: 3.</description>
+<description
+          xml:lang="ja"
+        >取得するリンク先エントリーとアセットの階層数。リンク先リソースを省略するには 0 にします。デフォルトは 3 です。</description>
+<description
+          xml:lang="ko"
+        >가져올 연결된 항목 및 자산의 계층 수입니다. 연결된 리소스를 제외하려면 0으로 설정합니다. 기본값은 3입니다.</description>
+<description
+          xml:lang="nl"
+        >Aantal niveaus van gekoppelde items en assets dat wordt opgehaald. Stel in op 0 om gekoppelde bronnen over te slaan. Standaard: 3.</description>
+<description
+          xml:lang="pl"
+        >Liczba poziomów powiązanych wpisów i zasobów do pobrania. Ustaw 0, aby pominąć powiązane zasoby. Domyślnie: 3.</description>
+<description
+          xml:lang="pt"
+        >Número de níveis de entradas e recursos associados a obter. Defina como 0 para omitir os recursos associados. A predefinição é 3.</description>
+<description xml:lang="zh-CN">要检索的链接条目和资产的层级数。设为 0 可省略链接资源。默认值为 3。</description>
+<description xml:lang="zh-TW">要擷取的連結項目與資產的層級數。設為 0 可略過連結資源。預設值為 3。</description>
                 <type>int</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
@@ -68,9 +284,57 @@
             </attribute-definition>
             <attribute-definition attribute-id="contentfulPreviewHost">
                 <display-name xml:lang="x-default">Contentful Preview API host</display-name>
+<display-name xml:lang="ar-MA">مضيف Contentful Preview API</display-name>
+<display-name xml:lang="de">Contentful-Preview-API-Host</display-name>
+<display-name xml:lang="es">Host de Preview API de Contentful</display-name>
+<display-name xml:lang="fr">Hôte Contentful de la Preview API</display-name>
+<display-name xml:lang="it">Host Contentful Preview API</display-name>
+<display-name xml:lang="ja">Contentful Preview API ホスト</display-name>
+<display-name xml:lang="ko">Contentful Preview API 호스트</display-name>
+<display-name xml:lang="nl">Contentful Preview API-host</display-name>
+<display-name xml:lang="pl">Host Contentful Preview API</display-name>
+<display-name xml:lang="pt">Host da Preview API do Contentful</display-name>
+<display-name xml:lang="zh-CN">Contentful Preview API 主机</display-name>
+<display-name xml:lang="zh-TW">Contentful Preview API 主機</display-name>
                 <description
           xml:lang="x-default"
         >Preview API hostname (used for live preview). Common hosts: preview.contentful.com (US/default) and preview.eu.contentful.com (EU). Leave blank to match the Delivery API region; custom endpoints are supported.</description>
+<description
+          xml:lang="ar-MA"
+        >اسم مضيف Preview API (المستخدم للمعاينة المباشرة). المضيفان الشائعان: preview.contentful.com (الولايات المتحدة/الافتراضي) وpreview.eu.contentful.com (الاتحاد الأوروبي). اتركه فارغًا لمطابقة منطقة Delivery API؛ نقاط النهاية المخصصة مدعومة.</description>
+<description
+          xml:lang="de"
+        >Hostname der Preview API für die Live-Vorschau. Gängige Hosts: preview.contentful.com (USA/Standard) und preview.eu.contentful.com (EU). Leer lassen, um die Region der Delivery API zu übernehmen; benutzerdefinierte Endpunkte werden unterstützt.</description>
+<description
+          xml:lang="es"
+        >Nombre de host de Preview API usado para la vista previa en directo. Hosts habituales: preview.contentful.com (EE. UU./predeterminado) y preview.eu.contentful.com (UE). Déjelo en blanco para usar la región de Delivery API; se admiten puntos de conexión personalizados.</description>
+<description
+          xml:lang="fr"
+        >Nom d’hôte de la Preview API utilisé pour l’aperçu en direct. Hôtes courants : preview.contentful.com (États-Unis/par défaut) et preview.eu.contentful.com (UE). Laissez vide pour utiliser la région de la Delivery API ; les points de terminaison personnalisés sont pris en charge.</description>
+<description
+          xml:lang="it"
+        >Nome host della Preview API usato per l’anteprima in tempo reale. Host comuni: preview.contentful.com (Stati Uniti/predefinito) e preview.eu.contentful.com (UE). Lasciare vuoto per usare la regione della Delivery API; sono supportati endpoint personalizzati.</description>
+<description
+          xml:lang="ja"
+        >ライブプレビューに使用する Preview API のホスト名。一般的なホストは preview.contentful.com（米国、デフォルト）と preview.eu.contentful.com（EU）です。空欄にすると Delivery API と同じリージョンを使用します。カスタムエンドポイントも使用できます。</description>
+<description
+          xml:lang="ko"
+        >Live Preview에 사용할 Preview API 호스트 이름입니다. 일반적인 호스트는 preview.contentful.com(미국/기본값) 및 preview.eu.contentful.com(EU)입니다. 비워 두면 Delivery API와 같은 지역을 사용합니다. 사용자 지정 엔드포인트도 지원됩니다.</description>
+<description
+          xml:lang="nl"
+        >Hostnaam van de Preview API (voor livevoorbeelden). Gebruikelijke hosts: preview.contentful.com (VS/standaard) en preview.eu.contentful.com (EU). Laat leeg om de Delivery API-regio te gebruiken; aangepaste eindpunten worden ondersteund.</description>
+<description
+          xml:lang="pl"
+        >Nazwa hosta Preview API (do podglądu na żywo). Typowe hosty: preview.contentful.com (USA/domyślny) i preview.eu.contentful.com (UE). Pozostaw puste, aby użyć regionu Delivery API; obsługiwane są niestandardowe punkty końcowe.</description>
+<description
+          xml:lang="pt"
+        >Nome do host da Preview API (utilizado na pré-visualização em tempo real). Hosts habituais: preview.contentful.com (EUA/predefinido) e preview.eu.contentful.com (UE). Deixe em branco para utilizar a região da Delivery API; são suportados endpoints personalizados.</description>
+<description
+          xml:lang="zh-CN"
+        >用于实时预览的 Preview API 主机名。常用主机为 preview.contentful.com（美国/默认）和 preview.eu.contentful.com（欧盟）。留空则使用与 Delivery API 相同的区域；支持自定义端点。</description>
+<description
+          xml:lang="zh-TW"
+        >用於即時預覽的 Preview API 主機名稱。常用主機為 preview.contentful.com（美國/預設）和 preview.eu.contentful.com（歐盟）。留空則使用與 Delivery API 相同的區域；支援自訂端點。</description>
                 <type>string</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
@@ -78,9 +342,47 @@
             </attribute-definition>
             <attribute-definition attribute-id="contentfulFetchRetries">
                 <display-name xml:lang="x-default">Contentful retries</display-name>
+<display-name xml:lang="ar-MA">إعادات محاولة Contentful</display-name>
+<display-name xml:lang="de">Contentful-Wiederholungsversuche</display-name>
+<display-name xml:lang="es">Reintentos de Contentful</display-name>
+<display-name xml:lang="fr">Nouvelles tentatives Contentful</display-name>
+<display-name xml:lang="it">Tentativi aggiuntivi Contentful</display-name>
+<display-name xml:lang="ja">Contentful 再試行回数</display-name>
+<display-name xml:lang="ko">Contentful 재시도 횟수</display-name>
+<display-name xml:lang="nl">Contentful-herhaalpogingen</display-name>
+<display-name xml:lang="pl">Ponowienia Contentful</display-name>
+<display-name xml:lang="pt">Novas tentativas do Contentful</display-name>
+<display-name xml:lang="zh-CN">Contentful 重试次数</display-name>
+<display-name xml:lang="zh-TW">Contentful 重試次數</display-name>
                 <description
           xml:lang="x-default"
         >Additional storefront attempts after a temporary request failure. Defaults to 2.</description>
+<description xml:lang="ar-MA">محاولات إضافية لواجهة المتجر بعد فشل مؤقت للطلب. القيمة الافتراضية هي 2.</description>
+<description
+          xml:lang="de"
+        >Zusätzliche Versuche der Storefront nach einem vorübergehenden Anforderungsfehler. Standardmäßig 2.</description>
+<description
+          xml:lang="es"
+        >Intentos adicionales del escaparate tras un error temporal de solicitud. Valor predeterminado: 2.</description>
+<description
+          xml:lang="fr"
+        >Tentatives supplémentaires de la boutique après un échec temporaire de requête. Valeur par défaut : 2.</description>
+<description
+          xml:lang="it"
+        >Tentativi aggiuntivi dello storefront dopo un errore temporaneo della richiesta. Valore predefinito: 2.</description>
+<description
+          xml:lang="ja"
+        >リクエストの一時的な失敗後にストアフロントが行う追加の試行回数。デフォルトは 2 です。</description>
+<description
+          xml:lang="ko"
+        >일시적인 요청 실패 후 스토어프런트에서 추가로 시도할 횟수입니다. 기본값은 2입니다.</description>
+<description xml:lang="nl">Extra pogingen door de storefront na een tijdelijke aanvraagfout. Standaard: 2.</description>
+<description xml:lang="pl">Dodatkowe próby sklepu po przejściowym niepowodzeniu żądania. Domyślnie: 2.</description>
+<description
+          xml:lang="pt"
+        >Tentativas adicionais da loja após uma falha temporária do pedido. A predefinição é 2.</description>
+<description xml:lang="zh-CN">请求暂时失败后，店面额外尝试的次数。默认值为 2。</description>
+<description xml:lang="zh-TW">請求暫時失敗後，店面額外嘗試的次數。預設值為 2。</description>
                 <type>int</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
@@ -90,9 +392,53 @@
             </attribute-definition>
             <attribute-definition attribute-id="contentfulFetchTimeoutMs">
                 <display-name xml:lang="x-default">Contentful timeout</display-name>
+<display-name xml:lang="ar-MA">مهلة Contentful</display-name>
+<display-name xml:lang="de">Contentful-Zeitlimit</display-name>
+<display-name xml:lang="es">Tiempo de espera de Contentful</display-name>
+<display-name xml:lang="fr">Délai d’expiration Contentful</display-name>
+<display-name xml:lang="it">Timeout Contentful</display-name>
+<display-name xml:lang="ja">Contentful タイムアウト</display-name>
+<display-name xml:lang="ko">Contentful 시간 제한</display-name>
+<display-name xml:lang="nl">Contentful-time-out</display-name>
+<display-name xml:lang="pl">Limit czasu Contentful</display-name>
+<display-name xml:lang="pt">Tempo limite do Contentful</display-name>
+<display-name xml:lang="zh-CN">Contentful 超时</display-name>
+<display-name xml:lang="zh-TW">Contentful 逾時</display-name>
                 <description
           xml:lang="x-default"
         >Maximum time allowed for each storefront content request to complete, in milliseconds. Defaults to 4000.</description>
+<description
+          xml:lang="ar-MA"
+        >أقصى مدة مسموح بها لكل طلب محتوى من واجهة المتجر، بالمللي ثانية. القيمة الافتراضية هي 4000.</description>
+<description
+          xml:lang="de"
+        >Maximale Dauer jeder Inhaltsanforderung der Storefront in Millisekunden. Standardmäßig 4000.</description>
+<description
+          xml:lang="es"
+        >Duración máxima permitida de cada solicitud de contenido del escaparate, en milisegundos. Valor predeterminado: 4000.</description>
+<description
+          xml:lang="fr"
+        >Durée maximale autorisée pour chaque requête de contenu de la boutique, en millisecondes. Valeur par défaut : 4000.</description>
+<description
+          xml:lang="it"
+        >Durata massima consentita per ogni richiesta di contenuti dello storefront, in millisecondi. Valore predefinito: 4000.</description>
+<description
+          xml:lang="ja"
+        >各ストアフロントコンテンツリクエストの完了に許可する最大時間（ミリ秒）。デフォルトは 4000 です。</description>
+<description
+          xml:lang="ko"
+        >각 스토어프런트 콘텐츠 요청 완료에 허용되는 최대 시간(밀리초)입니다. 기본값은 4000입니다.</description>
+<description
+          xml:lang="nl"
+        >Maximale tijd per contentaanvraag van de storefront, in milliseconden. Standaard: 4000.</description>
+<description
+          xml:lang="pl"
+        >Maksymalny czas każdego żądania treści sklepu, w milisekundach. Domyślnie: 4000.</description>
+<description
+          xml:lang="pt"
+        >Tempo máximo permitido para cada pedido de conteúdo da loja, em milissegundos. A predefinição é 4000.</description>
+<description xml:lang="zh-CN">每次店面内容请求允许的最长完成时间，单位为毫秒。默认值为 4000。</description>
+<description xml:lang="zh-TW">每次店面內容請求允許的最長完成時間，單位為毫秒。預設值為 4000。</description>
                 <type>int</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>
@@ -104,6 +450,18 @@
         <group-definitions>
             <attribute-group group-id="Contentful">
                 <display-name xml:lang="x-default">Contentful Integration</display-name>
+<display-name xml:lang="ar-MA">تكامل Contentful</display-name>
+<display-name xml:lang="de">Contentful-Integration</display-name>
+<display-name xml:lang="es">Integración de Contentful</display-name>
+<display-name xml:lang="fr">Intégration Contentful</display-name>
+<display-name xml:lang="it">Integrazione Contentful</display-name>
+<display-name xml:lang="ja">Contentful 連携</display-name>
+<display-name xml:lang="ko">Contentful 통합</display-name>
+<display-name xml:lang="nl">Contentful-integratie</display-name>
+<display-name xml:lang="pl">Integracja Contentful</display-name>
+<display-name xml:lang="pt">Integração do Contentful</display-name>
+<display-name xml:lang="zh-CN">Contentful 集成</display-name>
+<display-name xml:lang="zh-TW">Contentful 整合</display-name>
                 <attribute attribute-id="contentfulSpaceId" />
                 <attribute attribute-id="contentfulEnvironment" />
                 <attribute attribute-id="contentfulPreviewInspector" />
