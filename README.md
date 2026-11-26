@@ -1,8 +1,8 @@
 # Contentful Commerce App
 
-The Contentful Commerce App provides a streamlined integration and adoption path for Salesforce Commerce customers to leverage [Contentful](https://www.contentful.com/) content in their [Storefront Next](https://github.com/SalesforceCommerceCloud/storefront-next-template) storefronts. The Contentful integration is comprised of 4 parts, all contained in this repository:
+The Contentful Commerce App provides a streamlined integration and adoption path for Salesforce Commerce customers to leverage [Contentful](https://www.contentful.com/) content in their [Storefront Next](https://github.com/SalesforceCommerceCloud/storefront-next-template) storefronts. The Contentful integration comprises four parts, all contained in this repository:
 
-- **[The Contentful Commerce App](docs/configuration.md)**: Installable via the [App Catalog](https://github.com/SalesforceCommerceCloud/commerce-apps) in Business Manager, this provides a structured configuration surface (a "Contentful" section under Merchant Tools) to connect a Contentful environment with a site, as well as custom property editors that support the use of Contentful in Page Designer.
+- **[The Contentful Commerce App](docs/commerce-app.md)**: Installable via the [App Catalog](https://github.com/SalesforceCommerceCloud/commerce-apps) in Business Manager, this provides a structured configuration surface (a "Contentful" section under Merchant Tools) to connect a Contentful environment with a site, as well as custom property editors that support the use of Contentful in Page Designer.
 - **[Storefront Next Overlay](docs/storefront-next.md)**: Components, routes, middleware, and build plugins that enable Contentful content to be mapped to React components and rendered on the storefront. This includes support for [Live Preview](https://www.contentful.com/developers/docs/tutorials/preview/live-preview/) in Contentful.
 - **[Demo Pages & Components](docs/contentful-demos.md)**: Scripts to create a Contentful model and content entries that render the standard Storefront Next Home and About Us pages using the provided components.
 - **[Model Mapping Tools & AI Skills](docs/model-mapping-tools.md)**: Scripts and AI skills that allow coding assistants to easily manage [the mapping between storefront React components and Contentful models](docs/model-mappings.md).
@@ -43,10 +43,10 @@ These more detailed docs provide guidance and examples illustrating how to incor
   with the `loadContentfulEntry`, `loadContentfulImage` and `loadContentfulVideo`
   server helpers and their matching React components.
 - [Render Contentful-driven pages](docs/examples/contentful-pages.md) or use the
-  [Page Designer pickers](docs/configuration.md#page-designer-content-picker).
+  [Page Designer pickers](docs/commerce-app.md).
 - [Configure mappings and author renderers](docs/model-mappings.md), or use the
   [AI mapping skill](docs/ai-model-mappings.md).
-- [Author new components that render Contentful content](docs/examples/component-authoring.md)
+- [Author new components that render Contentful content](docs/examples/component-authoring.md).
 - [Troubleshoot connections and rendering](docs/debugging.md).
 
 ## Contributing
