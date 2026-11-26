@@ -1,0 +1,20 @@
+{
+  "tasks": {
+    "connect_contentful": {
+      "name": "Contentful に接続",
+      "description": "ガイド付き設定の手順と説明に従って、このサイトを Contentful 環境に接続します。"
+    },
+    "update_storefront": {
+      "name": "Contentful をストアフロントに組み込む",
+      "description": "Storefront Next のストアフロントコードをインストールし、必要なビルドプラグインとプロバイダーを登録し、モデルマッピングを設定してからストアフロントを公開します。"
+    },
+    "configure_live_preview": {
+      "name": "Contentful Live Preview を設定（任意）",
+      "description": "Live Preview ガイドに従って、新しく追加されたプレビュールートを Contentful で使用するように設定します。"
+    },
+    "verify_page_designer": {
+      "name": "Page Designer で Contentful を検証（任意）",
+      "description": "新しい「Contentful 画像」コンポーネントを使用して Page Designer ページに Contentful 画像を追加し、Contentful 連携をテストします。"
+    }
+  }
+}

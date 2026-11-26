@@ -1,0 +1,20 @@
+{
+  "tasks": {
+    "connect_contentful": {
+      "name": "Connetti a Contentful",
+      "description": "Connettere questo sito a un ambiente Contentful seguendo il processo e le istruzioni di configurazione guidata."
+    },
+    "update_storefront": {
+      "name": "Integrare Contentful nello storefront",
+      "description": "Installare il codice storefront Storefront Next, registrare il plugin di compilazione e i provider necessari, configurare le mappature dei modelli e pubblicare lo storefront."
+    },
+    "configure_live_preview": {
+      "name": "Configurare Contentful Live Preview (facoltativo)",
+      "description": "Seguire la guida Live Preview per configurare Contentful per la nuova route di anteprima."
+    },
+    "verify_page_designer": {
+      "name": "Verificare Contentful in Page Designer (facoltativo)",
+      "description": "Testare l’integrazione Contentful aggiungendo un’immagine Contentful a una pagina Page Designer tramite il nuovo componente “Immagine Contentful”."
+    }
+  }
+}

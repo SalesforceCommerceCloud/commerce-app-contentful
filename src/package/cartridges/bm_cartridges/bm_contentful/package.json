@@ -1,0 +1,6 @@
+{
+  "name": "bm_contentful",
+  "version": "1.0.0",
+  "description": "Page Designer Contentful entry picker for Business Manager. Requires the paired int_contentful cartridge in the active code version.",
+  "license": "Apache-2.0"
+}

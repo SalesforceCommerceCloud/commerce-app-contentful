@@ -1,0 +1,36 @@
+{
+  "sfnextDemoAboutUs": {
+    "renderer": "Contentful.aboutUsPage",
+    "fields": {
+      "title": "title",
+      "homeLabel": "homeLabel",
+      "breadcrumbLabel": "breadcrumbLabel",
+      "metaDescription": "metaDescription",
+      "socialImageUrl": "socialImage.fields.file.url"
+    },
+    "regions": {
+      "headline": "headline",
+      "additionalinformation": "additionalinformation"
+    }
+  },
+  "sfnextDemoAboutUsCard": {
+    "renderer": "Contentful.aboutUsCard",
+    "fields": {
+      "title": "title",
+      "description": "description",
+      "imageUrl": "image.fields.file.url",
+      "imageAlt": "imageAlt",
+      "buttonText": "buttonText",
+      "buttonLink": "buttonLink",
+      "variant": "variant"
+    }
+  },
+  "sfnextDemoAboutUsGrid": {
+    "renderer": "Contentful.aboutUsGrid",
+    "fields": { "internalName": "internalName" },
+    "regions": {
+      "left": "left",
+      "right": "right"
+    }
+  }
+}

@@ -1,0 +1,125 @@
+<isdecorate template="application/MenuFrame">
+    <iscontent type="text/html" charset="UTF-8"/>
+    <isscript>
+        var ContentfulUIResources = require("int_contentful/cartridge/scripts/uiResources");
+    </isscript>
+    <link rel="stylesheet" href="${URLUtils.staticURL('/contentful/management.css')}"/>
+    <div id="contentful-management" class="contentful-management slds-p-around_large slds-theme_default">
+        <h1 class="cf-page-title slds-text-heading_medium slds-p-bottom_large">
+            <isprint value="${ContentfulUIResources.msg('status.title', 'contentfulManagement', null)}" encoding="htmlcontent"/>
+        </h1>
+        <p class="cf-description slds-p-bottom_large">
+            <isprint value="${ContentfulUIResources.msg('status.description', 'contentfulManagement', null)}" encoding="htmlcontent"/>
+        </p>
+        <isif condition="${!empty(pdict.ContentfulManagement.error)}">
+            <p class="cf-notice slds-scoped-notification slds-theme_error slds-p-around_small slds-m-bottom_medium" role="alert">
+                <svg class="cf-icon" aria-hidden="true" focusable="false">
+                    <use href="${URLUtils.webRoot() + '/slds/icons/utility-sprite/svg/symbols.svg#error'}"></use>
+                </svg>
+                <isprint value="${pdict.ContentfulManagement.error}" encoding="htmlcontent"/>
+            </p>
+        </isif>
+        <isif condition="${!!pdict.ContentfulManagement.connections}">
+            <div class="cf-status-grid slds-p-bottom_large">
+                <div class="cf-status-card slds-box">
+                    <h2 class="cf-card-label">
+                        <isprint value="${ContentfulUIResources.msg('field.contentfulSpaceId.label', 'contentfulManagement', null)}" encoding="htmlcontent"/>
+                    </h2>
+                    <p class="cf-card-value">
+                        <isprint value="${pdict.ContentfulManagement.spaceId}" encoding="htmlcontent"/>
+                    </p>
+                </div>
+                <div class="cf-status-card slds-box">
+                    <h2 class="cf-card-label">
+                        <isprint value="${ContentfulUIResources.msg('field.contentfulEnvironment.label', 'contentfulManagement', null)}" encoding="htmlcontent"/>
+                    </h2>
+                    <p class="cf-card-value">
+                        <isprint value="${pdict.ContentfulManagement.environment}" encoding="htmlcontent"/>
+                    </p>
+                </div>
+                <div class="cf-status-card slds-box">
+                    <h2 class="cf-card-label">
+                        <isprint value="${ContentfulUIResources.msg('credential.delivery.label', 'contentfulManagement', null)}" encoding="htmlcontent"/>
+                    </h2>
+                    <p class="cf-status ${pdict.ContentfulManagement.deliveryKeySet ? 'cf-status--good' : 'cf-status--neutral'}">
+                        <svg class="cf-icon" aria-hidden="true" focusable="false">
+                            <use href="${URLUtils.webRoot() + '/slds/icons/utility-sprite/svg/symbols.svg#' + (pdict.ContentfulManagement.deliveryKeySet ? 'key' : 'close')}"></use>
+                        </svg>
+                        <span>
+                            <isif condition="${pdict.ContentfulManagement.deliveryKeySet}">
+                                <isprint value="${ContentfulUIResources.msg('state.configured', 'contentfulManagement', null)}" encoding="htmlcontent"/>
+                            <iselse/>
+                                <isprint value="${ContentfulUIResources.msg('state.notConfigured', 'contentfulManagement', null)}" encoding="htmlcontent"/>
+                            </isif>
+                        </span>
+                    </p>
+                </div>
+                <div class="cf-status-card slds-box">
+                    <h2 class="cf-card-label">
+                        <isprint value="${ContentfulUIResources.msg('credential.preview.label', 'contentfulManagement', null)}" encoding="htmlcontent"/>
+                    </h2>
+                    <p class="cf-status ${pdict.ContentfulManagement.previewKeySet ? 'cf-status--good' : 'cf-status--neutral'}">
+                        <svg class="cf-icon" aria-hidden="true" focusable="false">
+                            <use href="${URLUtils.webRoot() + '/slds/icons/utility-sprite/svg/symbols.svg#' + (pdict.ContentfulManagement.previewKeySet ? 'key' : 'close')}"></use>
+                        </svg>
+                        <span>
+                            <isif condition="${pdict.ContentfulManagement.previewKeySet}">
+                                <isprint value="${ContentfulUIResources.msg('state.configured', 'contentfulManagement', null)}" encoding="htmlcontent"/>
+                            <iselse/>
+                                <isprint value="${ContentfulUIResources.msg('state.notConfigured', 'contentfulManagement', null)}" encoding="htmlcontent"/>
+                            </isif>
+                        </span>
+                    </p>
+                </div>
+
+            </div>
+            <h2 class="cf-section-title slds-text-heading_small slds-p-bottom_medium">
+                <isprint value="${ContentfulUIResources.msg('status.checks', 'contentfulManagement', null)}" encoding="htmlcontent"/>
+            </h2>
+            <div class="slds-p-bottom_large">
+                <div class="slds-scrollable_x" role="region" aria-label="${ContentfulUIResources.msg('status.connectivity', 'contentfulManagement', null)}" tabindex="0">
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                        <caption class="slds-assistive-text">
+                            <isprint value="${ContentfulUIResources.msg('status.results', 'contentfulManagement', null)}" encoding="htmlcontent"/>
+                        </caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">
+                                    <isprint value="${ContentfulUIResources.msg('status.api', 'contentfulManagement', null)}" encoding="htmlcontent"/>
+                                </th>
+                                <th scope="col">
+                                    <isprint value="${ContentfulUIResources.msg('status.state', 'contentfulManagement', null)}" encoding="htmlcontent"/>
+                                </th>
+                                <th scope="col">
+                                    <isprint value="${ContentfulUIResources.msg('status.details', 'contentfulManagement', null)}" encoding="htmlcontent"/>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <isloop items="${pdict.ContentfulManagement.connections}" var="connection">
+                                <tr>
+                                    <td class="slds-cell-wrap">
+                                        <isprint value="${connection.mode}" encoding="htmlcontent"/>
+                                    </td>
+                                    <td class="slds-cell-wrap">
+                                        <span class="cf-status ${connection.state === 'connected' ? 'cf-status--good' : connection.state === 'notConfigured' ? 'cf-status--neutral' : 'cf-status--error'}">
+                                            <svg class="cf-icon" aria-hidden="true" focusable="false">
+                                                <use href="${URLUtils.webRoot() + '/slds/icons/utility-sprite/svg/symbols.svg#' + (connection.state === 'connected' ? 'success' : connection.state === 'notConfigured' ? 'info' : 'error')}"></use>
+                                            </svg>
+                                            <span>
+                                                <isprint value="${ContentfulUIResources.msg('state.' + connection.state, 'contentfulManagement', null)}" encoding="htmlcontent"/>
+                                            </span>
+                                        </span>
+                                    </td>
+                                    <td class="slds-cell-wrap">
+                                        <isprint value="${connection.detail}" encoding="htmlcontent"/>
+                                    </td>
+                                </tr>
+                            </isloop>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </isif>
+    </div>
+</isdecorate>

@@ -1,0 +1,7 @@
+{
+  "name": "int_contentful",
+  "version": "1.0.0",
+  "description": "Business Manager configuration surface and Contentful CDA service for the Contentful Integration commerce app.",
+  "hooks": "./cartridge/scripts/hooks.json",
+  "license": "Apache-2.0"
+}

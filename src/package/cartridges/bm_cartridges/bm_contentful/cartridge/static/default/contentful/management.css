@@ -1,0 +1,217 @@
+/* Scope legacy BM layout/typography corrections to these management pages only.
+ * SLDS still supplies controls, tables, spacing, surfaces and the active theme. */
+#contentful-management.contentful-management .cf-page-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+#contentful-management.contentful-management .cf-section-title {
+    display: block;
+    float: none;
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+#contentful-management #GuidedSetupHeading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+#contentful-management .cf-settings-form {
+    width: 100%;
+    max-width: none;
+}
+#contentful-management .cf-section-fields {
+    clear: both;
+}
+#contentful-management .cf-section .slds-form-element > label {
+    display: block;
+    float: none;
+}
+#contentful-management .cf-section .slds-form-element__control {
+    float: none;
+    width: 100%;
+    margin-left: 0;
+}
+/* Keep the native checkbox accessible while showing only its SLDS visual control.
+ * Legacy BM rules otherwise reveal both the input and the faux checkbox. */
+#contentful-management .slds-checkbox > input[type="checkbox"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    border: 0;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+#contentful-management .cf-status-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    gap: 1rem;
+}
+#contentful-management .cf-status-card {
+    min-width: 0;
+    text-align: start;
+}
+#contentful-management .cf-card-label {
+    margin: 0;
+    padding-bottom: 0.75rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+#contentful-management .cf-card-value {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+#contentful-management .cf-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+}
+#contentful-management .cf-notice {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+#contentful-management .cf-icon {
+    width: 1rem;
+    height: 1rem;
+    flex: 0 0 1rem;
+    fill: currentColor;
+}
+#contentful-management .cf-status--good {
+    color: var(--slds-g-color-success-base-30, #194e31);
+}
+#contentful-management .cf-status--neutral {
+    color: var(--slds-g-color-neutral-base-50, #5c5c5c);
+}
+#contentful-management .cf-status--error {
+    color: var(--slds-g-color-error-base-40, #ba0517);
+}
+#contentful-management .cf-status--warning {
+    color: var(--slds-g-color-warning-base-30, #8c4b02);
+}
+#contentful-management .cf-result {
+    display: flex;
+    align-items: flex-start;
+}
+#contentful-management .cf-result .cf-icon {
+    margin-top: 0.15rem;
+}
+#contentful-management .cf-result p {
+    margin: 0;
+}
+
+/* Legacy BM makes tables content-box: their 100% width then excludes borders,
+ * causing a horizontal scrollbar even when every cell fits. */
+#contentful-management .slds-table {
+    box-sizing: border-box;
+}
+/* SLDS cell-wrap uses pre-line, which turns ISML source indentation/newlines
+ * around dynamic values into empty lines. Wrap prose without preserving them. */
+#contentful-management .slds-table .slds-cell-wrap {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+#contentful-management .slds-table th,
+#contentful-management .slds-table td {
+    /* SLDS small spacing: 0.5rem above and below each cell. */
+    padding-block: 0.5rem;
+    vertical-align: middle;
+}
+/* Native paragraph margins must not offset the credential status in its centered cell. */
+#contentful-management .cf-credential-table .cf-status {
+    margin: 0;
+}
+#contentful-management .cf-status-card .cf-status {
+    margin-bottom: 0;
+}
+
+/* Label title provides the native hover hint; each input also references
+ * assistive help text. Decorative icons retain the label's normal behavior. */
+#contentful-management .cf-field-help {
+    display: inline-block;
+    margin-inline-start: 0.25rem;
+    vertical-align: middle;
+    color: var(--slds-g-color-neutral-base-50, #5c5c5c);
+}
+
+/* Content padding is predictable across native BM paragraph/heading defaults.
+ * Keep external margins for bordered surfaces, and gap for flex/grid children. */
+#contentful-management .cf-page-title,
+#contentful-management .cf-description {
+    margin: 0;
+}
+
+#contentful-management .cf-subsection-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* Distinct, wrapping code surface with the copy action at the reading-direction end. */
+#contentful-management .cf-code-block {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+#contentful-management .cf-code-block code {
+    flex: 1;
+    min-width: 0;
+    font-family: ui-monospace, monospace;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+#contentful-management .cf-code-block button {
+    flex-shrink: 0;
+}
+
+#contentful-management .cf-code-block code.cf-code-lines {
+    white-space: pre-wrap;
+}
+
+/* Native disclosure controls retain keyboard interaction and the expansion marker. */
+#contentful-management .cf-section-summary {
+    display: list-item;
+    cursor: pointer;
+}
+#contentful-management .cf-section-summary .cf-section-title {
+    display: inline;
+}
+
+/* Native popovers use centered placement when CSS anchor positioning is unavailable. */
+#contentful-management .cf-copy-notification {
+    margin: auto;
+    max-width: min(22rem, calc(100vw - 1rem));
+    box-sizing: border-box;
+    border: 1px solid var(--slds-g-color-neutral-base-80, #c9c9c9);
+    border-radius: 0.25rem;
+    background: var(--slds-g-color-neutral-base-100, #fff);
+    color: var(--slds-g-color-neutral-base-10, #181818);
+    box-shadow: 0 2px 6px rgb(0 0 0 / 20%);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+}
+
+/* showPopover's source supplies the implicit anchor; the browser tracks layout and scrolling. */
+@supports (position-area: block-end) {
+    #contentful-management .cf-copy-notification {
+        position-area: block-end;
+        position-try-fallbacks: flip-block;
+        inset: auto;
+        margin: 0.5rem;
+    }
+}
+
+contentful-configuration {
+    display: block;
+}

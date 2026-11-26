@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<services xmlns="http://www.demandware.com/xml/impex/services/2014-09-26">
+    <!-- Omit passwords so merge installs preserve merchant-entered values. -->
+    <service-credential service-credential-id="contentful.SITEID.delivery" />
+    <service-credential service-credential-id="contentful.SITEID.preview" />
+    <service-profile service-profile-id="contentful.cda.api.profile">
+        <timeout-millis>10000</timeout-millis>
+        <rate-limit-enabled>true</rate-limit-enabled>
+        <rate-limit-calls>100</rate-limit-calls>
+        <rate-limit-millis>1000</rate-limit-millis>
+        <cb-enabled>true</cb-enabled>
+        <cb-calls>5</cb-calls>
+        <cb-millis>30000</cb-millis>
+    </service-profile>
+
+    <service service-id="contentful.cda.api">
+        <service-type>HTTP</service-type>
+        <enabled>true</enabled>
+        <comm-log-enabled>false</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled>
+        <mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>contentful.cda.api.profile</profile-id>
+    </service>
+    <service service-id="contentful.management.api">
+        <service-type>HTTP</service-type><enabled>true</enabled><comm-log-enabled>false</comm-log-enabled>
+        <force-prd-enabled>false</force-prd-enabled><mock-mode-enabled>false</mock-mode-enabled>
+        <profile-id>contentful.cda.api.profile</profile-id>
+    </service>
+</services>

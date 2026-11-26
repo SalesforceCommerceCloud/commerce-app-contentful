@@ -1,0 +1,87 @@
+{
+  "name": "Contentful Video",
+  "description": "Display a published video from the connected Contentful space.",
+  "group": "Content",
+  "arch_type": "headless",
+  "region_definitions": [],
+  "attribute_definition_groups": [
+    {
+      "id": "contentfulVideo",
+      "name": "Contentful Video",
+      "description": "Display a published video from the connected Contentful space.",
+      "attribute_definitions": [
+        {
+          "name": "Video",
+          "description": "Choose a published video. Browser codec support determines playback.",
+          "type": "custom",
+          "required": true,
+          "id": "contentfulAsset",
+          "editor_definition": {
+            "type": "contentful.videoPicker"
+          }
+        },
+        {
+          "name": "Poster Image",
+          "description": "Optionally choose a published image to display before playback.",
+          "type": "custom",
+          "required": false,
+          "id": "posterAsset",
+          "editor_definition": {
+            "type": "contentful.assetPicker"
+          }
+        },
+        {
+          "name": "Custom Video Label",
+          "description": "Override the Contentful description or title used to label the player. This doesn't replace captions.",
+          "type": "string",
+          "required": false,
+          "id": "videoLabel"
+        },
+        {
+          "name": "Autoplay",
+          "description": "Request automatic playback. Autoplay always starts muted and remains subject to browser policy.",
+          "type": "boolean",
+          "id": "autoPlay",
+          "default_value": false
+        },
+        {
+          "name": "Muted",
+          "description": "Start playback with audio muted. Autoplay always starts muted.",
+          "type": "boolean",
+          "id": "muted",
+          "default_value": false
+        },
+        {
+          "name": "Loop",
+          "description": "Restart playback when the video ends. Playback controls remain available.",
+          "type": "boolean",
+          "id": "loop",
+          "default_value": false
+        },
+        {
+          "name": "Preload",
+          "description": "Hint how much to download before playback. Autoplay can override this hint.",
+          "type": "enum",
+          "values": ["metadata", "none", "auto"],
+          "id": "preload",
+          "required": false,
+          "default_value": "auto"
+        },
+        {
+          "name": "Captions URL",
+          "description": "Optional Web Video Text Tracks (WebVTT) captions URL. The host must permit cross-origin access and be allowed by the storefront's media Content Security Policy (CSP).",
+          "type": "url",
+          "required": false,
+          "id": "captionsUrl"
+        },
+        {
+          "name": "Captions Language",
+          "description": "BCP 47 language tag, such as en-US. Leave blank to use the storefront locale.",
+          "type": "string",
+          "required": false,
+          "id": "captionsLanguage"
+        }
+      ]
+    }
+  ]
+}

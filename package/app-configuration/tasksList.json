@@ -1,0 +1,30 @@
+[
+  {
+    "taskKey": "connect_contentful",
+    "name": "Connect to Contentful",
+    "description": "Connect this site to a Contentful environment by following the Guided Setup process and instructions.",
+    "link": "/on/demandware.store/Sites-Site/default/ViewContentfulConfiguration-Start?SelectedMenuItem=contentful-configuration&CurrentMenuItemId=contentful-management",
+    "taskNumber": "1"
+  },
+  {
+    "taskKey": "update_storefront",
+    "name": "Incorporate Contentful into the storefront",
+    "description": "Install the Storefront Next storefront code, register the required build plugin and providers, configure model mappings, and publish the storefront.",
+    "link": "https://github.com/SalesforceCommerceCloud/commerce-app-contentful/blob/release/docs/storefront-next.md#configuration",
+    "taskNumber": "2"
+  },
+  {
+    "taskKey": "configure_live_preview",
+    "name": "Configure Contentful Live Preview (optional)",
+    "description": "Follow the Live Preview guide to configure Contentful to use the newly added preview route.",
+    "link": "https://github.com/SalesforceCommerceCloud/commerce-app-contentful/blob/release/docs/live-preview.md#setup",
+    "taskNumber": "3"
+  },
+  {
+    "taskKey": "verify_page_designer",
+    "name": "Verify Contentful in Page Designer (optional)",
+    "description": "Test the Contentful integration by adding a Contentful image to a Page Designer page using the new 'Contentful Image' component.",
+    "link": "/on/demandware.store/Sites-Site/default/ViewLdsBusinessManagerScreen-PageDesigner?SelectedMenuItem=content_pages&CurrentMenuItemId=content",
+    "taskNumber": "4"
+  }
+]

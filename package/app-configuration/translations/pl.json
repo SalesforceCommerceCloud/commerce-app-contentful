@@ -1,0 +1,20 @@
+{
+  "tasks": {
+    "connect_contentful": {
+      "name": "Połącz z Contentful",
+      "description": "Połącz tę witrynę ze środowiskiem Contentful, wykonując proces i instrukcje konfiguracji z przewodnikiem."
+    },
+    "update_storefront": {
+      "name": "Zintegruj Contentful ze sklepem",
+      "description": "Zainstaluj kod sklepu Storefront Next, zarejestruj wymaganą wtyczkę kompilacji i dostawców, skonfiguruj mapowania modeli i opublikuj sklep."
+    },
+    "configure_live_preview": {
+      "name": "Skonfiguruj Contentful Live Preview (opcjonalnie)",
+      "description": "Postępuj zgodnie z przewodnikiem Live Preview, aby skonfigurować Contentful do używania nowo dodanej trasy podglądu."
+    },
+    "verify_page_designer": {
+      "name": "Sprawdź Contentful w Page Designer (opcjonalnie)",
+      "description": "Przetestuj integrację Contentful, dodając obraz Contentful do strony Page Designer przy użyciu nowego komponentu „Obraz Contentful”."
+    }
+  }
+}

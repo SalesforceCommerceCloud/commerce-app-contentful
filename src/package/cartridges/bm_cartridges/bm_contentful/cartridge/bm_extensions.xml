@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<extensions xmlns="http://www.demandware.com/xml/bmmodules/2007-12-11">
+  <menuitem id="contentful-management" site="true" position="2200">
+    <name xml:lang="x-default">Contentful</name>
+<name xml:lang="ar-MA">Contentful</name>
+<name xml:lang="de">Contentful</name>
+<name xml:lang="es">Contentful</name>
+<name xml:lang="fr">Contentful</name>
+<name xml:lang="it">Contentful</name>
+<name xml:lang="ja">Contentful</name>
+<name xml:lang="ko">Contentful</name>
+<name xml:lang="nl">Contentful</name>
+<name xml:lang="pl">Contentful</name>
+<name xml:lang="pt">Contentful</name>
+<name xml:lang="zh-CN">Contentful</name>
+<name xml:lang="zh-TW">Contentful</name>
+    <short_description xml:lang="x-default">Manage the Contentful integration.</short_description>
+<short_description xml:lang="ar-MA">إدارة تكامل Contentful.</short_description>
+<short_description xml:lang="de">Contentful-Integration verwalten.</short_description>
+<short_description xml:lang="es">Gestionar la integración de Contentful.</short_description>
+<short_description xml:lang="fr">Gérer l’intégration Contentful.</short_description>
+<short_description xml:lang="it">Gestire l’integrazione Contentful.</short_description>
+<short_description xml:lang="ja">Contentful 連携を管理します。</short_description>
+<short_description xml:lang="ko">Contentful 통합을 관리합니다.</short_description>
+<short_description xml:lang="nl">De Contentful-integratie beheren.</short_description>
+<short_description xml:lang="pl">Zarządzaj integracją Contentful.</short_description>
+<short_description xml:lang="pt">Gerir a integração do Contentful.</short_description>
+<short_description xml:lang="zh-CN">管理 Contentful 集成。</short_description>
+<short_description xml:lang="zh-TW">管理 Contentful 整合。</short_description>
+    <description
+      xml:lang="x-default"
+    >Configure Contentful, check API connectivity, and browse content for Page Designer.</description>
+<description xml:lang="ar-MA">هيّئ Contentful، وتحقّق من اتصال API، واستعرض المحتوى لـ Page Designer.</description>
+<description
+      xml:lang="de"
+    >Contentful konfigurieren, API-Verbindungen prüfen und Inhalte für Page Designer durchsuchen.</description>
+<description
+      xml:lang="es"
+    >Configurar Contentful, comprobar la conectividad de las API y explorar contenido para Page Designer.</description>
+<description
+      xml:lang="fr"
+    >Configurer Contentful, vérifier la connectivité aux API et parcourir le contenu pour Page Designer.</description>
+<description
+      xml:lang="it"
+    >Configurare Contentful, verificare la connettività delle API ed esplorare i contenuti per Page Designer.</description>
+<description
+      xml:lang="ja"
+    >Contentful を設定し、API の接続を確認し、Page Designer 用のコンテンツを参照します。</description>
+<description xml:lang="ko">Contentful을 구성하고 API 연결을 확인하며 Page Designer용 콘텐츠를 탐색합니다.</description>
+<description
+      xml:lang="nl"
+    >Configureer Contentful, controleer de API-verbinding en blader door content voor Page Designer.</description>
+<description
+      xml:lang="pl"
+    >Skonfiguruj Contentful, sprawdź łączność z API i przeglądaj treści dla Page Designer.</description>
+<description
+      xml:lang="pt"
+    >Configure o Contentful, verifique a conectividade da API e explore conteúdo para o Page Designer.</description>
+<description xml:lang="zh-CN">配置 Contentful，检查 API 连接，并浏览供 Page Designer 使用的内容。</description>
+<description xml:lang="zh-TW">設定 Contentful、檢查 API 連線，並瀏覽供 Page Designer 使用的內容。</description>
+    <icon>icons/contentful.png</icon>
+  </menuitem>
+  <!-- Roles & Permissions uses extended_description and icon; keep both populated for every action. -->
+  <menuaction id="contentful-status" menupath="contentful-management" site="true" position="100">
+    <name xml:lang="x-default">Status</name>
+<name xml:lang="ar-MA">الحالة</name>
+<name xml:lang="de">Status</name>
+<name xml:lang="es">Estado</name>
+<name xml:lang="fr">État</name>
+<name xml:lang="it">Stato</name>
+<name xml:lang="ja">ステータス</name>
+<name xml:lang="ko">상태</name>
+<name xml:lang="nl">Status</name>
+<name xml:lang="pl">Stan</name>
+<name xml:lang="pt">Estado</name>
+<name xml:lang="zh-CN">状态</name>
+<name xml:lang="zh-TW">狀態</name>
+    <short_description
+      xml:lang="x-default"
+    >View Contentful connection settings and check API connectivity.</short_description>
+<short_description xml:lang="ar-MA">اعرض إعدادات اتصال Contentful وتحقّق من اتصال API.</short_description>
+<short_description
+      xml:lang="de"
+    >Contentful-Verbindungseinstellungen anzeigen und API-Verbindung prüfen.</short_description>
+<short_description
+      xml:lang="es"
+    >Ver la configuración de conexión de Contentful y comprobar la conectividad de las API.</short_description>
+<short_description
+      xml:lang="fr"
+    >Afficher les paramètres de connexion Contentful et vérifier la connectivité aux API.</short_description>
+<short_description
+      xml:lang="it"
+    >Visualizzare le impostazioni di connessione Contentful e verificare la connettività delle API.</short_description>
+<short_description xml:lang="ja">Contentful の接続設定を表示し、API の接続を確認します。</short_description>
+<short_description xml:lang="ko">Contentful 연결 설정을 보고 API 연결을 확인합니다.</short_description>
+<short_description
+      xml:lang="nl"
+    >Bekijk de Contentful-verbindingsinstellingen en controleer de API-verbinding.</short_description>
+<short_description
+      xml:lang="pl"
+    >Wyświetl ustawienia połączenia z Contentful i sprawdź łączność z API.</short_description>
+<short_description
+      xml:lang="pt"
+    >Veja as definições de ligação do Contentful e verifique a conectividade da API.</short_description>
+<short_description xml:lang="zh-CN">查看 Contentful 连接设置并检查 API 连接。</short_description>
+<short_description xml:lang="zh-TW">檢視 Contentful 連線設定並檢查 API 連線。</short_description>
+    <description xml:lang="x-default">View Contentful connection settings and check API connectivity.</description>
+<description xml:lang="ar-MA">اعرض إعدادات اتصال Contentful وتحقّق من اتصال API.</description>
+<description xml:lang="de">Contentful-Verbindungseinstellungen anzeigen und API-Verbindung prüfen.</description>
+<description
+      xml:lang="es"
+    >Ver la configuración de conexión de Contentful y comprobar la conectividad de las API.</description>
+<description
+      xml:lang="fr"
+    >Afficher les paramètres de connexion Contentful et vérifier la connectivité aux API.</description>
+<description
+      xml:lang="it"
+    >Visualizzare le impostazioni di connessione Contentful e verificare la connettività delle API.</description>
+<description xml:lang="ja">Contentful の接続設定を表示し、API の接続を確認します。</description>
+<description xml:lang="ko">Contentful 연결 설정을 보고 API 연결을 확인합니다.</description>
+<description xml:lang="nl">Bekijk de Contentful-verbindingsinstellingen en controleer de API-verbinding.</description>
+<description xml:lang="pl">Wyświetl ustawienia połączenia z Contentful i sprawdź łączność z API.</description>
+<description xml:lang="pt">Veja as definições de ligação do Contentful e verifique a conectividade da API.</description>
+<description xml:lang="zh-CN">查看 Contentful 连接设置并检查 API 连接。</description>
+<description xml:lang="zh-TW">檢視 Contentful 連線設定並檢查 API 連線。</description>
+    <extended_description
+      xml:lang="x-default"
+    >View Contentful connection settings and check API connectivity.</extended_description>
+<extended_description xml:lang="ar-MA">اعرض إعدادات اتصال Contentful وتحقّق من اتصال API.</extended_description>
+<extended_description
+      xml:lang="de"
+    >Contentful-Verbindungseinstellungen anzeigen und API-Verbindung prüfen.</extended_description>
+<extended_description
+      xml:lang="es"
+    >Ver la configuración de conexión de Contentful y comprobar la conectividad de las API.</extended_description>
+<extended_description
+      xml:lang="fr"
+    >Afficher les paramètres de connexion Contentful et vérifier la connectivité aux API.</extended_description>
+<extended_description
+      xml:lang="it"
+    >Visualizzare le impostazioni di connessione Contentful e verificare la connettività delle API.</extended_description>
+<extended_description xml:lang="ja">Contentful の接続設定を表示し、API の接続を確認します。</extended_description>
+<extended_description xml:lang="ko">Contentful 연결 설정을 보고 API 연결을 확인합니다.</extended_description>
+<extended_description
+      xml:lang="nl"
+    >Bekijk de Contentful-verbindingsinstellingen en controleer de API-verbinding.</extended_description>
+<extended_description
+      xml:lang="pl"
+    >Wyświetl ustawienia połączenia z Contentful i sprawdź łączność z API.</extended_description>
+<extended_description
+      xml:lang="pt"
+    >Veja as definições de ligação do Contentful e verifique a conectividade da API.</extended_description>
+<extended_description xml:lang="zh-CN">查看 Contentful 连接设置并检查 API 连接。</extended_description>
+<extended_description xml:lang="zh-TW">檢視 Contentful 連線設定並檢查 API 連線。</extended_description>
+    <exec pipeline="ViewContentfulStatus" node="Start" />
+    <sub-pipelines><pipeline name="ViewContentfulStatus" /></sub-pipelines>
+    <icon>icons/contentful.png</icon>
+  </menuaction>
+  <menuaction id="contentful-configuration" menupath="contentful-management" site="true" position="200">
+    <name xml:lang="x-default">Configuration</name>
+<name xml:lang="ar-MA">التهيئة</name>
+<name xml:lang="de">Konfiguration</name>
+<name xml:lang="es">Configuración</name>
+<name xml:lang="fr">Configuration</name>
+<name xml:lang="it">Configurazione</name>
+<name xml:lang="ja">設定</name>
+<name xml:lang="ko">구성</name>
+<name xml:lang="nl">Configuratie</name>
+<name xml:lang="pl">Konfiguracja</name>
+<name xml:lang="pt">Configuração</name>
+<name xml:lang="zh-CN">配置</name>
+<name xml:lang="zh-TW">設定</name>
+    <short_description
+      xml:lang="x-default"
+    >Configure the Contentful connection through Guided Setup or manual settings.</short_description>
+<short_description
+      xml:lang="ar-MA"
+    >هيّئ اتصال Contentful باستخدام الإعداد الإرشادي أو الإعدادات اليدوية.</short_description>
+<short_description
+      xml:lang="de"
+    >Contentful-Verbindung über die geführte Einrichtung oder manuelle Einstellungen konfigurieren.</short_description>
+<short_description
+      xml:lang="es"
+    >Configurar la conexión de Contentful mediante la configuración guiada o la configuración manual.</short_description>
+<short_description
+      xml:lang="fr"
+    >Configurer la connexion Contentful à l’aide de la configuration guidée ou des paramètres manuels.</short_description>
+<short_description
+      xml:lang="it"
+    >Configurare la connessione Contentful tramite la configurazione guidata o le impostazioni manuali.</short_description>
+<short_description xml:lang="ja">ガイド付き設定または手動設定で Contentful 接続を設定します。</short_description>
+<short_description xml:lang="ko">단계별 설정 또는 수동 설정을 통해 Contentful 연결을 구성합니다.</short_description>
+<short_description
+      xml:lang="nl"
+    >Configureer de Contentful-verbinding via Begeleide configuratie of handmatige instellingen.</short_description>
+<short_description
+      xml:lang="pl"
+    >Skonfiguruj połączenie z Contentful przy użyciu konfiguracji z przewodnikiem lub ustawień ręcznych.</short_description>
+<short_description
+      xml:lang="pt"
+    >Configure a ligação ao Contentful através da configuração guiada ou de definições manuais.</short_description>
+<short_description xml:lang="zh-CN">通过引导式设置或手动设置配置 Contentful 连接。</short_description>
+<short_description xml:lang="zh-TW">透過引導式設定或手動設定來設定 Contentful 連線。</short_description>
+    <description
+      xml:lang="x-default"
+    >Configure the Contentful connection through Guided Setup or manual settings.</description>
+<description xml:lang="ar-MA">هيّئ اتصال Contentful باستخدام الإعداد الإرشادي أو الإعدادات اليدوية.</description>
+<description
+      xml:lang="de"
+    >Contentful-Verbindung über die geführte Einrichtung oder manuelle Einstellungen konfigurieren.</description>
+<description
+      xml:lang="es"
+    >Configurar la conexión de Contentful mediante la configuración guiada o la configuración manual.</description>
+<description
+      xml:lang="fr"
+    >Configurer la connexion Contentful à l’aide de la configuration guidée ou des paramètres manuels.</description>
+<description
+      xml:lang="it"
+    >Configurare la connessione Contentful tramite la configurazione guidata o le impostazioni manuali.</description>
+<description xml:lang="ja">ガイド付き設定または手動設定で Contentful 接続を設定します。</description>
+<description xml:lang="ko">단계별 설정 또는 수동 설정을 통해 Contentful 연결을 구성합니다.</description>
+<description
+      xml:lang="nl"
+    >Configureer de Contentful-verbinding via Begeleide configuratie of handmatige instellingen.</description>
+<description
+      xml:lang="pl"
+    >Skonfiguruj połączenie z Contentful przy użyciu konfiguracji z przewodnikiem lub ustawień ręcznych.</description>
+<description
+      xml:lang="pt"
+    >Configure a ligação ao Contentful através da configuração guiada ou de definições manuais.</description>
+<description xml:lang="zh-CN">通过引导式设置或手动设置配置 Contentful 连接。</description>
+<description xml:lang="zh-TW">透過引導式設定或手動設定來設定 Contentful 連線。</description>
+    <extended_description
+      xml:lang="x-default"
+    >Configure the Contentful connection through Guided Setup or manual settings.</extended_description>
+<extended_description
+      xml:lang="ar-MA"
+    >هيّئ اتصال Contentful باستخدام الإعداد الإرشادي أو الإعدادات اليدوية.</extended_description>
+<extended_description
+      xml:lang="de"
+    >Contentful-Verbindung über die geführte Einrichtung oder manuelle Einstellungen konfigurieren.</extended_description>
+<extended_description
+      xml:lang="es"
+    >Configurar la conexión de Contentful mediante la configuración guiada o la configuración manual.</extended_description>
+<extended_description
+      xml:lang="fr"
+    >Configurer la connexion Contentful à l’aide de la configuration guidée ou des paramètres manuels.</extended_description>
+<extended_description
+      xml:lang="it"
+    >Configurare la connessione Contentful tramite la configurazione guidata o le impostazioni manuali.</extended_description>
+<extended_description xml:lang="ja">ガイド付き設定または手動設定で Contentful 接続を設定します。</extended_description>
+<extended_description
+      xml:lang="ko"
+    >단계별 설정 또는 수동 설정을 통해 Contentful 연결을 구성합니다.</extended_description>
+<extended_description
+      xml:lang="nl"
+    >Configureer de Contentful-verbinding via Begeleide configuratie of handmatige instellingen.</extended_description>
+<extended_description
+      xml:lang="pl"
+    >Skonfiguruj połączenie z Contentful przy użyciu konfiguracji z przewodnikiem lub ustawień ręcznych.</extended_description>
+<extended_description
+      xml:lang="pt"
+    >Configure a ligação ao Contentful através da configuração guiada ou de definições manuais.</extended_description>
+<extended_description xml:lang="zh-CN">通过引导式设置或手动设置配置 Contentful 连接。</extended_description>
+<extended_description xml:lang="zh-TW">透過引導式設定或手動設定來設定 Contentful 連線。</extended_description>
+    <exec pipeline="ViewContentfulConfiguration" node="Start" />
+    <sub-pipelines><pipeline name="ViewContentfulConfiguration" /></sub-pipelines>
+    <icon>icons/contentful.png</icon>
+  </menuaction>
+  <!-- Keep the ID stable: the management page and entry/image/video picker endpoints share existing grants. -->
+  <menuaction id="contentful-picker" menupath="contentful-management" site="true" position="400">
+    <name xml:lang="x-default">Content Picker</name>
+<name xml:lang="ar-MA">منتقي المحتوى</name>
+<name xml:lang="de">Inhaltsauswahl</name>
+<name xml:lang="es">Selector de contenido</name>
+<name xml:lang="fr">Sélecteur de contenu</name>
+<name xml:lang="it">Selettore contenuti</name>
+<name xml:lang="ja">コンテンツピッカー</name>
+<name xml:lang="ko">콘텐츠 선택기</name>
+<name xml:lang="nl">Contentkiezer</name>
+<name xml:lang="pl">Selektor treści</name>
+<name xml:lang="pt">Seletor de conteúdo</name>
+<name xml:lang="zh-CN">内容选择器</name>
+<name xml:lang="zh-TW">內容選取器</name>
+    <short_description
+      xml:lang="x-default"
+    >Browse Contentful content types and use the entry, image, and video pickers in Page Designer.</short_description>
+<short_description
+      xml:lang="ar-MA"
+    >استعرض أنواع محتوى Contentful واستخدم منتقيات الإدخالات والصور والفيديو في Page Designer.</short_description>
+<short_description
+      xml:lang="de"
+    >Contentful-Inhaltstypen durchsuchen und die Eintrags-, Bild- und Videoauswahl in Page Designer verwenden.</short_description>
+<short_description
+      xml:lang="es"
+    >Explorar tipos de contenido de Contentful y usar los selectores de entradas, imágenes y vídeos en Page Designer.</short_description>
+<short_description
+      xml:lang="fr"
+    >Parcourir les types de contenu Contentful et utiliser les sélecteurs d’entrées, d’images et de vidéos dans Page Designer.</short_description>
+<short_description
+      xml:lang="it"
+    >Esplorare i tipi di contenuto Contentful e usare i selettori di voci, immagini e video in Page Designer.</short_description>
+<short_description
+      xml:lang="ja"
+    >Contentful コンテンツタイプを参照し、Page Designer のエントリー、画像、動画ピッカーを使用します。</short_description>
+<short_description
+      xml:lang="ko"
+    >Contentful 콘텐츠 유형을 탐색하고 Page Designer에서 항목, 이미지 및 동영상 선택기를 사용합니다.</short_description>
+<short_description
+      xml:lang="nl"
+    >Blader door Contentful-contenttypen en gebruik de item-, afbeeldings- en videokiezers in Page Designer.</short_description>
+<short_description
+      xml:lang="pl"
+    >Przeglądaj typy treści Contentful i używaj selektorów wpisów, obrazów i wideo w Page Designer.</short_description>
+<short_description
+      xml:lang="pt"
+    >Explore os tipos de conteúdo do Contentful e utilize os seletores de entradas, imagens e vídeos no Page Designer.</short_description>
+<short_description
+      xml:lang="zh-CN"
+    >浏览 Contentful 内容类型，并在 Page Designer 中使用条目、图像和视频选择器。</short_description>
+<short_description
+      xml:lang="zh-TW"
+    >瀏覽 Contentful 內容類型，並在 Page Designer 中使用項目、影像與影片選取器。</short_description>
+    <description
+      xml:lang="x-default"
+    >Browse Contentful content types and use the entry, image, and video pickers in Page Designer.</description>
+<description
+      xml:lang="ar-MA"
+    >استعرض أنواع محتوى Contentful واستخدم منتقيات الإدخالات والصور والفيديو في Page Designer.</description>
+<description
+      xml:lang="de"
+    >Contentful-Inhaltstypen durchsuchen und die Eintrags-, Bild- und Videoauswahl in Page Designer verwenden.</description>
+<description
+      xml:lang="es"
+    >Explorar tipos de contenido de Contentful y usar los selectores de entradas, imágenes y vídeos en Page Designer.</description>
+<description
+      xml:lang="fr"
+    >Parcourir les types de contenu Contentful et utiliser les sélecteurs d’entrées, d’images et de vidéos dans Page Designer.</description>
+<description
+      xml:lang="it"
+    >Esplorare i tipi di contenuto Contentful e usare i selettori di voci, immagini e video in Page Designer.</description>
+<description
+      xml:lang="ja"
+    >Contentful コンテンツタイプを参照し、Page Designer のエントリー、画像、動画ピッカーを使用します。</description>
+<description
+      xml:lang="ko"
+    >Contentful 콘텐츠 유형을 탐색하고 Page Designer에서 항목, 이미지 및 동영상 선택기를 사용합니다.</description>
+<description
+      xml:lang="nl"
+    >Blader door Contentful-contenttypen en gebruik de item-, afbeeldings- en videokiezers in Page Designer.</description>
+<description
+      xml:lang="pl"
+    >Przeglądaj typy treści Contentful i używaj selektorów wpisów, obrazów i wideo w Page Designer.</description>
+<description
+      xml:lang="pt"
+    >Explore os tipos de conteúdo do Contentful e utilize os seletores de entradas, imagens e vídeos no Page Designer.</description>
+<description xml:lang="zh-CN">浏览 Contentful 内容类型，并在 Page Designer 中使用条目、图像和视频选择器。</description>
+<description xml:lang="zh-TW">瀏覽 Contentful 內容類型，並在 Page Designer 中使用項目、影像與影片選取器。</description>
+    <extended_description
+      xml:lang="x-default"
+    >Browse Contentful content types and use the entry, image, and video pickers in Page Designer.</extended_description>
+<extended_description
+      xml:lang="ar-MA"
+    >استعرض أنواع محتوى Contentful واستخدم منتقيات الإدخالات والصور والفيديو في Page Designer.</extended_description>
+<extended_description
+      xml:lang="de"
+    >Contentful-Inhaltstypen durchsuchen und die Eintrags-, Bild- und Videoauswahl in Page Designer verwenden.</extended_description>
+<extended_description
+      xml:lang="es"
+    >Explorar tipos de contenido de Contentful y usar los selectores de entradas, imágenes y vídeos en Page Designer.</extended_description>
+<extended_description
+      xml:lang="fr"
+    >Parcourir les types de contenu Contentful et utiliser les sélecteurs d’entrées, d’images et de vidéos dans Page Designer.</extended_description>
+<extended_description
+      xml:lang="it"
+    >Esplorare i tipi di contenuto Contentful e usare i selettori di voci, immagini e video in Page Designer.</extended_description>
+<extended_description
+      xml:lang="ja"
+    >Contentful コンテンツタイプを参照し、Page Designer のエントリー、画像、動画ピッカーを使用します。</extended_description>
+<extended_description
+      xml:lang="ko"
+    >Contentful 콘텐츠 유형을 탐색하고 Page Designer에서 항목, 이미지 및 동영상 선택기를 사용합니다.</extended_description>
+<extended_description
+      xml:lang="nl"
+    >Blader door Contentful-contenttypen en gebruik de item-, afbeeldings- en videokiezers in Page Designer.</extended_description>
+<extended_description
+      xml:lang="pl"
+    >Przeglądaj typy treści Contentful i używaj selektorów wpisów, obrazów i wideo w Page Designer.</extended_description>
+<extended_description
+      xml:lang="pt"
+    >Explore os tipos de conteúdo do Contentful e utilize os seletores de entradas, imagens e vídeos no Page Designer.</extended_description>
+<extended_description
+      xml:lang="zh-CN"
+    >浏览 Contentful 内容类型，并在 Page Designer 中使用条目、图像和视频选择器。</extended_description>
+<extended_description
+      xml:lang="zh-TW"
+    >瀏覽 Contentful 內容類型，並在 Page Designer 中使用項目、影像與影片選取器。</extended_description>
+    <exec pipeline="ContentfulPicker" node="Start" />
+    <sub-pipelines><pipeline name="ContentfulPicker" /></sub-pipelines>
+    <icon>icons/contentful.png</icon>
+  </menuaction>
+</extensions>

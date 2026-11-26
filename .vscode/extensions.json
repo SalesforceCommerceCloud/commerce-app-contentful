@@ -1,0 +1,8 @@
+{
+  "recommendations": [
+    "Salesforce.b2c-vs-extension",
+    "esbenp.prettier-vscode",
+    "redhat.vscode-xml",
+    "dbaeumer.vscode-eslint"
+  ]
+}

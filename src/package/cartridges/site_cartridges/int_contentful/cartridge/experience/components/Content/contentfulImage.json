@@ -1,0 +1,40 @@
+{
+  "name": "Contentful Image",
+  "description": "Display a published image from the connected Contentful space.",
+  "group": "Content",
+  "arch_type": "headless",
+  "region_definitions": [],
+  "attribute_definition_groups": [
+    {
+      "id": "contentfulImage",
+      "name": "Contentful Image",
+      "description": "Display a published image from the connected Contentful space.",
+      "attribute_definitions": [
+        {
+          "id": "contentfulAsset",
+          "name": "Image",
+          "description": "Choose a published image from the connected Contentful space.",
+          "type": "custom",
+          "required": true,
+          "editor_definition": {
+            "type": "contentful.assetPicker"
+          }
+        },
+        {
+          "id": "altText",
+          "name": "Custom ALT Text",
+          "description": "Override the Contentful description. Leave blank to use the image description or title.",
+          "type": "string",
+          "required": false
+        },
+        {
+          "id": "decorative",
+          "name": "Decorative Image",
+          "description": "Use empty alternative text for an image that adds no information.",
+          "type": "boolean",
+          "default_value": false
+        }
+      ]
+    }
+  ]
+}

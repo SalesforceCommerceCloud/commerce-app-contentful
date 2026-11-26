@@ -1,0 +1,4 @@
+interface:
+  display_name: "Generate Contentful Models"
+  short_description: "Design Contentful models from storefront components"
+  default_prompt: "Use $generate-contentful-models to inspect my SFNext components, propose compatible Contentful models, and generate creation artifacts and mapping proposals; apply models only when requested for a specified target."

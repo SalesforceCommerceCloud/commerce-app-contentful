@@ -1,0 +1,13 @@
+{
+  "name": "Contentful video picker",
+  "description": "Select a published Contentful video.",
+  "resources": {
+    "scripts": [
+      "/experience/editors/contentful/localization.js",
+      "/experience/editors/contentful/transport.js",
+      "/experience/editors/contentful/vendor/lit.js",
+      "/experience/editors/contentful/assetPicker.js"
+    ],
+    "styles": ["/experience/editors/contentful/entryPicker.css", "/experience/editors/contentful/assetPicker.css"]
+  }
+}

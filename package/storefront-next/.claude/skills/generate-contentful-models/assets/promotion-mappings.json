@@ -1,0 +1,15 @@
+{
+  "promotion": {
+    "renderer": "Content.contentCard",
+    "fields": {
+      "title": "title",
+      "description": "body",
+      "imageUrl": "image.fields.file.url",
+      "imageAlt": "image.fields.description"
+    },
+    "defaults": {
+      "showBackground": false,
+      "showBorder": false
+    }
+  }
+}

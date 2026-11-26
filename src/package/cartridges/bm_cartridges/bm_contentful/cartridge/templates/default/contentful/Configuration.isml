@@ -1,0 +1,7 @@
+<isdecorate template="application/MenuFrame">
+    <iscontent type="text/html" charset="UTF-8"/>
+    <link rel="stylesheet" href="${URLUtils.staticURL('/contentful/management.css')}"/>
+    <contentful-configuration data-initial-model="<isprint value="${JSON.stringify(pdict.ContentfulManagement)}" encoding="htmldoublequote"/>" data-endpoint="${URLUtils.https('ViewContentfulConfiguration-GuidedSetup')}" data-configuration-url="${URLUtils.https('ViewContentfulConfiguration-Data')}" data-save-url="${URLUtils.https('ViewContentfulConfiguration-Save')}" data-icons="${URLUtils.webRoot() + '/slds/icons/utility-sprite/svg/symbols.svg'}"></contentful-configuration>
+    <script src="${URLUtils.staticURL('/experience/editors/contentful/vendor/lit.js')}" defer="defer"></script>
+    <script src="${URLUtils.staticURL('/contentful/configuration.js')}" defer="defer"></script>
+</isdecorate>

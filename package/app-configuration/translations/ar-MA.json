@@ -1,0 +1,20 @@
+{
+  "tasks": {
+    "connect_contentful": {
+      "name": "الاتصال بـ Contentful",
+      "description": "اربط هذا الموقع ببيئة Contentful باتّباع عملية الإعداد الإرشادي وتعليماته."
+    },
+    "update_storefront": {
+      "name": "دمج Contentful في واجهة المتجر",
+      "description": "ثبّت كود واجهة متجر Storefront Next، وسجّل المكوّن الإضافي للبناء والموفّرين المطلوبين، وهيّئ تعيينات النماذج، ثم انشر واجهة المتجر."
+    },
+    "configure_live_preview": {
+      "name": "تهيئة Contentful Live Preview (اختياري)",
+      "description": "اتّبع دليل Live Preview لتهيئة Contentful لاستخدام مسار المعاينة المُضاف حديثًا."
+    },
+    "verify_page_designer": {
+      "name": "التحقّق من Contentful في Page Designer (اختياري)",
+      "description": "اختبر تكامل Contentful بإضافة صورة Contentful إلى صفحة في Page Designer باستخدام مكوّن 'صورة Contentful' الجديد."
+    }
+  }
+}

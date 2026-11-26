@@ -1,0 +1,20 @@
+{
+  "tasks": {
+    "connect_contentful": {
+      "name": "連線至 Contentful",
+      "description": "依照引導式設定流程與說明，將此網站連線至 Contentful 環境。"
+    },
+    "update_storefront": {
+      "name": "將 Contentful 整合至店面",
+      "description": "安裝 Storefront Next 店面程式碼、註冊必要的建置外掛程式與提供者、設定模型對應，然後發佈店面。"
+    },
+    "configure_live_preview": {
+      "name": "設定 Contentful Live Preview（選用）",
+      "description": "依照 Live Preview 指南設定 Contentful，以使用新加入的預覽路由。"
+    },
+    "verify_page_designer": {
+      "name": "在 Page Designer 中驗證 Contentful（選用）",
+      "description": "使用新的「Contentful 影像」元件將 Contentful 影像加入 Page Designer 頁面，以測試 Contentful 整合。"
+    }
+  }
+}

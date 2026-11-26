@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?demandware-pipeline version="2.0"?>
+<pipeline group="Application" type="view">
+  <branch basename="Start"><segment>
+    <node><start-node name="Start" secure="true" /><node-display x="1" y="1" /></node>
+    <simple-transition />
+    <node><pipelet-node pipelet-name="Script" pipelet-set-identifier="bc_api">
+      <config-property key="Transactional" value="false" />
+      <config-property key="ScriptFile" value="contentful/ConfigurationStart.js" />
+      <key-binding alias="ContentfulManagement" key="ContentfulManagement" />
+    </pipelet-node><node-display x="1" y="2" /></node>
+    <simple-transition />
+    <node><interaction-node transaction-required="false"><template
+            buffered="true"
+            dynamic="false"
+            name="contentful/Configuration"
+          /></interaction-node><node-display x="1" y="3" /></node>
+  </segment></branch>
+  <branch basename="Data"><segment>
+    <node><start-node name="Data" secure="true" /><node-display x="1" y="1" /></node>
+    <simple-transition />
+    <node><pipelet-node pipelet-name="Script" pipelet-set-identifier="bc_api">
+      <config-property key="Transactional" value="false" />
+      <config-property key="ScriptFile" value="contentful/ConfigurationData.js" />
+      <key-binding alias="ContentfulManagement" key="ContentfulManagement" />
+    </pipelet-node><node-display x="1" y="2" /></node>
+    <simple-transition />
+    <node><stop-node /><node-display x="1" y="3" /></node>
+  </segment></branch>
+  <branch basename="Save"><segment>
+    <node><start-node name="Save" secure="true" /><node-display x="1" y="1" /></node>
+    <simple-transition />
+    <node><pipelet-node pipelet-name="Script" pipelet-set-identifier="bc_api">
+      <config-property key="Transactional" value="false" />
+      <config-property key="ScriptFile" value="contentful/ConfigurationSave.js" />
+      <key-binding alias="ContentfulManagement" key="ContentfulManagement" />
+    </pipelet-node><node-display x="1" y="2" /></node>
+    <simple-transition />
+    <node><stop-node /><node-display x="1" y="3" /></node>
+  </segment></branch>
+  <branch basename="GuidedSetup"><segment>
+    <node><start-node name="GuidedSetup" secure="true" /><node-display x="1" y="1" /></node>
+    <simple-transition />
+    <node><pipelet-node pipelet-name="Script" pipelet-set-identifier="bc_api">
+      <config-property key="Transactional" value="false" />
+      <config-property key="ScriptFile" value="contentful/GuidedSetupStart.js" />
+    </pipelet-node><node-display x="1" y="2" /></node>
+    <simple-transition />
+    <node><stop-node /><node-display x="1" y="3" /></node>
+  </segment></branch>
+
+</pipeline>
