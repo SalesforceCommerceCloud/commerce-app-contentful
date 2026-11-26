@@ -35,7 +35,7 @@ Guided Setup is the recommended path to configure a connection to a Contentful e
 
 Use **Connected Environment** to adjust the connection settings and follow its
 service credential links to set API keys. **Content Retrieval** contains reference
-depth, retries and timeout. **Live Preview** contains inspector and editor-origin
+depth, retries, and timeout. **Live Preview** contains inspector and editor-origin
 options covered in the [Live Preview guide](live-preview.md#business-manager-settings).
 
 ## User Permissions

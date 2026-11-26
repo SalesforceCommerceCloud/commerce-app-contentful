@@ -9,7 +9,7 @@ The Contentful Commerce App provides a streamlined integration and adoption path
 
 ## Requirements
 
-- A B2C Commerce instance/site, configured B2C CLI and an existing SFNext storefront (release 2026.7.0 or later).
+- A B2C Commerce instance/site, configured B2C CLI, and an existing SFNext storefront (release 2026.7.0 or later).
   - ECOM compatibility mode **22.7 or later**, selected for the active code version
     under **Administration → Site Development → Code Deployment**.
 - A Contentful space and associated API key.
@@ -39,8 +39,8 @@ The Contentful Commerce App provides a streamlined integration and adoption path
 
 These more detailed docs provide guidance and examples illustrating how to incorporate Contentful content into a storefront and customize the display of that content:
 
-- [Embed entries, images and videos directly in route markup](docs/storefront-components.md)
-  with the `loadContentfulEntry`, `loadContentfulImage` and `loadContentfulVideo`
+- [Embed entries, images, and videos directly in route markup](docs/storefront-components.md)
+  with the `loadContentfulEntry`, `loadContentfulImage`, and `loadContentfulVideo`
   server helpers and their matching React components.
 - [Render Contentful-driven pages](docs/examples/contentful-pages.md) or use the
   [Page Designer pickers](docs/commerce-app.md).
