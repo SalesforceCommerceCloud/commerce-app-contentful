@@ -1,77 +1,37 @@
 # Contentful Commerce App
 
-Render Contentful entries, images and videos in a Salesforce SFNext storefront,
-either directly in routes or through Page Designer. **Contentful Content** maps
-entries to registered React components; **Contentful Image** and **Contentful Video**
-use published assets without wrapper entries or model mappings. Business Manager
-provides site-specific configuration, pickers and connection status. Credentials
-stay on the server.
+The Contentful Commerce App provides a streamlined integration and adoption path for Salesforce Commerce customers to leverage [Contentful](https://www.contentful.com/) content in their [Storefront Next](https://github.com/SalesforceCommerceCloud/storefront-next-template) storefronts. The Contentful integration is comprised of 4 parts, all contained in this repository:
+
+- **The Contentful Commerce App**: Installable via the [App Catalog](https://github.com/SalesforceCommerceCloud/commerce-apps) in Business Manager, this provides a structured configuratioon surface to connect a Contentful environment with a site, as well as custom property editors that support the use of Contentful in Page Designer.
+- **Storefront Next Overlay**: Components, routes, middleware, and build plugins that enable Contentful content to be mapped to React components and rendered on the storefront. This includes support for [Live Preview](https://www.contentful.com/developers/docs/tutorials/preview/live-preview/) in Contentful.
+- **Demo Pages & Components**: Scripts to create a Contentful model and content entries that render the standard Storefront Next Home and About Us pages using the provided components.
+- **Model Mapping Tools & AI Skills**: Scripts and AI skills that allow coding assistants to easily manage [the maping between storefront React components and Contentful models](docs/model-mappings.md).
 
 ## Requirements
 
-- A B2C Commerce instance/site, configured B2C CLI and an existing SFNext storefront.
-  The declared minimum is SFNext 2026.7.0 with
-  `@salesforce/storefront-next-runtime` 1.1.0 or later. Media setup also requires
-  the [CSP contributor API](docs/configuration.md#allow-contentful-images).
-- ECOM compatibility mode **22.7 or later**, selected for the active code version
-  under **Administration → Site Development → Code Deployment**.
-- A Contentful space and Delivery API key; a Contentful personal access token (PAT)
-  for Guided Setup. Page Designer pickers require a modern browser.
+- A B2C Commerce instance/site, configured B2C CLI and an existing SFNext storefront (release 2026.7.0 or later).
+  - ECOM compatibility mode **22.7 or later**, selected for the active code version
+    under **Administration → Site Development → Code Deployment**.
+- A Contentful space and assocaited API key.
 
-## Install
+## Quick Start
 
-From this checkout:
-
-```sh
-npm ci
-npm run build
-npm exec -- b2c cap install ./dist/package --site-id YOUR_SITE_ID
-npm run install:storefront -- /path/to/sfnext-repository
-```
-
-Install the assembled `dist/package/`, never the repository root or incomplete
-`package/` input tree. For a distributable ZIP, run `npm run package`; output is in
-`dist/`. See [development](docs/development.md) for build and validation commands.
-
-The overlay overwrites matching storefront files, including
-`src/extensions/contentful/config/model-mappings.json`. Restore custom mappings
-from version control before rebuilding and review the destination diff. It also
-copies the portable [mapping](docs/ai-model-mappings.md) and
-[model-generation](docs/ai-content-models.md) skills; commit both with the storefront.
-
-In the SFNext repository:
-
-1. Run `pnpm add @contentful/live-preview@^4.10.26`, required by the supplied route.
-2. [Register mapping validation](docs/configuration.md#register-mapping-validation)
+1. Install the **Contentful Integration** from the App Catalog in Business Manager for your site.
+   i. Complete the Guided Setup under the new **Contentful → Configuration** page in Business Manager.
+2. Install the Storefront Next overlay in one of these ways:
+   i. If your site has a connected GitHub repository, installing the **Contentful Integration** will automatically open a PR against your repository that includes the overlay files.
+   ii. Clone this repository and copy the overlay to a local copy of your storefront by running: `npm run install:storefront -- /path/to/sfnext-repository`.
+3. Configure your storefront to utilize the Contentful middleware and build tooling
+   i. Run `pnpm add @contentful/live-preview@^4.10.26` to enable Live Preview support using the Contentful integration library.
+   ii. [Register mapping validation](docs/configuration.md#register-mapping-validation)
    and [the media CSP contributor](docs/configuration.md#allow-contentful-images).
-3. Configure [model mappings](docs/model-mappings.md) for entry rendering.
-4. Regenerate the component registry and cartridge metadata through the storefront's
-   build / `cartridge:generate` workflow, then build and deploy. See
-   [registration details](docs/configuration.md#storefront-build-and-registration).
+   iv. Build and deploy the updated storefront.
+4. (Optional) Configure [Live Preview](https://www.contentful.com/developers/docs/tutorials/preview/live-preview/#setup) in Contentful, pointing to your newly-deployed storefront.
+5. (Optional) [Set up the About Us and Homepage demonstrations](docs/contentful-demos.md).
 
-## Configure and verify
+## Next Steps
 
-1. Select the site in Business Manager and open **Merchant Tools → Contentful →
-   Configuration → Guided Setup**. [Connect with a PAT and select a space, key and
-   environment](docs/configuration.md#guided-setup), then save.
-2. Copy the discovered keys into the native service credential **Password** fields
-   using the provided links. Apply the displayed MRT environment-variable snippet
-   to the deployed storefront environment. BM saves and local `.env` files do not
-   configure deployed MRT secrets. `CONTENTFUL_CDA_TOKEN` is required; non-secret
-   preferences synchronize from BM within five minutes.
-3. Open **Contentful → Status** to check the BM connection. It does not validate
-   storefront mappings or MRT credentials.
-4. For a simple end-to-end check, publish an image asset, add **Contentful Image**
-   to a Page Designer region rendered by your storefront, select the image, save
-   and publish the page, then verify it on the deployed storefront. Authors need
-   the site's [Content Picker permission](docs/business-manager.md#grant-the-content-picker-permission)
-   as well as Page Designer access.
-
-[Configuration](docs/configuration.md) covers manual setup, settings and separate
-ECOM/MRT credentials. [Live Preview](docs/live-preview.md) adds draft access,
-save-based refresh and optional field inspection.
-
-## Use the integration
+These more detailed docs provide guidance and examples illustrating how to incorporate Contentful content into a storefront and customize the display of that content:
 
 - [Embed entries, images and videos directly in route markup](docs/storefront-components.md)
   with the `loadContentfulEntry`, `loadContentfulImage` and `loadContentfulVideo`
@@ -80,16 +40,8 @@ save-based refresh and optional field inspection.
   [Page Designer pickers](docs/business-manager.md#page-designer-content-picker).
 - [Configure mappings and author renderers](docs/model-mappings.md), or use the
   [AI mapping skill](docs/ai-model-mappings.md).
-- [Set up the About Us and homepage demonstrations](docs/contentful-demos.md).
-  They add `/contentful-about-us` and `/contentful-home` without replacing ordinary
-  routes. Check the demo's component requirements before building the full overlay.
+- [Author new components that render Contentful content](docs/model-mappings.md#component-authoring)
 - [Troubleshoot connections and rendering](docs/debugging.md).
-
-## Component Authoring
-
-See [renderer authoring and mappings](docs/model-mappings.md#component-authoring)
-for a complete component example and [Live Preview](docs/live-preview.md) for
-optional editing support.
 
 ## Contributing
 
