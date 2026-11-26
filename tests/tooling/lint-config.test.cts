@@ -39,7 +39,7 @@ for (const [name, filePath] of [
     });
 }
 
-test("ECOM lint permits supported 22.7 features and CommonJS", async () => {
+test("B2C Commerce lint permits supported 22.7 features and CommonJS", async () => {
     const code =
         'const settings = { name: "entry" }; module.exports = () => Object.entries(settings).map(([key, value]) => `${key}:${value}`).includes("name:entry");';
     assert.deepEqual(await lint(code, server), []);
@@ -76,7 +76,7 @@ for (const file of adapters) {
     });
 }
 
-test("ECOM lint catches Rhino loop const while modern browser bindings remain valid", async () => {
+test("B2C Commerce lint catches Rhino loop const while modern browser bindings remain valid", async () => {
     const messages = await lint(
         "module.exports = () => { for (let i = 0; i < 2; i++) { const value = i; dw.system.Logger.info(value); } };",
         server,

@@ -47,7 +47,7 @@
                 <display-name xml:lang="x-default">Contentful Delivery API host</display-name>
                 <description
           xml:lang="x-default"
-        >Delivery API host shared by ECOM and MRT. Common hosts: cdn.contentful.com (US/default) and cdn.eu.contentful.com (EU). Defaults to cdn.contentful.com; custom endpoints are supported.</description>
+        >Delivery API host shared by B2C Commerce and MRT. Common hosts: cdn.contentful.com (US/default) and cdn.eu.contentful.com (EU). Defaults to cdn.contentful.com; custom endpoints are supported.</description>
                 <type>string</type>
                 <mandatory-flag>false</mandatory-flag>
                 <externally-managed-flag>false</externally-managed-flag>

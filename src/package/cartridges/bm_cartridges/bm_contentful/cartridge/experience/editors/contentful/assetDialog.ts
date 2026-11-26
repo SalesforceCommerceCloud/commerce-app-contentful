@@ -25,7 +25,7 @@ import diagnostics = require("int_contentful/cartridge/scripts/diagnostics");
  * Pass only same-origin BM routing and the CSRF parameter name to the iframe.
  * Do not generate a CSRF token during initialization. The iframe obtains a fresh
  * browser-request token through the app's authenticated Session endpoint.
- * Contentful credentials stay on ECOM. Published images are searched on demand.
+ * Contentful credentials stay on B2C Commerce. Published images are searched on demand.
  * Page Designer persists the custom attribute as { assetId }, never a string.
  * @param {dw.experience.CustomEditor} editor Page Designer editor configuration
  */

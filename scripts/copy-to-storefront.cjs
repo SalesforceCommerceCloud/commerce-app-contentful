@@ -24,7 +24,7 @@ async function main() {
     console.log(`contentful.install.overlay_copied ${source} -> ${destination} (matching files overwritten).`);
     console.log("Mapping and model-generation skills installed in .claude/skills/.");
     console.log(
-        "Register createContentfulCspContributor in src/middlewares/security-headers.server.ts (see docs/configuration.md).",
+        "Register createContentfulCspContributor in src/middlewares/security-headers.server.ts (see docs/storefront-next.md).",
     );
     console.log(
         "Preview route copied: src/extensions/contentful/routes/_empty.contentful-preview.tsx (customize if needed; discovered on rebuild).",
@@ -36,7 +36,7 @@ async function main() {
         "Mapping JSON is overwritten by this overlay. Restore custom src/extensions/contentful/config/model-mappings.json from version control after copying.",
     );
     console.log(
-        "In vite.config.ts, import { contentfulMappings } from './vite-plugins/contentful-mappings' and add contentfulMappings() to existing plugins (see docs/configuration.md#register-mapping-validation). Fresh development startups/builds validate mapping structure and renderer registration; restart development after edits.",
+        "In vite.config.ts, import { contentfulMappings } from './vite-plugins/contentful-mappings' and add contentfulMappings() to existing plugins (see docs/storefront-next.md#register-mapping-validation). Fresh development startups/builds validate mapping structure and renderer registration; restart development after edits.",
     );
     console.log(
         "Demo routes copied: /contentful-about-us and /contentful-home (provision content separately; see docs/contentful-demos.md).",

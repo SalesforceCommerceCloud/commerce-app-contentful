@@ -6,7 +6,7 @@
     },
     "update_storefront": {
       "name": "Integra Contentful nella vetrina del negozio",
-      "description": "Installa il livello di integrazione fornito per la vetrina SFNext, registra il plugin di build e i provider richiesti, configura le mappature dei modelli e pubblica la vetrina."
+      "description": "Installa il codice della vetrina Storefront Next, registra il plugin di build e i provider richiesti, configura le mappature dei modelli e pubblica la vetrina."
     },
     "configure_live_preview": {
       "name": "Configura Contentful Live Preview (facoltativo)",

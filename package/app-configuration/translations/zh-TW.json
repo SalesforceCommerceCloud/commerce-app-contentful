@@ -6,7 +6,7 @@
     },
     "update_storefront": {
       "name": "將 Contentful 整合至店面",
-      "description": "安裝 SFNext 店面整合原始碼層，註冊必要的建置外掛程式與 Provider，設定模型對應，然後發佈店面。"
+      "description": "安裝 Storefront Next 店面程式碼，註冊必要的建置外掛程式與 Provider，設定模型對應，然後發佈店面。"
     },
     "configure_live_preview": {
       "name": "設定 Contentful Live Preview（選用）",

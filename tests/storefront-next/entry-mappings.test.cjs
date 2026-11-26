@@ -15,10 +15,7 @@
  */
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const fs = require("node:fs");
-const path = require("node:path");
 const {
-    repositoryRoot,
     ext,
     load,
     json,
@@ -232,13 +229,9 @@ for (const [caseName, value] of [
     });
 }
 
-test("documented default mapping JSON matches the storefront defaults", () => {
-    const readme = fs.readFileSync(path.join(repositoryRoot, "docs/included-content-models.md"), "utf8");
-    const section = readme.slice(readme.indexOf("## Starter mappings"));
-    const example = JSON.parse(section.match(/```json\n([\s\S]*?)\n```/)[1]);
-    assert.deepEqual(json(mappings.parseMappings(example)), json(mappings.parseMappings(shippedMappings)));
+test("shipped mappings include the demonstration renderers", () => {
     assert.deepEqual(
-        Object.values(example).map((value) => value.renderer),
+        Object.values(shippedMappings).map((value) => value.renderer),
         [
             "Contentful.aboutUsPage",
             "Contentful.aboutUsCard",

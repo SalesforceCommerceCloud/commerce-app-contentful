@@ -11,13 +11,13 @@ const { valid, invalid } = fixtureRequire("./helpers/preview-settings-cases.cjs"
     invalid: { name: string; origin: string }[];
 };
 for (const { name, preferences, expected } of valid) {
-    test(`ECOM preview settings resolve ${name}`, () => {
+    test(`B2C Commerce preview settings resolve ${name}`, () => {
         const api = loadModule("cartridges/site_cartridges/int_contentful/cartridge/scripts/previewSettings.js");
         assert.deepEqual(JSON.parse(JSON.stringify(api.resolve({ ...preferences }))), expected);
     });
 }
 for (const { name, origin } of invalid) {
-    test(`ECOM preview settings reject ${name}`, () => {
+    test(`B2C Commerce preview settings reject ${name}`, () => {
         const api = loadModule("cartridges/site_cartridges/int_contentful/cartridge/scripts/previewSettings.js");
         assert.throws(() => api.resolve({ contentfulPreviewEditorOrigin: origin }), /Invalid Contentful editor origin/);
     });

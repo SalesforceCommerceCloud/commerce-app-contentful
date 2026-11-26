@@ -6,7 +6,7 @@
     },
     "update_storefront": {
       "name": "Integre o Contentful à vitrine da loja",
-      "description": "Instale a camada de integração fornecida para a vitrine SFNext, registre o plugin de compilação e os provedores de software necessários, configure os mapeamentos de modelos e publique a vitrine."
+      "description": "Instale o código da vitrine Storefront Next, registre o plugin de compilação e os provedores de software necessários, configure os mapeamentos de modelos e publique a vitrine."
     },
     "configure_live_preview": {
       "name": "Configure o Contentful Live Preview (opcional)",

@@ -386,13 +386,13 @@ test("a pending automatic check shows Checking in its credential row", async (t)
     await tick();
     assert.equal(h.document.querySelector('[data-credential="delivery"] .cf-status span')!.textContent, "Checking…");
 });
-test("a failed automatic request replaces a previous Configured indicator with Credential error", async (t) => {
+test("a failed automatic request replaces a previous Configured indicator with Credential Error", async (t) => {
     const h = await saved(t, { failure: { action: "checkCredential", status: 503 } }, { isSet: true });
     h.validateOnClose();
     await tick();
     assert.equal(
         h.document.querySelector('[data-credential="delivery"] .cf-status--error span')!.textContent,
-        "Credential error",
+        "Credential Error",
     );
 });
 test("automatic check transport failures direct the user to Contentful Status", async (t) => {

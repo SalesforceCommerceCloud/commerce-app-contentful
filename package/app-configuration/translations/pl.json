@@ -6,7 +6,7 @@
     },
     "update_storefront": {
       "name": "Zintegruj Contentful z witryną sklepową",
-      "description": "Zainstaluj dostarczoną warstwę integracyjną witryny sklepowej SFNext, zarejestruj wymaganą wtyczkę procesu budowania i wymagane moduły typu provider, skonfiguruj mapowania modeli i opublikuj witrynę sklepową."
+      "description": "Zainstaluj kod witryny sklepowej Storefront Next, zarejestruj wymaganą wtyczkę procesu budowania i wymagane moduły typu provider, skonfiguruj mapowania modeli i opublikuj witrynę sklepową."
     },
     "configure_live_preview": {
       "name": "Skonfiguruj Contentful Live Preview (opcjonalnie)",

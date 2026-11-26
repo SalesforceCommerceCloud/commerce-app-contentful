@@ -210,18 +210,18 @@ tasks:
       - b2c code watch dist/package/cartridges --cartridge bm_contentful --cartridge int_contentful {{.ARGS}}
 
   debug:cartridges:
-    desc: Build and connect the remote Commerce debugger
+    desc: Build and connect the remote B2C Commerce debugger
     deps: [build]
     cmds:
       - b2c debug cli --cartridge-path dist/package/cartridges {{.ARGS}}
 
-  logs:ecom:
-    desc: Read Commerce Contentful logs
+  logs:b2c:
+    desc: Read B2C Commerce Contentful logs
     cmds:
       - b2c logs get --filter custom-contentful --search contentful. --cartridge-path dist/package/cartridges {{.ARGS}}
 
-  logs:ecom:tail:
-    desc: Follow Commerce Contentful logs
+  logs:b2c:tail:
+    desc: Follow B2C Commerce Contentful logs
     cmds:
       - b2c logs tail --filter custom-contentful --search contentful. --cartridge-path dist/package/cartridges {{.ARGS}}
 
