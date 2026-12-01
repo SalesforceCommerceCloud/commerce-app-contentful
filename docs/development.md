@@ -36,13 +36,26 @@ Run these at the repository root:
 For a complete local release check, share one build across tests and packaging:
 
 ```sh
-npm exec -- task test:coverage test:coverage:management package
+npm exec -- task test:coverage package
 ```
 
 Use `npm exec -- task --list` to discover other checks. Run the build before using
 standalone artifact validators such as `npm exec -- task validate:xml`, which
 inspect existing output. Do not run separate build/test processes concurrently in
 one checkout; they share output directories.
+
+## Pull Request Validation
+
+All PRs run a full suite of build and validation checks, enforcing 100% test coverage
+for non-storefront code. Manual verification of the behavior of the compiled app is
+currently required.
+
+## Release Publishing
+
+Releases are automatically published after validation succeeds on a push to `release`
+with an unreleased version in `package/commerce-app.json`. The ZIP file may then be
+submitted to the [Commerce Apps](https://github.com/SalesforceCommerceCloud/commerce-apps)
+repository as a new version.
 
 ## Storefront Next Compatibility
 

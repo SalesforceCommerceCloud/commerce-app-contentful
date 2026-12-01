@@ -17,13 +17,12 @@ tasks:
         vars: { ARGS: "" }
     cmds:
       - rimraf dist/package
-      - task: sync:types
-        vars: { ARGS: "" }
       - task: assemble
       - task: validate:artifacts
 
   sync:types:
     desc: Refresh public Script API and project types
+    run: once
     cmds:
       - sfcc-ts-sync-types {{.ARGS}}
 
@@ -121,11 +120,17 @@ tasks:
 
   lint:eslint:check:
     internal: true
+    deps:
+      - task: sync:types
+        vars: { ARGS: "" }
     cmds:
       - eslint . --max-warnings 0 {{.ARGS}}
 
   lint:fix:
     desc: Apply ESLint fixes only
+    deps:
+      - task: sync:types
+        vars: { ARGS: "" }
     cmds:
       - eslint . --fix --max-warnings 0 {{.ARGS}}
 
@@ -194,12 +199,6 @@ tasks:
     cmds:
       # Native V8 also counts anonymous callbacks omitted from Istanbul's function metric.
       - c8 --config tools/coverage.config.json node --require ./tests/helpers/cartridge-coverage.cjs --experimental-test-coverage --test-coverage-include='dist/package/cartridges/**' --test-coverage-exclude='**/experience/editors/contentful/vendor/**' --test-coverage-include='scripts/**' --test-coverage-include='tools/**' --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 --test-reporter=spec --test {{.ARGS}} 'tests/**/*.test.cjs' 'dist/tests/**/*.test.cjs'
-
-  test:coverage:management:
-    desc: Build and enforce the management coverage gate
-    deps: [test:prepare]
-    cmds:
-      - node --require ./tests/helpers/cartridge-coverage.cjs --experimental-test-coverage --test-coverage-include='dist/package/cartridges/**/scripts/{configuration,preferences,site,status}.js' --test-coverage-include='dist/package/cartridges/**/scripts/contentful/{Configuration*,StatusStart,PickerStart}.js' --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 --test-reporter=spec --test {{.ARGS}} 'dist/tests/cartridges/bm_contentful/bm-*.test.cjs'
 
   # Sandbox development and logs
 

@@ -116,7 +116,7 @@ an explicitly requested remote target and management access.
 
 ```sh
 npm ci
-npm exec -- task test test:coverage:management package
+npm exec -- task test:coverage package
 ```
 
 `Taskfile.yml` owns commands/dependencies; npm scripts expose common operations.
