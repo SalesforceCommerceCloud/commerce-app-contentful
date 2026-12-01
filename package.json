@@ -18,7 +18,7 @@
     "test:coverage": "task test:coverage --"
   },
   "devDependencies": {
-    "@commerce-klaus/eslint-config-sfcc": "1.14.0",
+    "@commerce-klaus/eslint-config-sfcc": "2.1.0",
     "@commerce-klaus/sfcc-module-resolver": "2.0.0",
     "@commerce-klaus/typescript-sfcc": "1.7.5",
     "@contentful/live-preview": "4.10.26",
