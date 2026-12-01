@@ -63,7 +63,10 @@ native Business Manager verification remain separate checks.
 [Release](../.github/workflows/release.yml) runs on pushes to `release`. It reuses
 PR validation, including both existing 100% coverage gates, then publishes a GitHub
 release tagged `v<version>` using `package/commerce-app.json`. Bump that version
-before each release; existing releases are not overwritten.
+before each new release. If that version already has a GitHub release, publication
+is skipped successfully and existing assets remain unchanged. Validation still runs
+on every push, so documentation and tooling changes do not require a version bump.
+Release lookup errors fail the workflow rather than being treated as a new version.
 
 Release assets include the installable CAP ZIP and `contentful-build.tar.gz`, which
 contains the complete assembled `package/` tree. Publishing uses the exact validated
