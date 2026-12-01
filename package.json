@@ -35,7 +35,7 @@
     "eslint": "10.12.0",
     "eslint-plugin-n": "18.4.1",
     "eslint-plugin-react-hooks": "7.1.1",
-    "eslint-plugin-unicorn": "77.0.0",
+    "eslint-plugin-unicorn": "80.0.0",
     "fast-xml-parser": "5.11.2",
     "globals": "17.13.0",
     "isml-linter": "5.43.14",
