@@ -44,6 +44,32 @@ standalone artifact validators such as `npm exec -- task validate:xml`, which
 inspect existing output. Do not run separate build/test processes concurrently in
 one checkout; they share output directories.
 
+## Pull Request Validation
+
+[PR validation](../.github/workflows/pr-validation.yml) runs on every pull request
+and manual dispatch, and is reused by release publishing. The `Validate CAP` job checks dependency
+download origins before `npm ci`, then runs the complete local release check above.
+The Taskfile owns the build, tests, coverage gates, and packaging; CI preserves the
+existing 100% non-storefront coverage requirements and third-party Lit exclusion.
+No sandbox or Contentful credentials are required.
+
+Download coverage reports, the assembled build, and the validated CAP ZIP from the workflow's Actions
+artifacts. Coverage reports are uploaded after failed validation when available;
+the CAP is uploaded only after the checks succeed. Consumer storefront builds and
+native Business Manager verification remain separate checks.
+
+## Release Publishing
+
+[Release](../.github/workflows/release.yml) runs on pushes to `release`. It reuses
+PR validation, including both existing 100% coverage gates, then publishes a GitHub
+release tagged `v<version>` using `package/commerce-app.json`. Bump that version
+before each release; existing releases are not overwritten.
+
+Release assets include the installable CAP ZIP and `contentful-build.tar.gz`, which
+contains the complete assembled `package/` tree. Publishing uses the exact validated
+artifacts and commit, without rebuilding. Only the publishing job receives repository
+write permission; no additional credentials are required.
+
 ## Storefront Next Compatibility
 
 See the [README requirements](../README.md#requirements) for the Storefront Next template
