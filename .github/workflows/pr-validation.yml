@@ -17,6 +17,42 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  workflows:
+    name: Lint workflows
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Validate workflows and shell scripts
+        uses: raven-actions/actionlint@3d39aea434753780c3b3d4a1a31c854b4dbf49d7 # v2.2.0
+        with:
+          version: "1.7.12"
+          shellcheck: true
+          pyflakes: false
+
+  dependencies:
+    name: Review dependencies
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check new dependencies for vulnerabilities
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: high
+          fail-on-scopes: runtime, development, unknown
+          license-check: false
+          comment-summary-in-pr: never
+
   validate:
     name: Validate Commerce App
     runs-on: ubuntu-latest
@@ -45,6 +81,28 @@ jobs:
       - name: Build, validate, test with coverage and package
         id: validate
         run: npm exec -- task test:coverage package
+
+      - name: Summarize coverage
+        if: ${{ !cancelled() && hashFiles('coverage/coverage-summary.json') != '' }}
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const {total} = require('./coverage/coverage-summary.json');
+            const metrics = ['lines', 'branches', 'functions', 'statements'];
+            await core.summary
+              .addHeading('Non-storefront coverage', 2)
+              .addTable([
+                [{data: 'Metric', header: true}, {data: 'Coverage', header: true}, {data: 'Covered / total', header: true}],
+                ...metrics.map(metric => [metric, `${total[metric].pct}%`, `${total[metric].covered} / ${total[metric].total}`])
+              ])
+              .addRaw('Required: 100% per file. Both c8 and native V8 checks remain mandatory. Totals above are from c8; bundled third-party Lit is excluded.')
+              .addBreak()
+              .addRaw('Download the coverage artifact for the browsable HTML report and JUnit test results.')
+              .write();
+
+      - name: Report unavailable test results
+        if: ${{ !cancelled() && steps.validate.outcome != 'skipped' && hashFiles('coverage/tests.xml') == '' }}
+        run: echo "Test results are unavailable; see the build and validation logs for the failure." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload coverage reports
         if: ${{ !cancelled() && steps.validate.outcome != 'skipped' }}

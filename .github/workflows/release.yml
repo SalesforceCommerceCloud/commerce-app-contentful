@@ -30,6 +30,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           CAP_VERSION: ${{ needs.validate.outputs.version }}
         run: |
+          # GraphQL variables must reach the API without shell expansion.
+          # shellcheck disable=SC2016
           exists=$(gh api graphql \
             -f query='query($owner: String!, $name: String!, $tag: String!) { repository(owner: $owner, name: $name) { release(tagName: $tag) { id } } }' \
             -f owner="$GITHUB_REPOSITORY_OWNER" \

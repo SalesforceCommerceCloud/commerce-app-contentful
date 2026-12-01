@@ -25,6 +25,7 @@
     "@eslint/js": "10.0.1",
     "@go-task/cli": "3.54.0",
     "@prettier/plugin-xml": "3.4.2",
+    "@reporters/github": "2.1.4",
     "@salesforce/b2c-cli": "2.10.1",
     "@salesforce/b2c-tooling-sdk": "2.10.1",
     "@types/jsdom": "21.1.7",
