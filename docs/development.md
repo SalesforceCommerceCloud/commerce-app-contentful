@@ -50,6 +50,13 @@ All PRs run a full suite of build and validation checks, enforcing 100% test cov
 for non-storefront code. Manual verification of the behavior of the compiled app is
 currently required.
 
+Open a PR's **Checks** tab for validation results and failure annotations. Open the
+linked Actions run for test and coverage summaries; download its `coverage` artifact
+for the browsable HTML coverage report and JUnit results.
+
+CodeQL findings appear under **Security → Code scanning** and in the associated
+PR checks.
+
 ## Release Publishing
 
 Releases are automatically published after validation succeeds on a push to `release`

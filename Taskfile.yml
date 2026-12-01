@@ -198,7 +198,7 @@ tasks:
     deps: [test:prepare]
     cmds:
       # Native V8 also counts anonymous callbacks omitted from Istanbul's function metric.
-      - c8 --config tools/coverage.config.json node --require ./tests/helpers/cartridge-coverage.cjs --experimental-test-coverage --test-coverage-include='dist/package/cartridges/**' --test-coverage-exclude='**/experience/editors/contentful/vendor/**' --test-coverage-include='scripts/**' --test-coverage-include='tools/**' --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 --test-reporter=spec --test {{.ARGS}} 'tests/**/*.test.cjs' 'dist/tests/**/*.test.cjs'
+      - c8 --config tools/coverage.config.json node --require ./tests/helpers/cartridge-coverage.cjs --experimental-test-coverage --test-coverage-include='dist/package/cartridges/**' --test-coverage-exclude='**/experience/editors/contentful/vendor/**' --test-coverage-include='scripts/**' --test-coverage-include='tools/**' --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=@reporters/github --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=coverage/tests.xml --test {{.ARGS}} 'tests/**/*.test.cjs' 'dist/tests/**/*.test.cjs'
 
   # Sandbox development and logs
 
