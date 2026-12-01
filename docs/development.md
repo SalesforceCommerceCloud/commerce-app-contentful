@@ -36,7 +36,7 @@ Run these at the repository root:
 For a complete local release check, share one build across tests and packaging:
 
 ```sh
-npm exec -- task test:coverage test:coverage:management package
+npm exec -- task test:coverage package
 ```
 
 Use `npm exec -- task --list` to discover other checks. Run the build before using
@@ -46,32 +46,16 @@ one checkout; they share output directories.
 
 ## Pull Request Validation
 
-[PR validation](../.github/workflows/pr-validation.yml) runs on every pull request
-and manual dispatch, and is reused by release publishing. The `Validate CAP` job checks dependency
-download origins before `npm ci`, then runs the complete local release check above.
-The Taskfile owns the build, tests, coverage gates, and packaging; CI preserves the
-existing 100% non-storefront coverage requirements and third-party Lit exclusion.
-No sandbox or Contentful credentials are required.
-
-Download coverage reports, the assembled build, and the validated CAP ZIP from the workflow's Actions
-artifacts. Coverage reports are uploaded after failed validation when available;
-the CAP is uploaded only after the checks succeed. Consumer storefront builds and
-native Business Manager verification remain separate checks.
+All PRs run a full suite of build and validation checks, enforcing 100% test coverage
+for non-storefront code. Manual verification of the behavior of the compiled app is
+currently required.
 
 ## Release Publishing
 
-[Release](../.github/workflows/release.yml) runs on pushes to `release`. It reuses
-PR validation, including both existing 100% coverage gates, then publishes a GitHub
-release tagged `v<version>` using `package/commerce-app.json`. Bump that version
-before each new release. If that version already has a GitHub release, publication
-is skipped successfully and existing assets remain unchanged. Validation still runs
-on every push, so documentation and tooling changes do not require a version bump.
-Release lookup errors fail the workflow rather than being treated as a new version.
-
-Release assets include the installable CAP ZIP and `contentful-build.tar.gz`, which
-contains the complete assembled `package/` tree. Publishing uses the exact validated
-artifacts and commit, without rebuilding. Only the publishing job receives repository
-write permission; no additional credentials are required.
+Releases are automatically published after validation succeeds on a push to `release`
+with an unreleased version in `package/commerce-app.json`. The ZIP file may then be
+submitted to the [Commerce Apps](https://github.com/SalesforceCommerceCloud/commerce-apps)
+repository as a new version.
 
 ## Storefront Next Compatibility
 

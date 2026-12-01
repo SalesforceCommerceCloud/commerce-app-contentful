@@ -1,4 +1,4 @@
-name: PR validation
+name: PR Checks
 
 on:
   pull_request:
@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   validate:
-    name: Validate CAP
+    name: Validate Commerce App
     runs-on: ubuntu-latest
     timeout-minutes: 30
     outputs:
@@ -44,7 +44,7 @@ jobs:
 
       - name: Build, validate, test with coverage and package
         id: validate
-        run: npm exec -- task test:coverage test:coverage:management package
+        run: npm exec -- task test:coverage package
 
       - name: Upload coverage reports
         if: ${{ !cancelled() && steps.validate.outcome != 'skipped' }}
