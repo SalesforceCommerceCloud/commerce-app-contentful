@@ -17,13 +17,12 @@ tasks:
         vars: { ARGS: "" }
     cmds:
       - rimraf dist/package
-      - task: sync:types
-        vars: { ARGS: "" }
       - task: assemble
       - task: validate:artifacts
 
   sync:types:
     desc: Refresh public Script API and project types
+    run: once
     cmds:
       - sfcc-ts-sync-types {{.ARGS}}
 
@@ -121,11 +120,17 @@ tasks:
 
   lint:eslint:check:
     internal: true
+    deps:
+      - task: sync:types
+        vars: { ARGS: "" }
     cmds:
       - eslint . --max-warnings 0 {{.ARGS}}
 
   lint:fix:
     desc: Apply ESLint fixes only
+    deps:
+      - task: sync:types
+        vars: { ARGS: "" }
     cmds:
       - eslint . --fix --max-warnings 0 {{.ARGS}}
 
