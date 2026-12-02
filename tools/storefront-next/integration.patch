@@ -1,0 +1,60 @@
+diff --git a/src/middlewares/security-headers.server.ts b/src/middlewares/security-headers.server.ts
+index ed772a7..3f1a465 100644
+--- a/src/middlewares/security-headers.server.ts
++++ b/src/middlewares/security-headers.server.ts
+@@ -16,6 +16,7 @@
+ import { type MiddlewareFunction } from 'react-router';
+ import { createSecurityHeadersMiddleware } from '@salesforce/storefront-next-runtime/security';
+ import { getConfig } from '@salesforce/storefront-next-runtime/config';
++import { createContentfulCspContributor } from '@/extensions/contentful/lib/csp.server';
+ import { resolveShopperAgentConfig } from '@/components/cimulate';
+ import { createCimulateCspContributor } from './csp-contributors/cimulate.js';
+ import { createData360CspContributor } from './csp-contributors/data360.js';
+@@ -38,6 +39,7 @@ export const securityHeadersMiddleware: MiddlewareFunction<Response> = async (ar
+     if (!middleware) {
+         const config = getConfig(args.context);
+         const contributors = [
++            createContentfulCspContributor(),
+             createCimulateCspContributor(resolveShopperAgentConfig(config)),
+             createData360CspContributor(config.engagement?.adapters?.data360),
+             createOpenStreetMapCspContributor(),
+diff --git a/src/root.tsx b/src/root.tsx
+index 6ec3ce7..47936f6 100644
+--- a/src/root.tsx
++++ b/src/root.tsx
+@@ -13,6 +13,7 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
++import { contentPreviewMiddleware } from '@/extensions/contentful/lib/content-preview.server';
+ import { type PropsWithChildren, useEffect, useMemo, useRef } from 'react';
+
+ // React Router
+@@ -157,6 +158,7 @@ export const middleware: MiddlewareFunction<Response>[] = [
+     loggingMiddleware,
+     modeDetectionMiddlewareServer,
+     appConfigMiddlewareServer,
++    contentPreviewMiddleware,
+     securityHeadersMiddleware,
+     // Registers the lazy DAL sites loader, then (behind commerce.sitesFromDal) rewrites
+     // commerce.sites before siteContextMiddleware reads it. Both must run after appConfig
+diff --git a/vite.config.ts b/vite.config.ts
+index 08fa8bc..ebd0f85 100644
+--- a/vite.config.ts
++++ b/vite.config.ts
+@@ -23,6 +23,7 @@ import devtoolsJson from 'vite-plugin-devtools-json';
+ import { envValidation } from './vite-plugins/env-validation';
+ import { reactRouter } from './vite-plugins/react-router';
+ import { storefrontNext } from './vite-plugins/storefront-next';
++import { contentfulMappings } from './vite-plugins/contentful-mappings';
+ import { bundlesize } from './vite-plugins/bundlesize';
+ import { bundleVisualizer } from './vite-plugins/bundle-visualizer';
+ import { hybridProxy } from './vite-plugins/hybrid-proxy';
+@@ -84,6 +85,7 @@ export default defineConfig(({ mode }) => {
+             tsconfigPaths(),
+             devtoolsJson(),
+             storefrontNext(),
++            contentfulMappings(),
+             bundlesize(),
+             bundleVisualizer(),
+             hybridProxy({ mode, env }),

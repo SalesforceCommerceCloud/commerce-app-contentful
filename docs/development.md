@@ -57,6 +57,10 @@ for the browsable HTML coverage report and JUnit results.
 CodeQL findings appear under **Security → Code scanning** and in the associated
 PR checks.
 
+Storefront compatibility results appear in the **Storefront compatibility** check.
+Its Actions summary identifies the template release and commit tested. Download
+`storefront-compatibility` for build logs and storefront test reports.
+
 ## Release Publishing
 
 Releases are automatically published after validation succeeds on a push to `release`
