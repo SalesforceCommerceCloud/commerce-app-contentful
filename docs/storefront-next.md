@@ -25,10 +25,25 @@ When the **Contentful Integration** Commerce App is installed via Business Manag
 
 ### Manual
 
-The overlay may also be readily installed from this repository using an npm command, which will copy the files into a specified directory containing a Storefront Next storefront. Manual installation from this repository is as easy as:
+Before the first overlay installation, run this in the storefront after installing
+its dependencies. The command creates the extension and registers it for locale
+aggregation:
 
-- `npm install`
-- `npm run install:storefront -- /path/to/sfnext-repository`
+```sh
+pnpm exec sfnext extensions create \
+  --name Contentful \
+  --description "Contentful Commerce App integration"
+```
+
+Run this once, before copying: it rejects an existing `contentful` directory. For
+updates to an already registered installation, use only the copy command below.
+
+Then, from this repository, install the tooling and copy the overlay:
+
+```sh
+npm ci
+npm run install:storefront -- /path/to/sfnext-repository
+```
 
 > [!NOTE]
 > Copying overwrites matching files, including any existing mapping configuration. Review the diff

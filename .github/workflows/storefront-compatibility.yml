@@ -1,0 +1,127 @@
+name: Storefront compatibility
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: storefront-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  storefront:
+    name: Validate latest Storefront Next template
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+        working-directory: storefront
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+      npm_config_registry: https://registry.npmjs.org
+    steps:
+      - name: Check out Contentful app
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: contentful
+          persist-credentials: false
+
+      - name: Resolve latest published template
+        id: template
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const repository = {owner: 'SalesforceCommerceCloud', repo: 'storefront-next-template'};
+            const {data: release} = await github.rest.repos.getLatestRelease(repository);
+            const {data: commit} = await github.rest.repos.getCommit({...repository, ref: release.tag_name});
+            core.setOutput('tag', release.tag_name);
+            core.setOutput('sha', commit.sha);
+            await core.summary
+              .addHeading('Storefront Next compatibility', 2)
+              .addLink(release.tag_name, release.html_url)
+              .addRaw(` — template commit ${commit.sha}`)
+              .write();
+
+      - name: Check out template
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: SalesforceCommerceCloud/storefront-next-template
+          ref: ${{ steps.template.outputs.sha }}
+          path: storefront
+          persist-credentials: false
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5
+        with:
+          version: "10.28.0"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+          cache: pnpm
+          cache-dependency-path: storefront/pnpm-lock.yaml
+
+      - name: Install template dependencies
+        run: pnpm install --frozen-lockfile
+
+      # The locale aggregator reads the extension manifest; create registers Contentful
+      # and must run before copying because it rejects an existing extension folder.
+      - name: Create and register Contentful extension
+        run: pnpm exec sfnext extensions create --name Contentful --description "Contentful Commerce App integration"
+
+      - name: Install Contentful overlay
+        run: node ../contentful/scripts/copy-to-storefront.cjs .
+
+      - name: Configure documented integration
+        run: |
+          git apply --check ../contentful/tools/storefront-next/integration.patch
+          git apply ../contentful/tools/storefront-next/integration.patch
+          cp .env.default .env
+          preview_version=$(node -p 'require("../contentful/package.json").devDependencies["@contentful/live-preview"]')
+          pnpm add --workspace-root "@contentful/live-preview@$preview_version"
+
+      - name: Build storefront and generate metadata
+        run: pnpm build 2>&1 | tee compatibility-build.log
+
+      - name: Typecheck installed overlay
+        run: pnpm typecheck 2>&1 | tee compatibility-typecheck.log
+
+      - name: Validate generated cartridge
+        run: pnpm cartridge:validate 2>&1 | tee compatibility-cartridge.log
+
+      - name: Run storefront unit tests
+        run: pnpm test --maxWorkers=2 --reporter=default --reporter=json --outputFile.json=compatibility-tests.json --reporter=junit --outputFile.junit=compatibility-tests.xml 2>&1 | tee compatibility-tests.log
+
+      - name: Summarize storefront tests
+        if: ${{ !cancelled() && hashFiles('storefront/compatibility-tests.json') != '' }}
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const report = require('./storefront/compatibility-tests.json');
+            await core.summary
+              .addHeading('Storefront unit tests', 2)
+              .addTable([
+                [{data: 'Passed', header: true}, {data: 'Failed', header: true}, {data: 'Pending', header: true}],
+                [String(report.numPassedTests), String(report.numFailedTests), String(report.numPendingTests)]
+              ])
+              .addRaw('Consumer build and unit-test compatibility only; live Commerce and Contentful behavior requires separate verification.')
+              .write();
+
+      - name: Upload compatibility diagnostics
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: storefront-compatibility
+          path: |
+            storefront/compatibility-*.log
+            storefront/compatibility-tests.json
+            storefront/compatibility-tests.xml
+            storefront/package.json
+            storefront/pnpm-lock.yaml
+          if-no-files-found: warn
+          retention-days: 14

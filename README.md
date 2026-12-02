@@ -23,7 +23,7 @@ The Contentful Commerce App provides a streamlined integration and adoption path
 2. Install the Storefront Next overlay in one of these ways:
 
    - If your site has a connected GitHub repository, request a storefront PR during installation. Installation attempts to create a PR containing the overlay files; review and merge it if successful.
-   - Alternatively, clone this repository and copy the overlay to a local copy of your storefront by running: `npm run install:storefront -- /path/to/sfnext-repository`.
+   - Alternatively, follow the [manual overlay installation](docs/storefront-next.md#manual) steps to register Contentful and copy the files into your storefront.
 
 3. Configure your storefront to utilize the Contentful middleware and build tooling:
 
