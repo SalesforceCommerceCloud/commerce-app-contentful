@@ -32,7 +32,7 @@ The Contentful Integration Commerce App provides a streamlined integration and a
    3. Build and deploy the updated storefront.
 
 4. (Optional) [Configure Live Preview](docs/live-preview.md#setup) in Contentful and point it to your newly deployed storefront.
-5. (Optional) [Set up the About Us and Home page demos](docs/contentful-demos.md).
+5. (Optional) [Set up the About Us and Homepage demos](docs/contentful-demos.md).
 
 ## Next Steps
 
