@@ -11,7 +11,7 @@ It is installed with the [overlay](storefront-next.md#installation).
 Give your coding assistant:
 
 - The storefront path and complete skill folder.
-- The Contentful space/environment (default `master`), target models, and US/EU region.
+- The Contentful space and environment (default `master`), target models, and US or EU region.
 - Read access through a connector or credentials in the execution environment:
   a CDA token for delivery models or a CMA token for authoring definitions.
 - Existing mappings, reference depth, and whether the local storefront is deployed.
@@ -32,8 +32,8 @@ results.
 ```
 
 Normal requests save mappings directly. Ask for draft-only analysis to review a
-proposal first. Review the diff and unresolved matches, then build/deploy and
-verify rendering. Skills do not deploy or change external configuration unless requested.
+proposal first. Review the diff and unresolved matches, then build and deploy and
+verify rendering. Skills don't deploy or change external configuration unless requested.
 
 ### Discover and Expose Additional Components
 
@@ -48,12 +48,12 @@ Preserve existing callers and loaders. Report ambiguous choices or adapter work
 needed before proceeding with those candidates.
 ```
 
-Components needing independent loaders or missing context require a presentation
+Components that need independent loaders or lack context require a presentation
 adapter. See the [component exposure workflow](../package/storefront-next/.claude/skills/generate-contentful-mappings/references/component-exposure.md).
 
 ### Live Discovery and Validation Helpers
 
-Use Node.js 22.13+ on the 22.x line or 24+, with storefront development dependencies
+Use Node.js 22.13 or later on the 22.x line, or 24 or later, with storefront development dependencies,
 including TypeScript. From the copied skill directory:
 
 ```sh
@@ -63,9 +63,9 @@ node scripts/validate-mappings.cjs /path/to/output/contentful-mappings.json --st
 
 Discovery reads `CONTENTFUL_SPACE_ID`, `CONTENTFUL_ENVIRONMENT`, and
 `CONTENTFUL_CDA_TOKEN`. Use `--api cma` with `CONTENTFUL_CMA_TOKEN` for authoring,
-`--region eu` for EU residency or `--host HOSTNAME` for a custom endpoint. Inventory
-output is not overwritten. These options do not change CAP runtime settings.
+`--region eu` for EU residency, or `--host HOSTNAME` for a custom endpoint. The tool doesn't
+overwrite inventory output. These options don't change CAP runtime settings.
 
 The validator uses the installed storefront parser (`--parser RELATIVE_PATH` can
 override its location). It checks structure, not Contentful schemas, prop
-compatibility or deployment. See [live discovery details](../package/storefront-next/.claude/skills/generate-contentful-mappings/references/live-discovery.md).
+compatibility, or deployment. See [live discovery details](../package/storefront-next/.claude/skills/generate-contentful-mappings/references/live-discovery.md).

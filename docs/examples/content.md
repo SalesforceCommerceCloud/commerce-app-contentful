@@ -2,7 +2,7 @@
 
 [Overlay setup](../storefront-next.md) · [Loader contracts](../storefront-components.md)
 
-Complete [overlay setup](../storefront-next.md), use published Contentful IDs and
+Complete [overlay setup](../storefront-next.md), use published Contentful IDs, and
 preserve your route's existing loader work, layout, and response policy.
 
 Publish an entry, such as a card from the [About Us demo](about-us.md#about-us), and configure its

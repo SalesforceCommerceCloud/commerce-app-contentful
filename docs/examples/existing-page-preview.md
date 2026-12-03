@@ -50,7 +50,7 @@ export async function loader({ request, context }: LoaderFunctionArgs) {
 }
 
 export function shouldRevalidate(args: ShouldRevalidateFunctionArgs) {
-  // Refresh on saves and when entering/leaving preview.
+  // Refresh on saves and when entering or leaving preview.
   if (args.currentUrl.searchParams.has(CONTENT_PREVIEW_PARAM) || args.nextUrl.searchParams.has(CONTENT_PREVIEW_PARAM))
     return true;
   return homeShouldRevalidate(args);
@@ -70,7 +70,7 @@ export default function HomePage() {
 }
 ```
 
-For another route, replace `homeShouldRevalidate` with its existing policy; if it
+For another route, replace `homeShouldRevalidate` with its existing policy. If it
 has none, return `args.defaultShouldRevalidate`. Replace an existing re-export
 rather than adding a second `shouldRevalidate` export. Checking both URLs permits
 save refreshes and restores published content when leaving preview.
@@ -103,21 +103,21 @@ noncritical region:
 </ContentPreviewProvider>
 ```
 
-Keep your existing `fetchPageWithComponentData`/`Region` imports, critical-region
+Keep your existing `fetchPageWithComponentData` and `Region` imports, critical-region
 settings, fallbacks, and page decorators. The CAP's Page Designer component already
 forwards the request; no component changes are needed. Access to unpublished
-Salesforce pages still requires BM's separate authoring token/mode.
+Salesforce pages still requires Business Manager's separate authoring token or mode.
 
 #### Contentful Preview URL for the Existing Page
 
 Point the content type at the page that hosts its entry, including the actual
-site/locale prefix, for example:
+site and locale prefix, for example:
 
 ```text
 https://YOUR_STOREFRONT/YOUR_SITE/en-US/?cf_locale={locale}&cfpreview=YOUR_PREVIEW_ACCESS_SECRET
 ```
 
-Keep the page's existing entry selection or slug/path routing; do not replace it
+Keep the page's existing entry selection or slug or path routing. Do not replace it
 with an arbitrary `entryId` query parameter. Retain the preview query during
 navigation, or restrict navigation to this page. Each server request checks access;
 SDK state alone does not maintain authorization. Exclude preview traffic from

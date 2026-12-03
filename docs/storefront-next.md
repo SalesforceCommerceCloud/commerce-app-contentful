@@ -1,27 +1,27 @@
 # Storefront Next Overlay
 
-[Overview](../README.md) · [Commerce App](commerce-app.md) · [Examples](storefront-components.md)
+[Overview](../README.md) · [Contentful Integration Commerce App](commerce-app.md) · [Examples](storefront-components.md)
 
-The Storefront Next aspects of the Contentful integration are organized to match the standard Storefront Next template directory and extension structure, allowing installation as an overlay (i.e., a directory copy) and minimizing manual configuration steps. The Storefront Next overlay provides these integration features:
+The Storefront Next aspects of the Contentful integration match the standard Storefront Next template directory and extension structure. You can install them as an overlay (a directory copy), which minimizes manual configuration steps. The Storefront Next overlay provides these integration features:
 
 - A Vite build plugin that validates [Contentful mappings](model-mappings.md)
 - A route supporting Contentful [Live Preview](https://www.contentful.com/developers/docs/tutorials/preview/live-preview/)
 - Page Designer components that incorporate common Contentful resources:
-  - [Contentful Image](../package/storefront-next/src/components/contentful-image/index.tsx) - enables the selection and display of published Contentful image assets
-  - [Contentful Video](../package/storefront-next/src/components/contentful-video/index.tsx) - enables the selection and display of published Contentful video assets
-  - [Contentful Content](../package/storefront-next/src/components/contentful-content/index.tsx) - enables the selection and display of a published Contentful entry, provided it has a React component [mapping](model-mappings.md)
+  - [Contentful Image](../package/storefront-next/src/components/contentful-image/index.tsx): Select and display published Contentful image assets
+  - [Contentful Video](../package/storefront-next/src/components/contentful-video/index.tsx): Select and display published Contentful video assets
+  - [Contentful Content](../package/storefront-next/src/components/contentful-content/index.tsx): Select and display a published Contentful entry that has a React component [mapping](model-mappings.md)
 - A centralized [mapping](model-mappings.md) mechanism to resolve Contentful content to storefront React components
 - A Content Security Policy (CSP) contributor that permits the browser to load Contentful resources
-- Libraries to enable Contentful content to be incorporated directly into the storefront pages and components
-- Demo routes and associated components to showcase:
-  - The ["Home" page](../package/storefront-next/src/extensions/contentful/routes/_app.contentful-home.tsx) - equivalent to the Storefront Next default home page - rendered from complex content from Contentful
-  - The ["About Us" page](../package/storefront-next/src/extensions/contentful/routes/_app.contentful-about-us.tsx) - equivalent to the same Storefront Next default page - rendered from complex content from Contentful
+- Libraries that incorporate Contentful content directly into storefront pages and components
+- Demo routes and associated components that showcase:
+  - The ["Home" page](../package/storefront-next/src/extensions/contentful/routes/_app.contentful-home.tsx): A page equivalent to the default Storefront Next homepage, rendered from complex Contentful content
+  - The ["About Us" page](../package/storefront-next/src/extensions/contentful/routes/_app.contentful-about-us.tsx): A page equivalent to the default Storefront Next About Us page, rendered from complex Contentful content
 
 ## Installation
 
 ### Automatic
 
-When the **Contentful Integration** Commerce App is installed via Business Manager, the Commerce Apps platform can attempt to raise a PR containing the overlay files against a connected GitHub repository (if present) for the site.
+When you install the Contentful Integration Commerce App in Business Manager, the Commerce Apps platform can try to create a pull request (PR) that contains the overlay files in the site's connected GitHub repository, if one exists.
 
 ### Manual
 
@@ -35,8 +35,7 @@ pnpm exec sfnext extensions create \
   --description "Contentful Commerce App integration"
 ```
 
-Run this once, before copying: it rejects an existing `contentful` directory. For
-updates to an already registered installation, use only the copy command below.
+Run this command once, before you copy the overlay. It rejects an existing `contentful` directory. To update an already registered installation, use only the following copy command.
 
 Then, from this repository, install the tooling and copy the overlay:
 
@@ -52,16 +51,16 @@ npm run install:storefront -- /path/to/sfnext-repository
 
 ### Live Preview
 
-Contentful Live Preview support requires the installation of the Contentful Live Preview SDK, which can be installed in the storefront by running `pnpm add @contentful/live-preview@^4.10.26`.
+Contentful Live Preview support requires the Contentful Live Preview SDK. Install it in the storefront by running `pnpm add @contentful/live-preview@^4.10.26`.
 
 ## Configuration
 
-Once the overlay is installed, complete the additional configuration steps in this section to fully incorporate the Contentful integration into the storefront.
+After you install the overlay, complete the configuration steps in this section to fully incorporate the Contentful integration into the storefront.
 
-Once these changes have been completed, build and redeploy the storefront, including the metadata cartridges: `pnpm build && pnpm sfnext push && pnpm cartridge:deploy`.
+After you complete these changes, build and redeploy the storefront, including the metadata cartridges, by running `pnpm build && pnpm sfnext push && pnpm cartridge:deploy`.
 
 > [!NOTE]
-> The storefront Contentful integration depends upon Managed Runtime environment variables to access the connected Contentful environment. Remember to complete the Guided Setup under the **Contentful → Configuration** page in Business Manager.
+> The storefront Contentful integration depends on Managed Runtime environment variables to access the connected Contentful environment. Remember to complete Guided Setup on the **Contentful > Configuration** page in Business Manager.
 
 ### Register Mapping Validation
 
@@ -105,8 +104,7 @@ const contributors = [
 middleware = createSecurityHeadersMiddleware(config.security?.headers ?? {}, contributors);
 ```
 
-It permits standard US/EU Contentful image and video origins while retaining the
-storefront's existing CSP. Add custom media or caption origins explicitly; see
+It permits standard US and EU Contentful image and video origins while retaining the storefront's existing CSP. Add custom media or caption origins explicitly. See
 [video settings](contentful-video.md#csp-captions-and-verification).
 
 ### Register Preview Middleware
@@ -135,6 +133,6 @@ of preview responses.
   [Content Picker permission](commerce-app.md#grant-the-content-picker-permission).
 - **Route markup:** use the [server helpers](storefront-components.md) to load
   entries or assets and pass their data to React components.
-- **Custom rendering:** [author a renderer](examples/component-authoring.md) and
+- **Custom rendering:** [write a renderer](examples/component-authoring.md) and
   map its props, manually or with the [mapping tools](model-mapping-tools.md).
 - **Draft preview:** follow [Live Preview setup](live-preview.md#setup).
