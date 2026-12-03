@@ -43,13 +43,13 @@ tasks:
       - vite build --mode entryPicker
       - vite build --mode assetPicker
       - vite build --mode configuration
-      - copyfiles --up 1 "node_modules/{lit,lit-element,lit-html,@lit/reactive-element}/LICENSE" dist/package/cartridges/bm_cartridges/bm_contentful/cartridge/static/default/experience/editors/contentful/vendor/licenses
+      - cpy "{lit,lit-element,lit-html,@lit/reactive-element}/LICENSE" ../dist/package/cartridges/bm_cartridges/bm_contentful/cartridge/static/default/experience/editors/contentful/vendor/licenses/ --cwd=node_modules --base=cwd
 
   copy:assets:
     internal: true
     cmds:
-      - copyfiles --all --error --up 1 --exclude "**/*.ts" "src/package/**/*" dist
-      - copyfiles --all --error --up 1 "package/**/*" dist/package
+      - cpy "package/**/*" "!**/*.ts" ../dist/ --cwd=src --base=cwd --dot
+      - cpy "**/*" ../dist/package/ --cwd=package --base=cwd --dot
 
   package:
     desc: Build and package the CAP ZIP
@@ -184,7 +184,7 @@ tasks:
     cmds:
       - rimraf dist/types dist/tests
       - tsc --project tools/typescript/tsconfig.declarations.json
-      - copyfiles --up 1 "src/package/cartridges/**/cartridge/static/**/*.d.ts" dist/types
+      - cpy "package/cartridges/**/cartridge/static/**/*.d.ts" ../dist/types/ --cwd=src --base=cwd
       - tsc --project tools/typescript/tsconfig.tests.json
 
   test:
