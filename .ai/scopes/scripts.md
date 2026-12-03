@@ -15,3 +15,9 @@ Commands and consumer workflows live in [development](../../docs/development.md)
 - Demo baselines are the native empty-region fallbacks, not authored Page Designer
   content. Preserve interrupted-run recovery, network-free local plans, and explicit
   remote targets. Management tooling/credentials must never ship in the overlay.
+
+- Keep the CLI/SDK glob and minimatch security overrides coordinated: changing
+  minimatch alone can silently make XML/content discovery return no files. Check
+  nonempty validator inputs when revisiting these overrides. Regenerate the lockfile
+  and installation when changing overrides; an incremental install can retain
+  invalid pinned versions. Overrides do not replace dependencies bundled inside npm.

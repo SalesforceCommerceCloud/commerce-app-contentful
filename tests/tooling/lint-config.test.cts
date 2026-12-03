@@ -4,7 +4,7 @@ import assert = require("node:assert/strict");
 import { test } from "node:test";
 import fs = require("node:fs");
 import path = require("node:path");
-import { ESLint } from "eslint";
+import { ESLint, type Linter } from "eslint";
 import ts = require("typescript");
 
 const eslint = new ESLint();
@@ -217,8 +217,8 @@ for (const { files, rules } of [
     for (const file of files) {
         for (const [rule, expected] of Object.entries(rules)) {
             test(`${file} configures ${rule} severity ${expected}`, async () => {
-                const config = await eslint.calculateConfigForFile(path.join(bmRoot, file));
-                assert.equal(config.rules[rule]?.[0] ?? 0, expected);
+                const config = (await eslint.calculateConfigForFile(path.join(bmRoot, file)))!;
+                assert.equal(config.rules![rule]?.[0] ?? 0, expected);
             });
         }
     }
@@ -226,29 +226,34 @@ for (const { files, rules } of [
 for (const file of browserFiles) {
     test(`${file} has the browser document global`, async () =>
         assert.equal(
-            (await eslint.calculateConfigForFile(path.join(bmRoot, file))).languageOptions.globals.document,
+            ((await eslint.calculateConfigForFile(path.join(bmRoot, file)))!.languageOptions as Linter.LanguageOptions)
+                .globals!.document,
             false,
         ));
 }
+const disabledGlobalAccess: ReadonlyArray<Linter.GlobalConf | undefined> = [undefined, "off"];
 for (const file of serverFiles) {
     test(`${file} excludes the browser document global`, async () =>
         assert.ok(
-            [undefined, "off"].includes(
-                (await eslint.calculateConfigForFile(path.join(bmRoot, file))).languageOptions.globals.document,
+            disabledGlobalAccess.includes(
+                (
+                    (await eslint.calculateConfigForFile(path.join(bmRoot, file)))!
+                        .languageOptions as Linter.LanguageOptions
+                ).globals!.document,
             ),
         ));
 }
 for (const file of [...browserScriptFiles, ...pipeletFiles]) {
     test(`${file} uses script mode`, async () =>
         assert.equal(
-            (await eslint.calculateConfigForFile(path.join(bmRoot, file))).languageOptions.sourceType,
+            (await eslint.calculateConfigForFile(path.join(bmRoot, file)))!.languageOptions.sourceType,
             "script",
         ));
 }
 for (const file of browserModuleFiles) {
     test(`${file} uses module mode`, async () =>
         assert.equal(
-            (await eslint.calculateConfigForFile(path.join(bmRoot, file))).languageOptions.sourceType,
+            (await eslint.calculateConfigForFile(path.join(bmRoot, file)))!.languageOptions.sourceType,
             "module",
         ));
 }
@@ -274,7 +279,10 @@ for (const [filePath, expected] of [
     ["package/storefront-next/src/lint-fixture.ts", 0],
 ] as const) {
     test(`${filePath} scopes the cartridge module guard`, async () =>
-        assert.equal((await eslint.calculateConfigForFile(filePath)).rules["local/module-exists"]?.[0] ?? 0, expected));
+        assert.equal(
+            (await eslint.calculateConfigForFile(filePath))!.rules!["local/module-exists"]?.[0] ?? 0,
+            expected,
+        ));
     test(`${filePath} requires braces for both conditional arms`, async () => {
         const messages = await lint(
             "function pick(value) { if (value) return 1; else return 0; } pick(true);",

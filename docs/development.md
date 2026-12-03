@@ -7,7 +7,7 @@ with a storefront, start with [configuration](commerce-app.md).
 
 ## Setup
 
-Use Node.js **22.16+ on the 22.x release line, or 24+**:
+Use Node.js **22.22.2+ on the 22.x release line, 24.15+ on the 24.x release line, or 26+**:
 
 ```sh
 npm ci
