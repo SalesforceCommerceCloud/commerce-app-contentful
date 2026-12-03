@@ -11,7 +11,7 @@ It can create local migration scripts or apply models to an authorized remote ta
 Install the [overlay skills](model-mapping-tools.md#installation). Provide the
 storefront root, selected components, and requirements for languages, images,
 required fields, and linked content. Read access lets the skill check existing
-models; offline proposals cannot confirm remote IDs or locales.
+models. Offline proposals can't confirm remote IDs or locales.
 
 ## Usage
 
@@ -26,7 +26,7 @@ localization, image references, and child content. Do not apply remote changes y
 ```
 
 Review the proposed fields, localization, references, and mapping fragment.
-Migration scripts use the storefront's existing location, otherwise `contentful/migrations/`.
+Migration scripts use the storefront's existing location. Otherwise, they use `contentful/migrations/`.
 
 ### Create Models and Save Mappings
 
@@ -47,7 +47,7 @@ To apply a generated script yourself, use an authenticated Contentful CLI:
 contentful space migration --space-id SPACE_ID --environment-id ENVIRONMENT_ID contentful/migrations/001-create-promotion.cjs
 ```
 
-Review the migration plan before execution; running the file with Node alone does
-not apply it. See [Contentful migration tooling](https://www.contentful.com/developers/docs/tutorials/cli/scripting-migrations/).
-Publish representative entries and references, build/deploy, and verify rendering.
+Review the migration plan before you run it. Running the file with Node alone doesn't
+apply it. See [Contentful migration tooling](https://www.contentful.com/developers/docs/tutorials/cli/scripting-migrations/).
+Publish representative entries and references, build and deploy, and verify rendering.
 Sample content and deployment require separate requests.

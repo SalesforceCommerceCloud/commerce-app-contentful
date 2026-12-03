@@ -7,7 +7,7 @@
 Complete the [shared requirements and provisioning steps](../contentful-demos.md#installation),
 using `npm run install:demo:about-us -- --storefront /path/to/storefront --apply`.
 Publish the root entry `sfnext-demo-about-us` and its references, then open
-`/contentful-about-us` with your normal site/locale prefix.
+`/contentful-about-us` with your normal site and locale prefix.
 
 ## About Us
 
@@ -15,13 +15,13 @@ For a smaller Page Designer example, select a provisioned About Us card with
 **Contentful Content** rather than the whole page entry.
 
 The demo reproduces the default About Us fallback: title, breadcrumbs, five cards,
-a responsive vision/values grid, links, and one shared image (`hero-02.webp`). The
+a responsive vision and values grid, links, and one shared image (`hero-02.webp`). The
 existing Contact component remains between the mapped regions, including its
 translations, validation, feedback, and submission behavior. No messaging backend
 or Contentful contact model is introduced.
 
 The seeder reproduces the shipped empty-region fallback and refuses an import
-containing authored About Us components. It does not query the site's installed
+containing authored About Us components. It doesn't query the site's installed
 Page Designer content; inventory a customized site's response or library export
 before using this baseline for comparison.
 

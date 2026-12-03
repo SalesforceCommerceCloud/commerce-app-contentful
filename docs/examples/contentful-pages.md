@@ -1,19 +1,19 @@
 # Contentful-Driven Storefront Pages
 
-[Quick start](../../README.md) · [Commerce App](../commerce-app.md) · [Model mappings](../model-mappings.md)
+[Quick start](../../README.md) · [Contentful Integration Commerce App](../commerce-app.md) · [Model mappings](../model-mappings.md)
 
 For copy-ready examples of all three components, start with
 [embedding entries, images, and videos without Page Designer](../storefront-components.md).
 This guide expands the entry use case into complete pages and linked content.
 For a shipped example with the storefront shell and unchanged contact form, see
 the [About Us demonstration](about-us.md#about-us). For editorial composition
-combined with route-owned Commerce queries, see the [homepage demonstration](homepage.md#homepage).
+combined with route-owned Commerce API queries, see the [homepage demonstration](homepage.md#homepage).
 
 Use the same Contentful integration for a Page Designer component, a section in
 an ordinary route, or the entire body of a route. A route selects an entry ID on
 the server and renders its mapped React component through the shared entry helper.
-The homepage demonstration additionally prepares Commerce data in its route; it
-does not replace the ordinary shopper homepage. The CAP separately supplies an authorized
+The homepage demonstration additionally prepares Commerce data in its route. It
+doesn't replace the ordinary shopper homepage. The CAP separately supplies an authorized
 [preview extension route](../live-preview.md#configure-contentful-and-open-preview).
 
 ## Example: Replace a Homepage Body
@@ -41,7 +41,7 @@ export async function loader({ context }: LoaderFunctionArgs) {
     context,
   });
 
-  // null can mean missing content, invalid mappings/configuration, unsupported
+  // null can mean missing content, invalid mappings or configuration, unsupported
   // renderers or upstream failure. It does not establish a Contentful 404.
   if (!content) {
     throw new Response("Page content is temporarily unavailable", {
@@ -60,7 +60,7 @@ export default function HomePage() {
 
 The surrounding application layout (for example, navigation and footer) still
 applies. The entry supplies the route's page body. Preserve or define page metadata
-in your route using its existing metadata convention; the helper does not generate
+in your route using its existing metadata convention. The helper doesn't generate
 titles, canonical URLs, or HTTP cache headers. You can return a local fallback
 instead of throwing, according to your storefront's error policy. Keep your route's
 ErrorBoundary aligned with that policy.
@@ -107,11 +107,11 @@ each embedded `ContentfulContent` instance a stable, unique `component.id`.
 ## Caching and Preview
 
 Follow the [shared loading and failure behavior](../storefront-components.md#loading-and-failure-behavior).
-Your route owns page metadata, response caching, and failure policy. Build/typecheck
+Your route owns page metadata, response caching, and failure policy. Build and typecheck
 the storefront and verify SSR, hydration, navigation, and linked sections before deployment.
 
 For authorized drafts, save-based refresh, and inspector tags, see
 [Contentful live preview](../live-preview.md). Pass `request` to the shared loader for
-per-request preview, and protect draft HTML/data from caching. See
+per-request preview, and protect draft HTML and data from caching. See
 [preview within an existing storefront page](existing-page-preview.md)
 for route and Page Designer examples.

@@ -1,57 +1,56 @@
-# Contentful Commerce App
+# Contentful Integration Commerce App
 
-The Contentful Commerce App provides a streamlined integration and adoption path for Salesforce Commerce customers to leverage [Contentful](https://www.contentful.com/) content in their [Storefront Next](https://github.com/SalesforceCommerceCloud/storefront-next-template) storefronts. The Contentful integration comprises four parts, all contained in this repository:
+The Contentful Integration Commerce App provides a streamlined integration and adoption path for Salesforce B2C Commerce customers to use [Contentful](https://www.contentful.com/) content in their [Storefront Next](https://github.com/SalesforceCommerceCloud/storefront-next-template) storefronts. The integration has four parts, all in this repository:
 
-- **[The Contentful Commerce App](docs/commerce-app.md)**: Installable via the [App Catalog](https://github.com/SalesforceCommerceCloud/commerce-apps) in Business Manager, this provides a structured configuration surface (a "Contentful" section under Merchant Tools) to connect a Contentful environment with a site, as well as custom property editors that support the use of Contentful in Page Designer.
-- **[Storefront Next Overlay](docs/storefront-next.md)**: Components, routes, middleware, and build plugins that enable Contentful content to be mapped to React components and rendered on the storefront. This includes support for [Live Preview](https://www.contentful.com/developers/docs/tutorials/preview/live-preview/) in Contentful.
-- **[Demo Pages & Components](docs/contentful-demos.md)**: Scripts to create a Contentful model and content entries that render the standard Storefront Next Home and About Us pages using the provided components.
-- **[Model Mapping Tools & AI Skills](docs/model-mapping-tools.md)**: Scripts and AI skills that allow coding assistants to easily manage [the mapping between storefront React components and Contentful models](docs/model-mappings.md).
+- **[Contentful Integration Commerce App](docs/commerce-app.md)**: Install this app from the [App Catalog](https://github.com/SalesforceCommerceCloud/commerce-apps) in Business Manager. It adds a **Contentful** section under **Merchant Tools**, where you connect a Contentful environment to a site. It also provides custom property editors for using Contentful in Page Designer.
+- **[Storefront Next Overlay](docs/storefront-next.md)**: Components, routes, middleware, and build plugins that map Contentful content to React components and render it on the storefront. They also support [Live Preview](https://www.contentful.com/developers/docs/tutorials/preview/live-preview/) in Contentful.
+- **[Demo Pages and Components](docs/contentful-demos.md)**: Scripts that create a Contentful model and content entries. The entries render the standard Storefront Next Home and About Us pages with the provided components.
+- **[Model Mapping Tools and AI Skills](docs/model-mapping-tools.md)**: Scripts and AI skills that help coding assistants manage [the mapping between storefront React components and Contentful models](docs/model-mappings.md).
 
 ## Requirements
 
-- A B2C Commerce instance/site, configured B2C CLI, and an existing Storefront Next storefront (release 2026.7.0 or later).
-  - B2C Commerce compatibility mode **22.7 or later**, selected for the active code version
-    under **Administration → Site Development → Code Deployment**.
-- A Contentful space and associated API key.
+- A B2C Commerce instance or site, a configured B2C CLI, and an existing Storefront Next storefront (release 2026.7.0 or later).
+  - Set the B2C Commerce compatibility mode to 22.7 or later for the active code version. Go to **Administration > Site Development > Code Deployment**.
+- A Contentful space and its API key.
 
 ## Quick Start
 
-1. Install the **Contentful Integration** from the App Catalog in Business Manager for your site.
+1. Install the Contentful Integration Commerce App from the App Catalog in Business Manager for your site.
 
-   - Complete the Guided Setup under the new **Contentful → Configuration** page in Business Manager.
+   - Complete **Guided Setup** on the new **Contentful > Configuration** page.
 
 2. Install the Storefront Next overlay in one of these ways:
 
-   - If your site has a connected GitHub repository, request a storefront PR during installation. Installation attempts to create a PR containing the overlay files; review and merge it if successful.
+   - If your site has a connected GitHub repository, request a storefront pull request during installation. The installation tries to create a pull request that contains the overlay files. If it succeeds, review and merge the pull request.
    - Alternatively, follow the [manual overlay installation](docs/storefront-next.md#manual) steps to register Contentful and copy the files into your storefront.
 
-3. Configure your storefront to utilize the Contentful middleware and build tooling:
+3. Configure your storefront to use the Contentful middleware and build tooling:
 
-   1. Run `pnpm add @contentful/live-preview@^4.10.26` to enable Live Preview support using the Contentful integration library.
+   1. Run `pnpm add @contentful/live-preview@^4.10.26` to add the Contentful library that supports Live Preview.
    2. [Register mapping validation](docs/storefront-next.md#register-mapping-validation)
-      and [the media CSP contributor](docs/storefront-next.md#allow-contentful-images).
+      and [the media Content Security Policy (CSP) contributor](docs/storefront-next.md#allow-contentful-images).
    3. Build and deploy the updated storefront.
 
-4. (Optional) [Configure Live Preview](docs/live-preview.md#setup) in Contentful, pointing to your newly-deployed storefront.
-5. (Optional) [Set up the About Us and Homepage demonstrations](docs/contentful-demos.md).
+4. (Optional) [Configure Live Preview](docs/live-preview.md#setup) in Contentful and point it to your newly deployed storefront.
+5. (Optional) [Set up the About Us and Homepage demos](docs/contentful-demos.md).
 
 ## Next Steps
 
-These more detailed docs provide guidance and examples illustrating how to incorporate Contentful content into a storefront and customize the display of that content:
+These guides show how to add Contentful content to a storefront and customize how it displays:
 
 - [Embed entries, images, and videos directly in route markup](docs/storefront-components.md)
   with the `loadContentfulEntry`, `loadContentfulImage`, and `loadContentfulVideo`
   server helpers and their matching React components.
 - [Render Contentful-driven pages](docs/examples/contentful-pages.md) or use the
   [Page Designer pickers](docs/commerce-app.md).
-- [Configure mappings and author renderers](docs/model-mappings.md), or use the
+- [Configure mappings and write renderers](docs/model-mappings.md), or use the
   [AI mapping skill](docs/ai-model-mappings.md).
-- [Author new components that render Contentful content](docs/examples/component-authoring.md).
+- [Write new components that render Contentful content](docs/examples/component-authoring.md).
 - [Troubleshoot connections and rendering](docs/debugging.md).
-- Develop or build this integration locally by following the [development guide](docs/development.md)
+- Follow the [development guide](docs/development.md) to develop or build this integration locally.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md), the [Code of Conduct](CODE_OF_CONDUCT.md)
-and [agent guidance](AGENTS.md). Report vulnerabilities using [SECURITY.md](SECURITY.md).
-This project is licensed under [Apache License 2.0](LICENSE.txt).
+See [CONTRIBUTING.md](CONTRIBUTING.md), the [Code of Conduct](CODE_OF_CONDUCT.md),
+and the [agent guidance](AGENTS.md). To report a vulnerability, see [SECURITY.md](SECURITY.md).
+This project is licensed under the [Apache License 2.0](LICENSE.txt).

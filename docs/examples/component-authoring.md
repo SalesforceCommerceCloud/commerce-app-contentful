@@ -4,7 +4,7 @@
 
 A Contentful renderer is a deployed Storefront Next React component with Page Designer
 registration metadata. It accepts mapped JSON props directly and supports SSR and
-hydration; do not give it an independent server or client component loader.
+hydration. Don't give it an independent server or client component loader.
 
 Create a module such as `src/components/article/index.tsx`:
 
@@ -32,7 +32,7 @@ export default function Article({ heading, body, className }: ArticleProps) {
 }
 ```
 
-Regenerate the storefront registry/cartridge metadata and deploy. Confirm
+Regenerate the storefront registry and cartridge metadata and deploy. Confirm
 `Contentful.article` appears in `src/lib/page-designer/static-registry.ts`.
 For a Contentful type `article` with `title` (Short text) and `body` (Long text),
 add this entry to the complete JSON object in
@@ -80,7 +80,7 @@ export default function Article({ heading, body, className, component }: Preview
 }
 ```
 
-Enable inspector mode in BM after verifying tagging coverage; see
+Enable inspector mode in Business Manager after verifying tagging coverage. See
 [optional Inspector support](../live-preview.md#inspector-support-optional).
 Editing updates the source fields in Contentful. Page Designer selects the outer
 Contentful entry; generated descendants remain read-only there.
