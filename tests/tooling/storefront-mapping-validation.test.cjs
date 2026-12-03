@@ -109,7 +109,7 @@ async function build(root, source) {
                 },
             },
         ],
-        build: { write: false, rollupOptions: { input: path.join(root, "input.js") } },
+        build: { write: false, rolldownOptions: { input: path.join(root, "input.js") } },
     });
 }
 function registry(ids) {

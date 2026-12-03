@@ -20,7 +20,7 @@ export default defineConfig(({ mode }) => ({
             formats: ["iife"],
             fileName: () => (mode === "runtime" ? "vendor/lit.js" : `${mode}.js`),
         },
-        rollupOptions: {
+        rolldownOptions: {
             external: mode === "runtime" ? [] : ["./runtime.js", "../experience/editors/contentful/runtime.js"],
             output: { globals: () => "ContentfulEditorRuntime" },
         },

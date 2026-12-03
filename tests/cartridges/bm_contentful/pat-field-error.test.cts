@@ -9,7 +9,7 @@ function pat(h: UI) {
 async function rejected(t: TestContext, code: string) {
     const h = page({ disconnected: true, failure: { action: "connect", code } });
     t.after(() => h.dom.window.close());
-    await tick();
+    await new Promise<void>((resolve) => h.dom.window.addEventListener("pageshow", () => resolve(), { once: true }));
     pat(h).value = "rejected-pat-secret";
     pat(h).dispatchEvent(new h.dom.window.Event("input"));
     await h.update();
