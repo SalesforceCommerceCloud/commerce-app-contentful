@@ -4,7 +4,7 @@
 
 A Contentful renderer is a deployed Storefront Next React component with Page Designer
 registration metadata. It accepts mapped JSON props directly and supports SSR and
-hydration. Do not give it an independent server or client component loader.
+hydration. Don't give it an independent server or client component loader.
 
 Create a module such as `src/components/article/index.tsx`:
 

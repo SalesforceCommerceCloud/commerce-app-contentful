@@ -33,4 +33,4 @@ Use `videoLabel`, `muted`, `loop`, `autoPlay`, `preload`, `captionsUrl`, and
 `captionsLanguage` as ordinary React props. Native controls and inline playback
 remain enabled. [Video settings](../contentful-video.md#playback-settings) explain
 browser codec support, muted autoplay, and WebVTT and Cross-Origin Resource Sharing (CORS) requirements.
-An unavailable optional poster does not suppress a valid video.
+An unavailable optional poster doesn't suppress a valid video.

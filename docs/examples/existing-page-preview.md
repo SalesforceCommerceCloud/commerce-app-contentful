@@ -117,8 +117,8 @@ site and locale prefix, for example:
 https://YOUR_STOREFRONT/YOUR_SITE/en-US/?cf_locale={locale}&cfpreview=YOUR_PREVIEW_ACCESS_SECRET
 ```
 
-Keep the page's existing entry selection or slug or path routing. Do not replace it
+Keep the page's existing entry selection or slug or path routing. Don't replace it
 with an arbitrary `entryId` query parameter. Retain the preview query during
 navigation, or restrict navigation to this page. Each server request checks access;
-SDK state alone does not maintain authorization. Exclude preview traffic from
+SDK state alone doesn't maintain authorization. Exclude preview traffic from
 shopper analytics or remove the secret parameter before recording URLs.

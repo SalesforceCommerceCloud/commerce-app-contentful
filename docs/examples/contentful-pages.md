@@ -13,7 +13,7 @@ Use the same Contentful integration for a Page Designer component, a section in
 an ordinary route, or the entire body of a route. A route selects an entry ID on
 the server and renders its mapped React component through the shared entry helper.
 The homepage demonstration additionally prepares Commerce data in its route. It
-does not replace the ordinary shopper homepage. The CAP separately supplies an authorized
+doesn't replace the ordinary shopper homepage. The CAP separately supplies an authorized
 [preview extension route](../live-preview.md#configure-contentful-and-open-preview).
 
 ## Example: Replace a Homepage Body
@@ -60,7 +60,7 @@ export default function HomePage() {
 
 The surrounding application layout (for example, navigation and footer) still
 applies. The entry supplies the route's page body. Preserve or define page metadata
-in your route using its existing metadata convention. The helper does not generate
+in your route using its existing metadata convention. The helper doesn't generate
 titles, canonical URLs, or HTTP cache headers. You can return a local fallback
 instead of throwing, according to your storefront's error policy. Keep your route's
 ErrorBoundary aligned with that policy.

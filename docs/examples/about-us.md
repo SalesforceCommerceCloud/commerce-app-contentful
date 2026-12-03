@@ -21,7 +21,7 @@ translations, validation, feedback, and submission behavior. No messaging backen
 or Contentful contact model is introduced.
 
 The seeder reproduces the shipped empty-region fallback and refuses an import
-containing authored About Us components. It does not query the site's installed
+containing authored About Us components. It doesn't query the site's installed
 Page Designer content; inventory a customized site's response or library export
 before using this baseline for comparison.
 

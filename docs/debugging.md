@@ -7,12 +7,12 @@
 | Symptom                          | First checks                                                                                                                                 |
 | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | Unknown `contentful.entryPicker` | Active code version, Business Manager (BM) cartridge path, and both cartridges installed.                                                    |
-| Picker cannot load content       | Site-specific Content Picker permission, connection settings, and saved service credentials. Reopen Page Designer if the BM session expired. |
-| Picker is empty                  | Content must be published in the configured space or environment. Picker search does not depend on storefront mappings.                      |
-| Selected content does not render | Managed Runtime (MRT) environment variables, deployed model mappings, registered renderer, and a page or route that renders the component.   |
+| Picker can't load content        | Site-specific Content Picker permission, connection settings, and saved service credentials. Reopen Page Designer if the BM session expired. |
+| Picker is empty                  | Content must be published in the configured space or environment. Picker search doesn't depend on storefront mappings.                       |
+| Selected content doesn't render  | Managed Runtime (MRT) environment variables, deployed model mappings, registered renderer, and a page or route that renders the component.   |
 | Connection setting has no effect | Selected BM site, saved Configuration, and preference synchronization. Verify MRT secrets separately.                                        |
 | Images or video are blocked      | Registered media CSP contributor and the document's `img-src` / `media-src` policy.                                                          |
-| Changes are not visible          | Rebuild or deploy mapping changes. Check Contentful publication, preference synchronization, and MRT or CDN page caching.                    |
+| Changes aren't visible           | Rebuild or deploy mapping changes. Check Contentful publication, preference synchronization, and MRT or CDN page caching.                    |
 
 See [Business Manager](commerce-app.md) for permissions and
 [Live Preview troubleshooting](live-preview.md#troubleshooting) for preview access,
@@ -90,7 +90,7 @@ problem. Reopen Page Designer. For 403 responses, check the site's full Content
 Picker permission. `csrf_invalid` identifies the app's cross-site request forgery (CSRF) rejection. Don't
 disable CSRF to work around it.
 
-A healthy BM connection does not validate MRT credentials or mappings. Cached
+A healthy BM connection doesn't validate MRT credentials or mappings. Cached
 HTML can bypass fetching. Use an uncached request when testing published changes.
 Unavailable content may render nothing even when the page returns HTTP 200.
 

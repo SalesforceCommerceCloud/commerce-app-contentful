@@ -15,7 +15,7 @@ This demo reproduces the storefront's default homepage fallback rather than any
 authored Page Designer homepage content.
 
 The initial order is a four-slide hero carousel, featured products, popular
-categories, Women and Men collection cards, and centered “Style for Real Life” text.
+categories, Women or Men collection cards, and centered “Style for Real Life” text.
 Hero autoplay, arrows, dots, accessible labels, and destinations follow the source
 fallback. Images `hero-01.webp` through `hero-04.webp` become assets
 `sfnext-demo-home-image-1` through `sfnext-demo-home-image-4`; images three and four
