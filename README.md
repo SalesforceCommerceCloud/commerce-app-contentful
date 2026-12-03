@@ -1,8 +1,8 @@
 # Contentful Integration Commerce App
 
-The Contentful Integration Commerce app provides a streamlined integration and adoption path for Salesforce B2C Commerce customers to use [Contentful](https://www.contentful.com/) content in their [Storefront Next](https://github.com/SalesforceCommerceCloud/storefront-next-template) storefronts. The integration has four parts, all in this repository:
+The Contentful Integration Commerce App provides a streamlined integration and adoption path for Salesforce B2C Commerce customers to use [Contentful](https://www.contentful.com/) content in their [Storefront Next](https://github.com/SalesforceCommerceCloud/storefront-next-template) storefronts. The integration has four parts, all in this repository:
 
-- **[Contentful Integration Commerce app](docs/commerce-app.md)**: Install this app from the [App Catalog](https://github.com/SalesforceCommerceCloud/commerce-apps) in Business Manager. It adds a **Contentful** section under **Merchant Tools**, where you connect a Contentful environment to a site. It also provides custom property editors for using Contentful in Page Designer.
+- **[Contentful Integration Commerce App](docs/commerce-app.md)**: Install this app from the [App Catalog](https://github.com/SalesforceCommerceCloud/commerce-apps) in Business Manager. It adds a **Contentful** section under **Merchant Tools**, where you connect a Contentful environment to a site. It also provides custom property editors for using Contentful in Page Designer.
 - **[Storefront Next Overlay](docs/storefront-next.md)**: Components, routes, middleware, and build plugins that map Contentful content to React components and render it on the storefront. They also support [Live Preview](https://www.contentful.com/developers/docs/tutorials/preview/live-preview/) in Contentful.
 - **[Demo Pages and Components](docs/contentful-demos.md)**: Scripts that create a Contentful model and content entries. The entries render the standard Storefront Next Home and About Us pages with the provided components.
 - **[Model Mapping Tools and AI Skills](docs/model-mapping-tools.md)**: Scripts and AI skills that help coding assistants manage [the mapping between storefront React components and Contentful models](docs/model-mappings.md).
@@ -15,7 +15,7 @@ The Contentful Integration Commerce app provides a streamlined integration and a
 
 ## Quick Start
 
-1. Install the Contentful Integration Commerce app from the App Catalog in Business Manager for your site.
+1. Install the Contentful Integration Commerce App from the App Catalog in Business Manager for your site.
 
    - Complete **Guided Setup** on the new **Contentful > Configuration** page.
 
