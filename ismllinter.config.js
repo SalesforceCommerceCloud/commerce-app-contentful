@@ -2,6 +2,8 @@ module.exports = {
     rootDir: "./src/package/cartridges",
     ignoreUnparseable: false,
     disableTreeParse: false,
+    // eslint-to-isscript requires legacy ESLint configuration and must remain disabled
+    // while the scoped override shares this repository's current ESLint version.
     rules: {
         "no-git-conflict": {},
         "no-import-package": {},
