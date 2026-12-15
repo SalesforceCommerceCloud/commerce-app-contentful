@@ -29,7 +29,7 @@
     "@salesforce/b2c-cli": "2.16.2",
     "@salesforce/b2c-tooling-sdk": "2.17.0",
     "@types/jsdom": "30.0.0",
-    "@types/node": "22.20.7",
+    "@types/node": "26.6.12",
     "c8": "12.0.0",
     "cpy-cli": "7.0.0",
     "esbuild": "0.28.2",
