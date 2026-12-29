@@ -24,6 +24,7 @@
     "@contentful/live-preview": "4.10.28",
     "@eslint/js": "10.0.1",
     "@go-task/cli": "3.55.0",
+    "@oclif/core": "5.1.20",
     "@prettier/plugin-xml": "3.4.2",
     "@reporters/github": "2.1.4",
     "@salesforce/b2c-cli": "2.19.0",
@@ -58,23 +59,10 @@
       "proxy-agent": "8.0.3",
       "tar": "8.1.1"
     },
-    "@oclif/core": {
-      "minimatch@>=7": "11.0.10"
-    },
     "@oclif/plugin-plugins": {
       "npm": "12.2.3"
     },
-    "@oclif/plugin-warn-if-update-available": {
-      "http-call": "npm:@heroku/http-call@5.6.3"
-    },
-    "@salesforce/b2c-cli": {
-      "glob": "15.0.0",
-      "minimatch@>=7": "11.0.10"
-    },
     "@salesforce/b2c-tooling-sdk": {
-      "glob": "15.0.0",
-      "i18next": "26.3.4",
-      "minimatch@>=7": "11.0.10",
       "node-forge": "1.4.4"
     },
     "isml-linter": {

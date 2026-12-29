@@ -16,8 +16,10 @@ Commands and consumer workflows live in [development](../../docs/development.md)
   content. Preserve interrupted-run recovery, network-free local plans, and explicit
   remote targets. Management tooling/credentials must never ship in the overlay.
 
-- Keep the CLI/SDK glob and minimatch security overrides coordinated: changing
-  minimatch alone can silently make XML/content discovery return no files. Check
-  nonempty validator inputs when revisiting these overrides. Regenerate the lockfile
-  and installation when changing overrides; an incremental install can retain
-  invalid pinned versions. Overrides do not replace dependencies bundled inside npm.
+- When overriding file-discovery dependencies, check nonempty XML/content inputs:
+  incompatible glob/minimatch versions can silently skip validation. Regenerate
+  the lockfile and installation when changing overrides; an incremental install
+  can retain invalid pinned versions. Overrides do not replace dependencies bundled
+  inside npm.
+- Keep the SDK's Oclif peer explicit: its CLI base class imports that optional peer
+  during type synchronization, so relying on transitive hoisting can break setup.
